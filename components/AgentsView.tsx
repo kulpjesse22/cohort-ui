@@ -6,7 +6,7 @@ import { AGENT_ORDER, AGENTS } from "@/lib/agents";
 import { BOARD_STATES, SEEDED_CONVERSATIONS, STATE_LABEL, fromHandoffs, type Conversation } from "@/lib/board";
 import { SEEDED_HANDOFFS, YOU, resolveHandoffs, type ReviewHandoff } from "@/lib/reviews";
 import { useReviewSettings } from "@/lib/useReviewSettings";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { Avatar } from "./Avatar";
 import { ChatIcon, ReviewIcon } from "./Icons";
 import { BoardStateMark, ProvenanceTag, RankTicks } from "./Marks";
@@ -24,15 +24,12 @@ export function AgentsView({ live }: { live: ReviewHandoff[] }) {
   }, [live, settings]);
 
   const header = (
-    <div className="min-w-0">
-      <h1 className="truncate text-heading font-semibold text-ink">My agents</h1>
-      <p className="truncate text-meta text-ink-3">The registry, and where each one&rsquo;s work stands.</p>
-    </div>
+    <PageTitle title="My agents" desc="The registry, and where each one’s work stands." />
   );
 
   return (
     <AppShell activeChannelId={null} header={header} rail={false}>
-      <div className="flex-1 overflow-y-auto px-4 pb-16 pt-6 lg:px-6 lg:pt-10">
+      <div className="flex-1 overflow-y-auto px-4 pb-16 pt-6 lg:px-5 lg:pt-10">
         <div className="mx-auto max-w-3xl">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <ProvenanceTag kind="seeded" title="Counts come from the same conversations the Board shows.">
@@ -51,12 +48,12 @@ export function AgentsView({ live }: { live: ReviewHandoff[] }) {
               const agent = AGENTS[id];
               const mine = all.filter((c) => c.agent === id);
               return (
-                <li key={id} className="rounded-lg bg-raised px-4 py-3.5 sm:px-5">
+                <li key={id} className="card rounded-lg px-4 py-3.5">
                   <div className="flex items-start gap-3">
                     <Avatar agentId={id} size="md" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <Link href={`/agent/${id}`} className="font-display text-[1.125rem] font-semibold text-ink hover:underline">
+                        <Link href={`/agent/${id}`} className="text-heading font-semibold text-ink hover:underline">
                           {agent.name}
                         </Link>
                         <span className="flex items-center gap-1 text-label text-ink-3" title={`${agent.seniority}: a label, not a permission`}>

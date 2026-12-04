@@ -6,7 +6,7 @@ import { getChannel } from "@/lib/agents";
 import type { Message } from "@/lib/messages";
 import type { ContextDoc } from "@/lib/harness";
 import { useChannelStream } from "@/lib/useChannelStream";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { MessageThread } from "./MessageThread";
 import { Composer } from "./Composer";
 import { PresenceBar } from "./PresenceBar";
@@ -172,8 +172,7 @@ export function Workspace({
   const header = (
     <div className="flex items-center gap-3">
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-heading font-semibold text-ink">{channel.name}</h1>
-        <p className="truncate text-meta text-ink-3">{channel.description}</p>
+        <PageTitle title={channel.name} desc={channel.description} />
       </div>
       <div className="hidden shrink-0 items-center gap-1.5 sm:flex">
         {isAgentChannel && (

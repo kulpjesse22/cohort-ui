@@ -40,7 +40,7 @@ export function FirstRunCard() {
   if (!show) return null;
 
   return (
-    <div className="mb-6 rounded-xl border border-line bg-raised px-4 py-4 lg:px-5">
+    <div className="card mb-6 rounded-lg px-4 py-4">
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex -space-x-1.5">
@@ -65,7 +65,7 @@ export function FirstRunCard() {
             <Link
               href="/demo"
               onClick={markSeen}
-              className="flex items-center gap-1.5 rounded-md bg-control px-3 py-1.5 text-xs font-medium text-control-ink transition-opacity hover:opacity-90"
+              className="btn-primary flex h-7 items-center gap-1.5 rounded-md px-3 text-meta font-medium"
             >
               <span aria-hidden="true">▶</span>
               Take the tour

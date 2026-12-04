@@ -62,7 +62,7 @@ export function AgentTrustChip({
         <div className="agent-trust-popover absolute left-1/2 top-[calc(100%+0.6rem)] z-50 w-[19rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-line-strong bg-canvas p-3 text-left text-ink shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-label font-medium uppercase tracking-[0.06em] text-ink-3">
+              <div className="text-label font-medium text-ink-3">
                 Agent trust
               </div>
               <div className="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-ink">

@@ -8,6 +8,7 @@ import { getTimeline, getTimelineSummary } from "@/lib/timeline";
 import type { Message } from "@/lib/messages";
 import type { ContextDoc } from "@/lib/harness";
 import { Sidebar } from "./Sidebar";
+import { PageTitle } from "./AppShell";
 import { MessageThread } from "./MessageThread";
 import { ContextRail } from "./ContextRail";
 import { AgentTimeline } from "./AgentTimeline";
@@ -159,7 +160,7 @@ export function DemoTour() {
       : { title: channel?.name ?? "", sub: channel?.description ?? "" };
 
   return (
-    <div className="relative flex h-screen w-full overflow-hidden bg-canvas">
+    <div className="relative flex h-screen w-full overflow-hidden bg-canvas lg:bg-sidebar">
       <div
         className={`hidden transition-opacity duration-500 lg:block ${dim("sidebar", step.spotlight)}`}
       >
@@ -169,23 +170,24 @@ export function DemoTour() {
       {/* Main is not dimmed as a whole: the handoff sits in the header, and
           opacity inherits, so the title and the body dim on their own or the
           handoff beat could never light it. */}
+      {/* The same inset panel as AppShell: the tour is the product. */}
+      <div className="flex min-w-0 flex-1 bg-canvas lg:my-2 lg:mr-2 lg:overflow-hidden lg:rounded-[10px] lg:border lg:border-line">
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-14 items-center gap-3 border-b border-line px-4 py-2 lg:px-6">
+        <header className="flex h-11 shrink-0 items-center gap-2 border-b border-line px-3 lg:px-5">
           <div
             key={`header-${index}`}
             className={`flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-500 ${dim("main", step.spotlight)}`}
           >
             {agent ? (
               <>
-                <Avatar agentId={agent.id} size="md" />
-                <h1 className="min-w-0 flex-1 truncate text-heading font-semibold text-ink">
+                <Avatar agentId={agent.id} size="sm" />
+                <h1 className="min-w-0 flex-1 truncate text-ui font-semibold text-ink">
                   {agent.name}
                 </h1>
               </>
             ) : (
               <div className="min-w-0 flex-1">
-                <h1 className="truncate text-heading font-semibold text-ink">{heading.title}</h1>
-                <p className="truncate text-meta text-ink-3">{heading.sub}</p>
+                <PageTitle title={heading.title} desc={heading.sub} />
               </div>
             )}
           </div>
@@ -239,6 +241,7 @@ export function DemoTour() {
         className={`hidden transition-opacity duration-500 lg:block ${dim("rail", step.spotlight)}`}
       >
         <ContextRail docs={contextDocs} loading={loadingContext} />
+      </div>
       </div>
 
       <CaptionBar
@@ -301,7 +304,7 @@ function CaptionBar({
 }) {
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-50 p-3 lg:p-6">
-      <div className="pointer-events-auto mx-auto max-w-3xl rounded-xl border border-line-strong bg-panel p-4 lg:p-5">
+      <div className="menu-pop pointer-events-auto mx-auto max-w-2xl rounded-xl border border-line-strong bg-canvas p-4">
         <div className="mb-3 flex items-center gap-3">
           <TourSteps index={index} total={total} onJump={onJump} />
           {/* The way out of the tour is into the workspace, not into one
@@ -323,25 +326,25 @@ function CaptionBar({
           <button
             onClick={onPrev}
             disabled={index === 0}
-            className="aff-fill rounded-md px-2.5 py-1.5 text-meta text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            className="aff-fill flex h-7 items-center rounded-md px-2.5 text-meta text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Back
           </button>
           <button
             onClick={onToggle}
-            className="rounded-md bg-control px-3 py-1.5 text-meta font-semibold text-control-ink hover:opacity-90"
+            className="btn-primary flex h-7 items-center rounded-md px-3 text-meta font-medium"
           >
             {isLast && !playing ? "Replay" : playing ? "Pause" : "Play"}
           </button>
           <button
             onClick={onNext}
             disabled={isLast}
-            className="aff-fill rounded-md px-2.5 py-1.5 text-meta text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            className="aff-fill flex h-7 items-center rounded-md px-2.5 text-meta text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
           </button>
           <span className="ml-auto hidden text-meta text-ink-3 sm:block">
-            ← → to step · space to pause
+            <kbd>←</kbd> <kbd>→</kbd> to step · <kbd>space</kbd> to pause
           </span>
         </div>
       </div>

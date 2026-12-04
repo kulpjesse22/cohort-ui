@@ -43,7 +43,7 @@ export function LessonLadder() {
 
   if (!memory?.installed) {
     return (
-      <div className="flex-1 overflow-y-auto px-4 pt-8 lg:px-6 lg:pt-12">
+      <div className="flex-1 overflow-y-auto px-4 pt-8 lg:px-5 lg:pt-12">
         <EmptyNote title="This project's harness predates the lessons index">
           Nothing is being tracked because{" "}
           <span className="font-mono text-[11px]">Agents/lessons/INDEX.md</span>{" "}
@@ -59,7 +59,7 @@ export function LessonLadder() {
 
   return (
     <div className="flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-8 lg:px-6 lg:pt-12">
+      <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-8 lg:px-5 lg:pt-12">
         <h2 className="max-w-xl font-display text-title font-semibold text-ink">
           Memory that gets smaller.{" "}
           <span className="text-ink-3">
@@ -141,7 +141,7 @@ export function LessonLadder() {
                     is not the same as a preference — but it does not earn a box. */}
                 <p className="text-meta text-ink-3">
                   <span
-                    className={`text-label font-semibold uppercase tracking-[0.06em] ${
+                    className={`text-label font-medium ${
                       entry.kind === "never" ? "text-revise" : "text-ink-3"
                     }`}
                   >
@@ -244,7 +244,7 @@ function Section({
     <section className="mt-14">
       <div className="flex items-baseline gap-2.5 border-b border-line pb-2">
         <h2 className="text-heading font-semibold text-ink">{name}</h2>
-        <span className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">{tier}</span>
+        <span className="text-label font-medium text-ink-3">{tier}</span>
       </div>
       <p className="mt-2 max-w-xl text-meta text-ink-3">{blurb}</p>
       <div className="mt-2 divide-y divide-line">{children}</div>
@@ -278,7 +278,7 @@ function EmptyNote({ title, children }: { title: string; children: ReactNode }) 
 function LadderSkeleton() {
   return (
     <div className="flex-1 overflow-y-auto">
-      <div className="mx-auto w-full max-w-2xl space-y-6 px-4 pt-8 lg:px-6 lg:pt-12">
+      <div className="mx-auto w-full max-w-2xl space-y-6 px-4 pt-8 lg:px-5 lg:pt-12">
         {[0, 1, 2].map((i) => (
           <div key={i} className="animate-pulse space-y-2">
             <div className="h-3 w-40 rounded bg-raised" />

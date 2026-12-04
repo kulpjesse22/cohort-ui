@@ -61,13 +61,13 @@ export function ContextRail({
   }
 
   return (
-    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-line bg-panel shadow-2xl lg:shadow-none">
+    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-line bg-panel shadow-2xl lg:w-[300px] lg:shadow-none">
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex min-h-14 items-center justify-between gap-3 border-b border-line px-4 text-left"
+        className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-4 text-left"
       >
-        <span className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+        <span className="text-ui font-medium text-ink">
           {citedDocs.length ? "On the table" : "Pinned repo context"}
         </span>
         <span className="flex items-center gap-3">
@@ -111,7 +111,7 @@ export function ContextRail({
             ))}
 
             {citedDocs.length > 0 && docs.length > 0 && (
-              <div className="border-t border-line pt-3 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+              <div className="border-t border-line pt-3 text-label font-medium text-ink-3">
                 Channel context
               </div>
             )}

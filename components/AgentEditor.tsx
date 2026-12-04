@@ -104,7 +104,7 @@ export function AgentEditor({
   }
 
   return (
-    <div className="rounded-xl border border-line bg-raised p-4 lg:p-5">
+    <div className="card rounded-lg p-4">
       {/* The whole figure, not the bust crop. This is the one screen where the
           colour below is being chosen, and a head-and-shoulders thumbnail hides
           most of what the choice actually changes — the sleeves, the stand and
@@ -219,7 +219,7 @@ export function AgentEditor({
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-md bg-control px-3 py-1.5 text-xs font-medium text-control-ink transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="btn-primary flex h-7 items-center rounded-md px-3 text-meta font-medium disabled:opacity-40"
         >
           {saving ? "Saving…" : "Save"}
         </button>
@@ -251,7 +251,7 @@ function Field({
 }) {
   return (
     <div>
-      <div className="mb-1.5 text-label font-medium uppercase tracking-[0.06em] text-ink-3">
+      <div className="mb-1.5 text-label font-medium text-ink-3">
         {label}
       </div>
       {children}

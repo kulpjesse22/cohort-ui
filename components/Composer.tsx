@@ -128,7 +128,7 @@ export function Composer({
   }
 
   return (
-    <div className="safe-b safe-x px-4 pt-1 lg:px-6 lg:pb-4">
+    <div className="safe-b safe-x pt-1">
       <div className="relative">
         {sending && (
           <div className="pointer-events-none absolute inset-x-0 bottom-full z-10 mb-3 flex justify-center">
@@ -137,7 +137,7 @@ export function Composer({
         )}
 
         {matches.length > 0 && (
-          <div className="absolute bottom-full left-0 z-20 mb-2 w-64 overflow-hidden rounded-lg border border-line-strong bg-canvas py-1 shadow-2xl">
+          <div className="menu-pop absolute bottom-full left-0 z-20 mb-2 w-64 overflow-hidden rounded-lg border border-line-strong bg-canvas py-1">
             {matches.map((id, i) => (
               <button
                 key={id}
@@ -160,7 +160,7 @@ export function Composer({
           </div>
         )}
 
-        <div className="overflow-hidden rounded-lg border border-line-strong bg-canvas transition-colors focus-within:border-ink-4">
+        <div className="overflow-hidden rounded-xl border border-line-strong bg-canvas transition-colors focus-within:border-ink-4">
           <textarea
             ref={ref}
             value={text}
@@ -210,12 +210,12 @@ export function Composer({
 
             <span className="ml-auto flex items-center gap-2">
               <span className="hidden text-label text-ink-3 sm:inline">
-                <kbd className="rounded border border-line px-1">↵</kbd> to send
+                <kbd>↵</kbd> to send
               </span>
               <button
                 onClick={submit}
                 disabled={!text.trim() || sending}
-                className="rounded-md bg-control px-3 py-1.5 text-xs font-medium text-control-ink transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-primary flex h-7 items-center rounded-md px-3 text-meta font-medium disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {sending ? "Sending…" : "Send"}
               </button>

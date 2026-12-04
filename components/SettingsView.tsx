@@ -11,12 +11,12 @@ import {
   type ReviewSettings,
 } from "@/lib/settings";
 import { useReviewSettings } from "@/lib/useReviewSettings";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { Select, Switch } from "./Controls";
 
 function Card({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section aria-label={label} className="rounded-lg bg-raised px-4 sm:px-5">
+    <section aria-label={label} className="card rounded-lg px-4">
       <ul className="divide-y divide-line">{children}</ul>
     </section>
   );
@@ -34,9 +34,9 @@ function SettingRow({
   disabled?: boolean;
 }) {
   return (
-    <li className={`flex min-h-14 items-center gap-4 py-3 ${disabled ? "opacity-40" : ""}`}>
+    <li className={`flex min-h-[52px] items-center gap-4 py-2.5 ${disabled ? "opacity-40" : ""}`}>
       <div className="min-w-0 flex-1">
-        <div className="text-body text-ink">{label}</div>
+        <div className="text-ui font-medium text-ink">{label}</div>
         {hint && <p className="text-meta text-ink-3">{hint}</p>}
       </div>
       <div className="shrink-0">{control}</div>
@@ -54,22 +54,19 @@ export function SettingsView() {
   );
 
   const header = (
-    <div className="min-w-0">
-      <h1 className="truncate text-heading font-semibold text-ink">Settings</h1>
-      <p className="truncate text-meta text-ink-3">How handoffs age once they reach you.</p>
-    </div>
+    <PageTitle title="Settings" desc="How handoffs age once they reach you." />
   );
 
   return (
     <AppShell activeChannelId={null} header={header} rail={false}>
-      <div className="flex-1 overflow-y-auto px-4 pb-16 pt-8 lg:px-6 lg:pt-12">
+      <div className="flex-1 overflow-y-auto px-4 pb-16 pt-8 lg:px-5 lg:pt-12">
         <div className="mx-auto max-w-xl">
           <h2 className="font-display text-title font-semibold text-ink">
             How handoffs age.{" "}
             <span className="text-ink-3">Kept in this browser. Nothing here writes to the repo.</span>
           </h2>
 
-          <h3 className="mb-2 mt-10 px-1 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+          <h3 className="mb-2 mt-10 px-1 text-label font-medium text-ink-3">
             Stale handoffs
           </h3>
           <Card label="Stale handoffs">
@@ -116,7 +113,7 @@ export function SettingsView() {
             />
           </Card>
 
-          <h3 className="mb-2 mt-8 px-1 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+          <h3 className="mb-2 mt-8 px-1 text-label font-medium text-ink-3">
             Completed
           </h3>
           <Card label="Completed">
@@ -135,7 +132,7 @@ export function SettingsView() {
             />
           </Card>
 
-          <h3 className="mb-2 mt-8 px-1 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+          <h3 className="mb-2 mt-8 px-1 text-label font-medium text-ink-3">
             Routing
           </h3>
           <Card label="Routing">
@@ -156,7 +153,7 @@ export function SettingsView() {
 
           <h3
             id="workspace"
-            className="mb-2 mt-8 scroll-mt-8 px-1 text-label font-semibold uppercase tracking-[0.06em] text-ink-3"
+            className="mb-2 mt-8 scroll-mt-8 px-1 text-label font-medium text-ink-3"
           >
             Workspace
           </h3>
@@ -186,7 +183,7 @@ export function SettingsView() {
               type="button"
               onClick={reset}
               disabled={isDefault}
-              className="aff-fill flex min-h-8 items-center rounded-md px-2.5 text-meta text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+              className="aff-fill flex min-h-7 items-center rounded-md px-2.5 text-meta text-ink-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             >
               Reset to defaults
             </button>

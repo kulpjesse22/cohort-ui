@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { AGENT_ORDER, AGENTS } from "@/lib/agents";
 import { Avatar } from "./Avatar";
+import { Wordmark } from "./Brand";
+import { PlayIcon } from "./Icons";
 import { LeadHandoffIndicator } from "./LeadHandoffIndicator";
 import { KindMark, ProvenanceTag } from "./Marks";
 
@@ -10,15 +11,7 @@ export function WelcomeScreen() {
     <main className="min-h-[100dvh] bg-canvas text-ink">
       <div className="mx-auto flex min-h-[100dvh] w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <header className="flex shrink-0 items-center justify-between gap-4 py-2">
-          <Image
-            src="/cohort-wordmark-transparent.png"
-            alt="Cohort"
-            width={1550}
-            height={440}
-            unoptimized
-            priority
-            className="h-auto w-28"
-          />
+          <Wordmark size="md" />
           <nav className="flex items-center gap-1">
             <Link
               href="/timeline"
@@ -37,52 +30,45 @@ export function WelcomeScreen() {
 
         <section className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)] lg:gap-12 lg:py-8">
           <div className="max-w-xl">
-            <p className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+            <p className="text-label font-medium text-ink-3">
               A workspace for people and agents
             </p>
-            <h1 className="mt-4 max-w-lg font-display text-lead font-bold text-ink sm:text-hero">
+            <h1 className="mt-4 max-w-lg font-display text-lead font-semibold text-ink sm:text-hero">
               Direct the team. Trust the handoff.
             </h1>
-            <p className="mt-5 max-w-md text-[15px] leading-7 text-ink-2">
+            <p className="mt-5 max-w-md text-[15px] leading-[1.6] text-ink-2">
               Cohort makes roles, decisions, handoffs, reviews, and lessons
               visible, with the repository as the record behind the work.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-3">
               <Link
                 href="/demo"
-                className="flex min-h-11 items-center gap-2 rounded-md bg-brand px-5 text-body font-semibold text-brand-ink transition-opacity hover:opacity-90"
+                className="btn-primary flex h-9 items-center gap-2 rounded-lg px-4 text-ui font-medium"
               >
-                <span aria-hidden="true">▶</span>
+                <PlayIcon />
                 Take the guided tour
               </Link>
               <Link
                 href="/cohort"
-                className="text-body text-ink-2 underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink-3"
+                className="aff flex h-9 items-center rounded-lg px-3 text-ui text-ink-2 hover:text-ink"
               >
-                Or open the workspace
+                Open the workspace
               </Link>
             </div>
             <p className="mt-3 text-meta text-ink-3">The tour runs about ninety seconds.</p>
           </div>
 
           <figure className="min-w-0">
-            <div className="overflow-hidden rounded-lg border border-line bg-panel lg:min-h-[540px]">
+            <div className="overflow-hidden rounded-xl border border-line bg-canvas lg:min-h-[540px]">
               <div className="grid lg:h-full lg:min-h-[540px] lg:grid-cols-[190px_minmax(0,1fr)_230px]">
                 <aside className="hidden border-r border-sidebar-line bg-sidebar p-3 text-sidebar-ink lg:block">
-                  <Image
-                    src="/cohort-wordmark-transparent.png"
-                    alt="Cohort"
-                    width={1550}
-                    height={440}
-                    unoptimized
-                    className="h-auto w-24"
-                  />
+                  <Wordmark />
                   <p className="mt-1 text-[11px] leading-4 text-sidebar-ink-3">
                     Same rules, shared record.
                   </p>
 
-                  <div className="mt-5 text-[10px] font-medium uppercase tracking-[0.06em] text-sidebar-ink-3">
+                  <div className="mt-5 text-[10px] font-medium text-sidebar-ink-3">
                     Channels
                   </div>
                   <div className="mt-1 space-y-0.5">
@@ -100,7 +86,7 @@ export function WelcomeScreen() {
                     ))}
                   </div>
 
-                  <div className="mt-5 text-[10px] font-medium uppercase tracking-[0.06em] text-sidebar-ink-3">
+                  <div className="mt-5 text-[10px] font-medium text-sidebar-ink-3">
                     Registry
                   </div>
                   <div className="mt-2 space-y-2">
@@ -157,7 +143,7 @@ export function WelcomeScreen() {
                 </div>
 
                 <aside className="hidden border-l border-line bg-panel p-4 lg:block">
-                  <div className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">Context</div>
+                  <div className="text-label font-medium text-ink-3">Context</div>
                   <div className="mt-3 space-y-3">
                     <ContextItem label="Current source" value="repo / Human / Agents" />
                     <ContextItem label="Routing" value="Planner approves dependency graph" />
@@ -210,7 +196,7 @@ function PreviewDecision() {
   return (
     <div className="border-l border-line-strong pl-3">
       <div className="flex items-center justify-between gap-3">
-        <span className="flex items-center gap-1.5 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+        <span className="flex items-center gap-1.5 text-label font-medium text-ink-3">
           <KindMark kind="decision" />
           Decision logged
         </span>

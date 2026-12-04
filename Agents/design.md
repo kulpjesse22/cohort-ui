@@ -15,6 +15,30 @@ The concrete visual language for Cohort. Hephaestus designs within it, builders
 match it, reviewers check adherence to it. If it is not written here, it is not
 the standard.
 
+## The refresh of 2026-12-04 (Jesse's direction)
+
+"Sharper and more modern", following Linear, the reference for all of Jesse's
+UI work, and in line with the rest of his portfolio. A refresh, not a
+redesign: every screen, part and word is where it was. What changed, as rules:
+
+1. **Neutral greys, no warm ground.** The cream canvas and rails are gone.
+2. **One shell tone, the work in an inset panel.** The sidebar and the frame
+   share a tone; the page sits in a panel 8px in from the window with a
+   hairline edge and 10px corners. The context rail is a column inside it.
+3. **Inter throughout**, at Linear's weights (400 / 510 / 590 / 680), with
+   chrome at 13px. Lato and Bricolage Grotesque are gone; the lead of a screen
+   is the same face set larger and tighter.
+4. **No uppercase.** Section labels are 12px, medium, `ink-3`, sentence case.
+5. **Colour sits in marks, never in words or buttons.** The brand pink is the
+   mark; "Cohort" beside it is ink. A verdict's mark has its hue; the word is
+   ink. The primary action is ink on the ground, not pink.
+6. **Hairlines over fills.** Cards (board, settings, registry) are white with
+   a 1px edge instead of a grey fill. Shadows only on floating layers.
+7. **One header row, 44px.** A screen's name, then what it is in grey beside
+   it. Sidebar rows are 28px at `lg`, 36px on phones for the thumb.
+
+Where a section below still describes the earlier look, this list wins.
+
 ## Overview
 
 - **Surface:** Cohort workspace — sidebar, thread, profile timeline, context rail.
@@ -58,14 +82,15 @@ honesty, not a look.
    welcome headline, a profile's name, the timeline's sentence, memory's three
    counts against their caps, the promotion. Everything else steps down by
    size, weight or tone, never by putting it in a box.
-2. **Three families, one job each.** Bricolage Grotesque leads, Lato reads and
-   operates, JetBrains Mono marks the record: a file path, a SHA, a file's
-   contents. If it is not in the repo, it is not mono.
+2. **Two families, one job each.** Inter reads, operates and leads (the lead
+   is larger and tighter, not a second face). JetBrains Mono marks the record:
+   a file path, a SHA, a file's contents. If it is not in the repo, it is not
+   mono.
 3. **Shape carries state.** Entry kinds, verdicts, provenance and rank read in
    grayscale. Hue repeats what the shape says; it is never the only signal.
-4. **Hue means one thing.** Agent hues are identity. Verdict hues are verdicts.
-   The brand pink is the product speaking. Nothing borrows another's hue for
-   emphasis or decoration.
+4. **Hue means one thing, and lives in a mark.** Agent hues are identity.
+   Verdict hues are verdicts. The brand pink is the product's mark. Nothing
+   borrows another's hue for emphasis, and no word or button is set in a hue.
 5. **Space before lines.** Groups separate by space and a 1px hairline. Boxes
    are kept for things that really are objects: the composer, inputs, the
    welcome preview, floating panels.
@@ -77,7 +102,7 @@ honesty, not a look.
 - **Platforms:** web. Single breakpoint at Tailwind `lg` (1024px); below it the
   side panels become drawers.
 - **Light / dark:** both, as peer themes. Neither is the "real" one. Light is
-  the default for a first-time visitor, matching the Slack-adjacent comp;
+  the default for a first-time visitor;
   the choice persists once made, and `prefers-color-scheme` seeds the
   first visit. `?theme=dark` or `?theme=light` on any route overrides it
   for that tab's visit, before first paint and inside an iframe too. It is
@@ -91,68 +116,49 @@ light and a dark value, defined once in `app/globals.css` and consumed as
 `bg-canvas`, `text-ink`, `border-line`, and so on. Never write a raw
 `zinc-*` class in a component — if a color is missing, add a token.
 
-Neutrals:
+Neutrals (cool-neutral greys, read off Linear's ramp rather than zinc):
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | `white` | `zinc-900` | Page background, main column |
-| `panel` | `#f7f7f8` | `#101014` | Context rail — a quiet step off canvas |
-| `raised` | `zinc-100` | `zinc-900/60` | Code blocks, fix lists, stat tiles |
-| `ink` | `zinc-900` | `zinc-100` | Primary text |
-| `ink-2` | `zinc-600` | `zinc-400` | Body copy, descriptions |
-| `ink-3` | `zinc-500` | `zinc-500` | Timestamps, section labels |
-| `ink-4` | `zinc-400` | `zinc-600` | File paths, hints |
-| `line` | `zinc-200` | `zinc-800` | Dividers, panel edges |
-| `line-strong` | `zinc-300` | `zinc-700` | Inputs, buttons, badges |
-| `hover` | `zinc-100` | `zinc-900` | Row hover |
-| `active` | `zinc-200` | `zinc-800` | Selected row |
+| `canvas` | `#ffffff` | `#161618` | The inset panel: where the work is |
+| `panel` | `#fbfbfc` | `#131315` | Context rail, a quiet step off canvas |
+| `raised` | `#f5f5f7` | `#1e1e21` | Code, quoted files, wells, skeletons |
+| `card` | `#ffffff` | `#1d1d20` | An object with a hairline: board card, settings card |
+| `ink` | `#1b1b1f` | `#f1f1f3` | Primary text |
+| `ink-2` | `#4a4a54` | `#a2a2ad` | Body copy, descriptions |
+| `ink-3` | `#6a6a75` | `#82828e` | Labels, times, metadata (the AA floor) |
+| `ink-4` | `#a3a3ad` | `#55555f` | Rules, placeholders, disabled |
+| `line` | `#ebebee` | `#242428` | Hairlines, panel edges |
+| `line-strong` | `#dcdce1` | `#34343a` | Inputs, floating panels, keys |
+| `hover` | `#f5f5f7` | `#1c1c1f` | Row hover |
+| `active` | `#ebebee` | `#26262a` | Selected row |
 
-`ink-3` is deliberately the same value in both themes: it is the metadata floor
-and holds AA against either ground.
+**The shell.** The sidebar and the frame around the panel share one tone
+(`sidebar`: `#f5f5f6` light, `#0e0e10` dark). It is not a third identity any
+more, only the ground the panel sits on. It keeps its own text tokens
+(`sidebar-ink`, `-ink-2`, `-ink-3`, `-line`, `-hover`, `-active`) so the two
+grounds can be tuned apart; today they match the main ramp.
 
-**The third neutral — the sidebar.** The left navigation carries its own
-identity and stays dark in *both* themes, the way Slack's does. It is a cool
-graphite rather than an aubergine, so it sits underneath the agent hues without
-competing with them. Because it never goes light, it needs its own text scale —
-never use `ink-*` inside the sidebar.
-
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `sidebar` | `#24262f` | `#131319` | Left nav background |
-| `sidebar-ink` | `#f2f2f4` | `zinc-100` | Primary text |
-| `sidebar-ink-2` | `#b4b8c4` | `zinc-400` | Secondary text |
-| `sidebar-ink-3` | `#878c9b` | `zinc-500` | Labels, metadata |
-| `sidebar-line` | `#33363f` | `zinc-800` | Dividers |
-| `sidebar-line-strong` | `#454955` | `zinc-700` | Badges, buttons |
-| `sidebar-hover` | `#2e313b` | `#1d1d23` | Row hover |
-| `sidebar-active` | `#3b3f4b` | `#2a2a31` | Selected row |
-
-Agent hues inside the sidebar always use the bright (300-level) tints in both
-themes — the light theme's 600-level values would disappear against it. The
-`.sidebar-scope` class handles this, so call sites stay identical.
-
-Meaning colors — verdicts and status, never emphasis. Each needs a light value
-that holds contrast on a bright ground, so the light theme steps *darker* rather
-than reusing the dark theme's tints:
+Meaning colors: verdicts and status, never emphasis. The hue is drawn by the
+mark; the word beside it is `ink` or `ink-2`. Inline errors are the one text
+that takes `revise`. Each needs a light value that holds contrast on a bright
+ground, so the light theme steps *darker*:
 
 | Token | Light text | Dark text | Means |
 | --- | --- | --- | --- |
-| `approved` | `emerald-700` | `emerald-300` | Approved, promotion |
-| `fixes` | `amber-700` | `amber-300` | Approved with fixes |
-| `revise` | `rose-700` | `rose-300` | Revise, error |
+| `approved` | `#0a7d5a` | `#5fd4a6` | Approved, promotion |
+| `fixes` | `#b45309` | `#f0c060` | Approved with fixes |
+| `revise` | `#c2254a` | `#f58aa0` | Revise, error |
 
 Per-agent identity hues, used only for avatars and registry names. Same rule —
 `600` in light, `300` in dark: Claudia `violet`, Augustus `sky`, Julius `teal`,
 Athena `amber`, Hephaestus `rose`.
 
-**Brand accent.** `brand` (`#ff1493`) is fixed across both themes — it is not
-a semantic or per-agent hue, so it does not get a light/dark pair. It is
-reserved for a small, deliberate set of brand-only moments where the product
-itself is speaking, not a conversation: the app icon, the primary CTA on the
-landing screen, and the tour's progress indicator. It must not spread into
-conversational UI (composer, verdict badges, agent rings) — those already
-carry meaning, and a fourth unassigned color there would compete with it
-rather than reinforce it.
+**Brand accent.** `brand` (`#ff1493`) is fixed across both themes. It is the
+mark (`CohortMark` in `Brand.tsx`: three people on one ring) and the tour's
+current step, and nothing else. The name beside the mark is ink. The primary
+action anywhere is `btn-primary`: `control` on `control-ink`, ink on the
+ground. The old pink wordmark image is no longer used in the product.
 
 **Code.** Inside the diff panel only, and never outside it: a muted syntax set
 (`syn-keyword`, `syn-string`, `syn-type`, `syn-number`, `syn-comment`) and the
@@ -167,59 +173,48 @@ hues are low-chroma on purpose, and the `+`/`−` sign says what the tint says.
 
 ## Typography
 
-- **UI:** Lato — the face Slack ships in its own product. Humanist rather than
-  geometric: open apertures and warmer letterforms. Geist, the previous face,
-  read cold and generic, which worked against a product about teammates.
+- **UI and lead:** Inter, variable, with `cv01` and `ss03` on and body
+  tracking of −0.011em: Linear's face and settings. The lead of a screen
+  (`font-display`) is Inter at its largest optical size, not a second family.
 - **Mono:** JetBrains Mono, for the repo record only: file paths, SHAs, file
-  contents. Chosen for its tall x-height, which sits optically level with
-  Lato instead of shrinking beside it.
-- **Display:** Bricolage Grotesque (`font-display`), variable, set at optical
-  size 60 and width 92. Only for the one element that leads a screen. A
-  grotesk with ink traps and a heavy end, close to the wordmark's weight, so
-  the lead sounds like the product rather than the interface. Not a serif on
-  purpose: the reading voice here is Lato's.
+  contents. Mono keeps default tracking and sits at 11px beside 12–13px text.
 
-**Lato ships 400 / 700 / 900 — there is no 500 or 600.** Browsers resolve
-`font-semibold` (600) up to 700 and `font-medium` (500) down to 400. That is
-fine as used here: semibold carries names and titles and correctly lands on
-bold, and medium only appears on small uppercase labels where the weight was
-never doing the work. Do not reach for medium to create emphasis — it will
-silently render as regular.
+**Weights are tokens: 400 / 510 / 590 / 680** (`font-normal`, `font-medium`,
+`font-semibold`, `font-bold`). Medium is a real step now: labels and selected
+rows use it, names and titles use semibold. Never write a raw weight.
 
-The scale is eight named steps, defined once in `app/globals.css` (`@theme`)
-with their line height and tracking. Use the names, not pixel sizes.
+The scale, defined once in `app/globals.css` (`@theme`). Use the names.
 
-| Token | Size / line | Face | Use |
+| Token | Size / line | Weight | Use |
 | --- | --- | --- | --- |
-| `text-hero` | 56 / 0.98, −0.035em | Display 700 | Welcome headline only (`sm` and up) |
-| `text-lead` | 40 / 1.04, −0.03em | Display 600 | A profile's name; the welcome headline on phones |
-| `text-title` | 28 / 1.1, −0.025em | Display 600 | A screen's lead sentence (two-tone: ink, then `ink-3`), the promotion, the 404 |
-| `text-figure` | 32 / 1, −0.03em | Display 600, tabular | Stat figures: profile summary, memory counts |
-| `text-heading` | 15 / 1.35, −0.01em | Lato 700 | Channel name, entry titles, tier names |
-| `text-body` | 14 / 1.62 | Lato 400 | Messages, entry detail, rules |
-| `text-meta` | 12 / 1.45 | Lato 400 | Names in rows, times, provenance, captions |
-| `text-label` | 11 / 1.3 (uppercase labels add 0.06em) | Lato 700 uppercase, or mono | Section labels; paths and file contents in mono |
+| `text-hero` | 52 / 1.02, −0.036em | 590 | Welcome headline only (`sm` and up) |
+| `text-lead` | 32 / 1.1, −0.03em | 590 | A profile's name; the welcome headline on phones |
+| `text-title` | 24 / 1.2, −0.024em | 590 | A screen's lead sentence (two-tone: ink, then `ink-3`), a handoff's title, the promotion, the 404 |
+| `text-figure` | 24 / 1.1, −0.024em | 590, tabular | Stat figures |
+| `text-heading` | 14 / 1.4, −0.012em | 590 | Entry titles, tier names, names in cards |
+| `text-body` | 14 / 1.6 | 400 | Reading text: messages, entry detail, rules |
+| `text-ui` | 13 / 1.45 | 400–590 | Chrome: sidebar, header, rows, card titles, buttons |
+| `text-meta` | 12 / 1.45 | 400 | Times, provenance, captions, secondary lines |
+| `text-label` | 12 / 1.35 | 510 | Section labels (sentence case, `ink-3`); mono paths drop to 11 |
 
-Two rules do most of the work:
+Rules:
 
-- **Negative tracking above 14px, never below it.** Large text set at default
-  tracking is the most common tell of an unconsidered interface; small text
-  needs its spacing left alone.
-- **Section labels are the only uppercase.** `text-label`, `ink-3`, bold — so
-  they recede by size and tone rather than compete.
-- **Nothing under 11px, nothing in `ink-4`.** `ink-4` is for rules and
-  disabled states; text that carries meaning is `ink-3` or darker.
-
-Body sits at 14px. It was 13px under Geist, but Lato has a smaller x-height, so
-the same nominal size read noticeably tighter. Metrics travel with the typeface:
-when the face changes, re-check the scale rather than assuming the numbers hold.
-Dense metadata stays at 10–11px.
+- **Chrome is 13px, reading text 14px.** Emphasis comes from tone steps
+  (`ink`, `ink-2`, `ink-3`), not extra sizes.
+- **No uppercase anywhere.** A section label is `text-label font-medium
+  text-ink-3` in sentence case.
+- **Nothing under 11px, nothing meaningful in `ink-4`.**
+- **A keyboard hint is a key:** `<kbd>` draws an 18px key with a hairline.
 
 ## Spacing & Layout
 
 - **Scale:** Tailwind default. In practice 1.5 / 2 / 3 / 4 / 5 / 6.
-- **Shell:** fixed 256px sidebar, fluid main column, fixed 320px context rail.
-  The header is one 56px row, matched by the rail's header. Reviews and
+- **Shell:** at `lg`, a 240px sidebar on the shell tone with no edge, then
+  one inset panel (8px from the window, 10px corners, `line` border) holding
+  the main column and the 300px context rail. The header is one 44px row
+  (`PageTitle`: the name in ink, what it is beside it in `ink-3`), matched by
+  the rail's header. Page gutters are 20px. Below `lg` the panel is edge to
+  edge and the sidebar (256px) and rail (320px) are drawers. Reviews and
   Settings drop the rail: Reviews brings its own list panel (336px) beside
   the handoff. Below `lg` the list and the handoff are separate screens, with
   "All reviews" leading back. The Board drops it too; its Display panel
@@ -228,8 +223,9 @@ Dense metadata stays at 10–11px.
   and compose; Inbox and My agents; the collapsible Workspace group (Board,
   timeline, memory, the shared channels); Your agents, each expandable to its
   Conversations and Reviews; then Try, pinned to the bottom above Settings and
-  the theme toggle. Group labels are uppercase `text-label`. No row carries a
-  count. Collapsed groups are remembered in the browser.
+  the theme toggle. Rows are 28px at `lg` (36px on phones) at `text-ui`;
+  group labels are sentence-case `text-label`. The head is the mark and the
+  name, search, and compose as the one raised key. No row carries a count. Collapsed groups are remembered in the browser.
 - **Board:** columns 264px wide on a horizontally scrolling canvas, 8px apart.
   Column headers stick to the top; swimlane headers stick to the left so a
   lane's name stays in view on a phone.
@@ -241,22 +237,23 @@ Dense metadata stays at 10–11px.
 ## Elevation & Depth
 
 - Depth comes from background steps and borders, not shadows.
-- The only shadows are on mobile drawers (`shadow-2xl`), where a panel genuinely
-  floats over content. Removed at `lg`. Two small exceptions belong to
+- Shadows are for floating layers only: mobile drawers (`shadow-2xl`, removed
+  at `lg`) and menus, popovers, the palette and the tour caption (`menu-pop`,
+  one soft shadow). Cards never have one. Two small exceptions belong to
   affordances, not depth: the faint inset of a pressed control and the hairline
   lift of a segmented toggle's chosen pill (below).
 
 ## Affordances
 
 How a control answers the hand. The behaviour follows Linear; the colours stay
-Cohort's warm ink. Classes live in `globals.css` § Affordances.
+Cohort's neutral ink. Classes live in `globals.css` § Affordances.
 
 - **Hover and press indent.** A control is pressed *into* its surface: a faint
   ink tint plus a soft inset shadow on hover (`aff`), a little deeper on press,
   120ms in and 60ms on press. No outline and no border change, ever. Keyboard
   focus is the same indent with a soft inset ring.
 - **Icon buttons** are borderless, use the line icons in `Icons.tsx` (16px box,
-  1.4 stroke, round caps) and sit in `ink-3` until hovered or active. Each has
+  1.5 stroke, round caps) and sit in `ink-3` until hovered or active. Each has
   an `aria-label`; the composer's and the theme toggle's also show a `data-tip`
   tooltip.
 - **Segmented toggles** (`seg`): no outer border. A tinted track; the chosen
@@ -274,14 +271,18 @@ Cohort's warm ink. Classes live in `globals.css` § Affordances.
 - **Menus** (the share menu on a handoff): a floating panel on `canvas` with a
   `line-strong` border and no shadow. Rows are `aff`, a line icon then the
   label, with a `text-meta` hint on the right. Groups split by a hairline and
-  an uppercase label ("Open in"). Arrow keys, Home and End move; Escape closes
+  a section label ("Open in"). Arrow keys, Home and End move; Escape closes
   and hands focus back. A copy is confirmed on the row itself ("Copied"),
   never by a toast.
 - **Tabs** are chips with `role="tab"`; the chosen one is filled via
   `aria-selected`. Arrow keys move between them.
-- **Board cards** (`board-card`): `raised` on the column's wash, `rounded-lg`,
-  no border. Hover is the same tint and inset as `aff`, laid over the raised
-  fill; focus adds the inset ring.
+- **Board cards** (`board-card`): `card` on the column's wash, `rounded-lg`,
+  a 1px `line` edge. Hover tints it and steps the edge to `line-strong`;
+  focus adds the inset ring. Title is `text-ui` medium.
+- **Primary button** (`btn-primary`): ink on the ground, 28px tall (36px for
+  the welcome's one action), `rounded-md`. One per surface at most.
+- **Cards** (`card`): `card` fill with a 1px `line` edge, `rounded-lg`. For
+  settings groups, registry rows, the first-run card and the agent editor.
 - **Column wash** (`board-col`, `board-col-head`): a 2% ink tint, 4% on Needs
   you. Neutral on purpose: hue belongs to verdicts, and a column is not one.
 - **"+ New"** is a bare `aff` row in `ink-3`: in each lane's Queued cell, or in
@@ -316,13 +317,13 @@ Cohort's warm ink. Classes live in `globals.css` § Affordances.
 | Timeline entry | task / review / lesson / decision / brief / promotion | A kind mark on a hairline rail. Promotion is set in `text-title` between two `approved-line` hairlines, no fill. |
 | Figure row | — | Display figure over a `text-meta` label, the row between two hairlines. No tiles. |
 | Context doc | content / empty / missing | Mono `pre` behind a left hairline, capped at `max-h-56`. |
-| Handoff indicator | `relay` / `line` | `relay` (animated beads) where the handoff is the subject: the welcome preview. `line` in app chrome, including the guided tour, which is the app with a caption over it. |
-| Tour caption | — | A `rounded-xl` panel on `panel` with a 1px border, no shadow. Step dots are grey; the current one is brand. |
-| Composer | — | Auto-growing textarea, inline error below. |
+| Handoff indicator | `relay` / `line` | `relay` (flat discs of each agent's hue, a hairline pill, no gloss or glow) where the handoff is the subject: the welcome preview. `line` in app chrome, including the guided tour, which is the app with a caption over it. |
+| Tour caption | — | A `rounded-xl` floating panel on `canvas` with a 1px border and the `menu-pop` shadow. Step dots are grey; the current one is brand. Keys are drawn as keys. |
+| Composer | — | An inset `rounded-xl` box with a `line-strong` edge, 20px in from the panel. Auto-growing textarea, inline error below. |
 | Skeleton | thread / rail | Pulsing shapes matching real content. |
 | Review row | — | Title, then a handoff mark and its status in `text-meta`; the author's avatar and the age on the right. Selected is the filled ink tint. |
 | Diff panel | — | A `rounded-lg` object on `code-bg` with a 1px border. File header in mono with `+n −m`. Rows carry old and new numbers, a `+`/`−` sign, the line tinted `diff-add`/`diff-del`. At `lg` an "After" column sits beside it in one quiet tone (`ink-3`, no syntax hue). Lines wrap with a two-character hang; ligatures off. |
-| Settings card | — | Rows on a `raised` card, `rounded-lg`, no border, split by hairlines. Label and hint left, one control right. |
+| Settings card | — | Rows on a `card`, `rounded-lg`, 1px edge, split by hairlines. Label (`text-ui` medium) and hint left, one control right. |
 | Board column | state / priority | Header: a board-state (or priority) mark, the name, the count, on the column wash. |
 | Board card | — | Task (two lines), an optional note, the last line as "Name: text", then avatar and name, priority bars and word, provenance mark, age. Each part after the task is a display property. |
 | Swimlane | agent / project / none | A chevron, the avatar or folder mark, the name, the count. Collapses; remembered. |
@@ -341,10 +342,11 @@ Cohort's warm ink. Classes live in `globals.css` § Affordances.
   unfilled template. See `UX.md`.
 - **Kinds** — shipped: filled square; review: ring; lesson: open diamond;
   decision: filled diamond; brief: open wedge; promotion: filled chevron.
-  All `ink-3` except the promotion, which takes `approved`.
+  All `ink-3` except the promotion's laurel, which takes `approved`; its title
+  is ink.
 - **Verdicts** — approved: filled check; approved with fixes: half-filled
-  ring; revise: a ring that turns back on itself. Each with its word, in its
-  verdict hue.
+  ring; revise: a ring that turns back on itself. The mark is in its verdict
+  hue; its word is ink.
 - **Handoffs** — waiting: open wedge; in review: ring with a centre dot;
   verdicts use the verdict marks; filed: filled square. A stale close is the
   settings acting, not a judgment, so it stays `ink-3` whatever it is called:
@@ -361,8 +363,7 @@ Cohort's warm ink. Classes live in `globals.css` § Affordances.
 - Plain and specific. Say what a thing is, not what it is like.
 - Labels name the destination or result: "View profile", "Message #julius",
   never "Manage" or "View details".
-- Sentence case everywhere except the uppercase section labels
-  (`CHANNELS`, `REGISTRY`, `HISTORY`, `PINNED REPO CONTEXT`).
+- Sentence case everywhere, section labels included.
 - Dates as "Jul 30, 2026". Times as "Jul 30, 7:02 AM".
 - Never claim more than is true. If a value is a placeholder, the UI says so.
 

@@ -150,7 +150,7 @@ export function DocPreview({
               return (
                 <p
                   key={i}
-                  className="pt-1 text-label font-medium uppercase tracking-[0.06em]"
+                  className="pt-1 text-label font-medium"
                   style={{ color: "var(--hue)" }}
                 >
                   {t.replace(/^#+\s/, "")}

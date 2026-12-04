@@ -88,8 +88,8 @@ export function Facepile({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-40 mt-1.5 w-64 overflow-hidden rounded-lg border border-line-strong bg-canvas py-1 shadow-2xl">
-          <div className="px-3 py-1.5 text-label font-medium uppercase tracking-[0.06em] text-ink-3">
+        <div className="absolute right-0 top-full z-40 mt-1.5 w-64 overflow-hidden rounded-lg border border-line-strong bg-canvas py-1 menu-pop">
+          <div className="px-3 py-1.5 text-label font-medium text-ink-3">
             {label}
           </div>
           {memberIds.map((id) => {

@@ -98,7 +98,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         role="dialog"
         aria-modal="true"
         aria-label="Search"
-        className="relative flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-line-strong bg-canvas shadow-2xl"
+        className="relative flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-line-strong bg-canvas menu-pop"
       >
         <div className="flex items-center gap-2.5 border-b border-line px-4 py-3">
           <SearchIcon />
@@ -110,7 +110,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             placeholder="Search the record, or ask a question…"
             className="flex-1 bg-transparent text-[14px] text-ink placeholder:text-ink-4 focus:outline-none"
           />
-          <kbd className="rounded border border-line-strong px-1.5 py-0.5 text-label text-ink-3">
+          <kbd>
             esc
           </kbd>
         </div>
@@ -118,7 +118,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         <div className="min-h-0 flex-1 overflow-y-auto">
           {!q.trim() && (
             <div className="p-3">
-              <div className="px-2 pb-1.5 text-label font-medium uppercase tracking-[0.06em] text-ink-3">
+              <div className="px-2 pb-1.5 text-label font-medium text-ink-3">
                 Try asking
               </div>
               {SUGGESTIONS.map((s) => (
@@ -136,7 +136,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
 
           {data?.answer && (
             <div className="border-b border-line bg-raised px-4 py-3.5">
-              <div className="mb-1.5 flex items-center gap-1.5 text-label font-medium uppercase tracking-[0.06em] text-ink-3">
+              <div className="mb-1.5 flex items-center gap-1.5 text-label font-medium text-ink-3">
                 <SparkIcon />
                 From the record
               </div>
@@ -187,7 +187,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
                     <span className="block truncate text-[13px] text-ink">{r.title}</span>
                     <span className="block truncate text-label text-ink-3">{r.subtitle}</span>
                   </span>
-                  <span className="mt-1 shrink-0 text-label uppercase tracking-[0.06em] text-ink-3">
+                  <span className="mt-1 shrink-0 text-label font-medium text-ink-3">
                     {KIND_LABEL[r.kind]}
                   </span>
                 </button>

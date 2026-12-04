@@ -50,7 +50,7 @@ function PromotionEntry({ entry }: { entry: TimelineEntry }) {
       </span>
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-label font-semibold uppercase tracking-[0.06em] text-approved">
+        <span className="text-label font-medium text-ink-3">
           {KIND_LABEL.promotion}
         </span>
         <span className="ml-auto shrink-0 text-meta tabular-nums text-ink-3">
@@ -58,7 +58,7 @@ function PromotionEntry({ entry }: { entry: TimelineEntry }) {
         </span>
       </div>
 
-      <h3 className="mt-1 font-display text-title font-semibold text-approved">{entry.title}</h3>
+      <h3 className="mt-1 font-display text-title font-semibold text-ink">{entry.title}</h3>
 
       {entry.from && entry.to && (
         <p className="mt-2 flex items-center gap-2 text-meta">
@@ -66,7 +66,7 @@ function PromotionEntry({ entry }: { entry: TimelineEntry }) {
           <span className="text-approved" aria-hidden="true">
             →
           </span>
-          <span className="font-semibold text-approved">{entry.to}</span>
+          <span className="font-medium text-ink">{entry.to}</span>
         </p>
       )}
 
@@ -101,7 +101,7 @@ function StandardEntry({ entry }: { entry: TimelineEntry }) {
         <KindMark kind={entry.kind} />
       </span>
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+        <span className="text-label font-medium text-ink-3">
           {KIND_LABEL[entry.kind]}
         </span>
         <span className="ml-auto shrink-0 text-meta tabular-nums text-ink-3">
@@ -165,7 +165,7 @@ export function AgentTimeline({
 }) {
   return (
     <div
-      className={`flex-1 overflow-y-auto px-4 lg:px-6 ${masthead ? "pb-16 pt-8 lg:pt-12" : "py-5"}`}
+      className={`flex-1 overflow-y-auto px-4 lg:px-5 ${masthead ? "pb-16 pt-8 lg:pt-12" : "py-5"}`}
     >
       <div className="mx-auto max-w-2xl">
         {masthead}
@@ -189,7 +189,7 @@ export function AgentTimeline({
         </div>
 
         <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">History</h2>
+          <h2 className="text-label font-medium text-ink-3">History</h2>
           {masthead && (
             <ProvenanceTag kind="seeded" title="An illustration of the growth arc, not a log">
               Seeded to show the shape

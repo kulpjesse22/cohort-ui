@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ContextDoc } from "@/lib/harness";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { LessonLadder } from "./LessonLadder";
 
 export function MemoryView() {
@@ -29,14 +29,7 @@ export function MemoryView() {
   }, []);
 
   const header = (
-    <div className="min-w-0">
-      <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink">
-        Team memory
-      </h1>
-      <p className="truncate text-[11px] text-ink-3">
-        What the team learned the hard way, and what it does about it.
-      </p>
-    </div>
+    <PageTitle title="Team memory" desc="What the team learned the hard way, and what it does about it." />
   );
 
   return (

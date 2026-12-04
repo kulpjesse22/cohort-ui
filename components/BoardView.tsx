@@ -28,7 +28,7 @@ import { SEEDED_HANDOFFS, YOU, formatAge, resolveHandoffs, type ReviewHandoff } 
 import { parseFlags, useLocalState } from "@/lib/useLocalState";
 import { useReviewSettings } from "@/lib/useReviewSettings";
 import { ActorAvatar } from "./ActorAvatar";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { Select, Switch } from "./Controls";
 import { BoardIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon, ListIcon, PlusIcon, SettingsIcon } from "./Icons";
 import { BoardStateMark, PriorityMark, ProvenanceMark, ProvenanceTag } from "./Marks";
@@ -104,7 +104,7 @@ function Card({ c, props, showState }: { c: Conversation; props: Set<Property>; 
               <BoardStateMark kind={c.state} />
             </span>
           )}
-          <span className="line-clamp-2 min-w-0 text-body font-medium text-ink">{c.task}</span>
+          <span className="line-clamp-2 min-w-0 text-ui font-medium text-ink">{c.task}</span>
         </span>
         <span className="sr-only">. {STATE_LABEL[c.state]}.</span>
         {c.note && <span className="mt-0.5 block text-meta text-ink-3">{c.note}</span>}
@@ -337,7 +337,7 @@ function DisplayPanel({
       </div>
 
       <div className="mt-3 border-t border-line pt-3">
-        <h3 className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">Display properties</h3>
+        <h3 className="text-label font-medium text-ink-3">Display properties</h3>
         <div className="mt-2 flex flex-wrap gap-1" role="group" aria-label="Display properties">
           {PROPERTY_OPTIONS.map((p) => {
             const on = display.properties.includes(p.value);
@@ -510,8 +510,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
   const header = (
     <div className="flex min-w-0 items-center gap-2">
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-heading font-semibold text-ink">Board</h1>
-        <p className="truncate text-meta text-ink-3">Every agent conversation, by where it stands.</p>
+        <PageTitle title="Board" desc="Every agent conversation, by where it stands." />
       </div>
       {layoutSeg}
       <button
@@ -533,7 +532,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
 
   const total = visible.length;
   const empty = total === 0 && (
-    <p className="px-4 py-10 text-body text-ink-3 lg:px-6">
+    <p className="px-4 py-10 text-body text-ink-3 lg:px-5">
       Nothing to show. {display.showCompleted ? "" : "Completed conversations are hidden. "}
       <button
         type="button"
@@ -546,7 +545,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
   );
 
   const board = (
-    <div className="min-w-max px-4 pb-16 lg:px-6" style={{ ["--colw" as string]: "16.5rem" }}>
+    <div className="min-w-max px-4 pb-16 lg:px-5" style={{ ["--colw" as string]: "16.5rem" }}>
       <div
         className="sticky top-0 z-10 grid gap-2 bg-canvas pb-2 pt-3"
         style={{
@@ -675,7 +674,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
                         </span>
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-body text-ink">{c.task}</span>
+                        <span className="block truncate text-ui text-ink">{c.task}</span>
                         {(c.note || props.has("last")) && (
                           <span className="block truncate text-meta text-ink-3">{c.note ?? <LastLine c={c} />}</span>
                         )}
@@ -707,7 +706,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
     <AppShell activeChannelId={null} header={header} rail={false}>
       <div className="flex min-h-0 flex-1">
         <div className="flex min-w-0 flex-1 flex-col">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 pt-3 lg:px-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 pt-3 lg:px-5">
             <ProvenanceTag
               kind="seeded"
               title="Handoffs come from Reviews, placed by your review settings. The rest are seeded conversations."

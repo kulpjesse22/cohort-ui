@@ -64,15 +64,15 @@ export function AgentProfile({ agentId }: { agentId: AgentId }) {
    * and two rigid buttons in it left the name four pixels wide.
    */
   const header = (
-    <div className="flex items-center gap-3">
-      <Avatar agentId={agentId} size="md" />
-      <h2 className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.01em] text-ink">
+    <div className="flex items-center gap-2.5">
+      <Avatar agentId={agentId} size="sm" />
+      <h2 className="min-w-0 flex-1 truncate text-ui font-semibold text-ink">
         {name}
       </h2>
       <div className="flex shrink-0 items-center gap-1.5">
         <button
           onClick={() => setEditing((v) => !v)}
-          className="aff-fill rounded-md px-2.5 py-1.5 text-xs text-ink-2 hover:text-ink"
+          className="aff-fill flex h-7 items-center rounded-md px-2.5 text-meta text-ink-2 hover:text-ink"
         >
           {editing ? "Close" : "Customize"}
         </button>
@@ -88,7 +88,7 @@ export function AgentProfile({ agentId }: { agentId: AgentId }) {
       loadingContext={loadingContext}
     >
       {editing && custom && (
-        <div className="border-b border-line px-4 py-4 lg:px-6">
+        <div className="border-b border-line px-4 py-4 lg:px-5">
           <div className="mx-auto max-w-2xl">
             <AgentEditor
               agentId={agentId}

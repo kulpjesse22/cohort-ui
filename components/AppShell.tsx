@@ -53,6 +53,20 @@ const ACTIVITY_STATES: Array<{ label: string; details: HandoffDetails }> = [
   },
 ];
 
+/**
+ * A screen's name in the header: one line, the name in ink and what it is
+ * beside it in grey. The header is a single 44px row, so nothing stacks.
+ */
+export function PageTitle({ title, desc, lead }: { title: ReactNode; desc?: ReactNode; lead?: ReactNode }) {
+  return (
+    <div className="flex min-w-0 items-center gap-2.5">
+      {lead}
+      <h1 className="shrink-0 truncate text-ui font-semibold text-ink">{title}</h1>
+      {desc && <p className="hidden min-w-0 truncate text-ui text-ink-3 md:block">{desc}</p>}
+    </div>
+  );
+}
+
 export function AppShell({
   activeChannelId,
   header,
@@ -126,7 +140,7 @@ export function AppShell({
   const overlayOpen = sidebarOpen || railOpen;
 
   return (
-    <div className="relative flex h-screen w-full overflow-hidden bg-canvas">
+    <div className="relative flex h-screen w-full overflow-hidden bg-canvas lg:bg-sidebar">
       {overlayOpen && (
         <button
           aria-label="Close panel"
@@ -153,8 +167,12 @@ export function AppShell({
         />
       </div>
 
+      {/* The work sits in one inset panel on the shell's tone, the way Linear
+          frames it: a hairline edge, 8px in from the window. The context rail
+          is a column inside the same panel. Phones get it edge to edge. */}
+      <div className="flex min-w-0 flex-1 bg-canvas lg:my-2 lg:mr-2 lg:overflow-hidden lg:rounded-[10px] lg:border lg:border-line">
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-14 items-center gap-3 border-b border-line px-4 py-2 lg:px-6">
+        <header className="flex h-11 shrink-0 items-center gap-2 border-b border-line px-3 lg:px-5">
           <button
             aria-label="Open channels"
             onClick={() => setSidebarOpen(true)}
@@ -180,13 +198,14 @@ export function AppShell({
           <button
             onClick={() => setSearchOpen(true)}
             aria-label="Search"
-            className="aff flex h-10 w-10 items-center justify-center gap-2 rounded-md text-meta text-ink-3 hover:text-ink sm:h-8 sm:w-auto sm:px-2"
+            className="aff flex h-10 w-10 items-center justify-center gap-1.5 rounded-md text-ui text-ink-3 hover:text-ink sm:h-7 sm:w-auto sm:px-2"
           >
             <SearchIcon />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden font-mono text-label text-ink-3 sm:inline">
-              ⌘K
-            </kbd>
+            <span className="hidden items-center gap-0.5 sm:flex">
+              <kbd>⌘</kbd>
+              <kbd>K</kbd>
+            </span>
           </button>
 
           {rail && (
@@ -217,6 +236,8 @@ export function AppShell({
           />
         </div>
       )}
+
+      </div>
 
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>

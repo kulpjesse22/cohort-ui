@@ -57,7 +57,7 @@ export function AgentMasthead({
               four pixels — so the action that has a home down here took it. */}
           <Link
             href={`/c/${agentId}`}
-            className="flex min-h-8 shrink-0 items-center rounded-md bg-control px-3 text-meta font-semibold text-control-ink transition-opacity hover:opacity-90"
+            className="btn-primary flex h-7 shrink-0 items-center rounded-md px-3 text-meta font-medium"
           >
             Message #{agentId}
           </Link>
@@ -69,7 +69,7 @@ export function AgentMasthead({
 
         <div className="mt-5 max-w-lg">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">Rank</span>
+            <span className="text-label font-medium text-ink-3">Rank</span>
             {/* The roster's own word, not a name for the rung. Two vocabularies
                 for one fact is how "Lead" in the chip above ends up reading as
                 a different rank from "Principal" down here. */}

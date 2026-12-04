@@ -92,8 +92,8 @@ export function AgentActivityBar({ statuses }: { statuses: AgentStatus[] }) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[22rem] max-w-[calc(100vw-2rem)] rounded-lg border border-line-strong bg-canvas p-3 text-left shadow-2xl">
-          <div className="text-label font-medium uppercase tracking-[0.06em] text-ink-3">
+        <div className="absolute right-0 top-[calc(100%+0.6rem)] z-50 w-[22rem] max-w-[calc(100vw-2rem)] rounded-lg border border-line-strong bg-canvas p-3 text-left menu-pop">
+          <div className="text-label font-medium text-ink-3">
             Working now
           </div>
 

@@ -239,7 +239,7 @@ export function ShareMenu({
         >
           {items.map(row)}
           <div role="separator" className="my-1 h-px bg-line" />
-          <div className="px-2 pb-0.5 pt-1 text-label font-semibold uppercase tracking-[0.06em] text-ink-3" aria-hidden="true">
+          <div className="px-2 pb-0.5 pt-1 text-label font-medium text-ink-3" aria-hidden="true">
             Open in
           </div>
           <div role="group" aria-label="Open in">

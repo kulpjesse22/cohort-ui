@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ContextDoc } from "@/lib/harness";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { TeamTimeline } from "./TeamTimeline";
 
 export function ProjectView() {
@@ -29,16 +29,7 @@ export function ProjectView() {
   }, []);
 
   const header = (
-    <div className="flex items-center gap-3">
-      <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em] text-ink">
-          Project timeline
-        </h1>
-        <p className="truncate text-[11px] text-ink-3">
-          All work across the team — humans and agents — newest first.
-        </p>
-      </div>
-    </div>
+    <PageTitle title="Project timeline" desc="All work across the team, humans and agents, newest first." />
   );
 
   return (

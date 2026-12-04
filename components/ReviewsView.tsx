@@ -19,7 +19,7 @@ import {
 import { ARCHIVE_OPTIONS, STALE_STATUS_OPTIONS, labelOf } from "@/lib/settings";
 import { useReviewSettings } from "@/lib/useReviewSettings";
 import { ActorAvatar } from "./ActorAvatar";
-import { AppShell } from "./AppShell";
+import { AppShell, PageTitle } from "./AppShell";
 import { ArtifactLink } from "./ArtifactLink";
 import { DiffPanel } from "./DiffPanel";
 import { ArrowLeftIcon, BranchIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon } from "./Icons";
@@ -152,7 +152,7 @@ function Row({
         className="aff flex min-h-[3.25rem] items-center gap-3 rounded-md px-2.5 py-2"
       >
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-body ${selected ? "font-semibold text-ink" : "text-ink"}`}>{h.title}</span>
+          <span className={`block truncate text-ui ${selected ? "font-medium text-ink" : "text-ink"}`}>{h.title}</span>
           <span className={`mt-0.5 flex items-center gap-1.5 text-meta ${handoffTone(s.mark)}`}>
             <HandoffMark kind={s.mark} />
             <span className="truncate">{s.text}</span>
@@ -317,7 +317,7 @@ function ListBlock({ label, items }: { label: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <section className="mt-8">
-      <h3 className="border-b border-line pb-2 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">{label}</h3>
+      <h3 className="border-b border-line pb-2 text-label font-medium text-ink-3">{label}</h3>
       <ul className="mt-3 space-y-2">
         {items.map((item) => (
           <li key={item} className="flex gap-2.5 text-body text-ink-2">
@@ -483,10 +483,7 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
   const elsewhereBy = [...new Set(by.elsewhere.map((h) => nameOf(h.reviewerId)))];
 
   const header = (
-    <div className="min-w-0">
-      <h1 className="truncate text-heading font-semibold text-ink">Reviews</h1>
-      <p className="truncate text-meta text-ink-3">Work agents have handed to a person, and what became of it.</p>
-    </div>
+    <PageTitle title="Reviews" desc="Work agents have handed to a person, and what became of it." />
   );
 
   const list = (
@@ -578,7 +575,7 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
   let detail: ReactNode;
   if (!selected) {
     detail = (
-      <div className="flex-1 px-4 py-10 lg:px-6">
+      <div className="flex-1 px-4 py-10 lg:px-5">
         <p className="text-body text-ink-3">
           {routeId ? "No handoff by that name. It may have been renamed." : "Nothing has been handed to you yet."}
         </p>
@@ -597,7 +594,7 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
           : null;
     detail = (
       <>
-        <div className="border-b border-line px-4 pt-3 lg:px-6">
+        <div className="border-b border-line px-4 pt-3 lg:px-5">
           <div className="flex min-h-8 items-center gap-2">
             <Link
               href={listHref}
@@ -709,7 +706,7 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
           role="tabpanel"
           aria-labelledby={`tab-${tab}`}
           tabIndex={0}
-          className="min-h-0 flex-1 overflow-y-auto px-4 pb-16 pt-6 outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--aff-focus)] lg:px-6"
+          className="min-h-0 flex-1 overflow-y-auto px-4 pb-16 pt-6 outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--aff-focus)] lg:px-5"
         >
           {tab === "activity" && <ActivityTab h={selected} />}
           {tab === "guide" && <GuideTab h={selected} />}

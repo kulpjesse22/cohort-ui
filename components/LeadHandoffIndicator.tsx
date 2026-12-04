@@ -77,7 +77,7 @@ export function LeadHandoffIndicator({
       {/* The current. Three batons, phase-offset in CSS, running independently
           of whatever step the app is on — nothing about this restarts when the
           label changes, because a restart is a jump. */}
-      <span className="handoff-track z-30" aria-hidden="true">
+      <span className="handoff-track z-0" aria-hidden="true">
         <span className="handoff-baton" />
         <span className="handoff-baton" />
         <span className="handoff-baton" />
@@ -95,7 +95,7 @@ export function LeadHandoffIndicator({
         onClick={() => {
           if (interactive) setOpen((v) => !v);
         }}
-        className={`handoff-pill relative z-10 flex min-w-[10.5rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border bg-canvas px-3.5 py-2 text-[13px] font-semibold tracking-[-0.01em] outline-none transition-colors sm:min-w-[12rem] sm:px-4 sm:text-[14px] ${
+        className={`handoff-pill relative z-10 flex min-w-[10.5rem] items-center justify-center gap-2 whitespace-nowrap rounded-full border bg-canvas px-3.5 py-1.5 text-ui font-medium outline-none transition-colors sm:min-w-[12rem] sm:px-4 sm:text-[14px] ${
           interactive ? "cursor-pointer hover:bg-hover focus-visible:ring-2 focus-visible:ring-line-strong" : ""
         }`}
         aria-label={interactive ? `${label} Open handoff details` : label}
@@ -142,13 +142,13 @@ function HandoffDetailsPanel({
 }) {
   return (
     <div
-      className={`absolute top-[calc(100%+0.75rem)] z-50 w-[20rem] max-w-[calc(100vw-2rem)] rounded-lg border border-line-strong bg-canvas p-3 text-left text-ink shadow-2xl ${
+      className={`absolute top-[calc(100%+0.75rem)] z-50 w-[20rem] max-w-[calc(100vw-2rem)] rounded-lg border border-line-strong bg-canvas p-3 text-left text-ink menu-pop ${
         align === "center" ? "left-1/2 -translate-x-1/2" : "right-0"
       }`}
     >
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">Handoff</div>
+          <div className="text-label font-medium text-ink-3">Handoff</div>
           <div className="mt-0.5 text-heading font-semibold text-ink">{label}</div>
         </div>
         <button

@@ -139,7 +139,7 @@ export function DiffPanel({ file }: { file: DiffFile }) {
         </span>
       </header>
 
-      <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1fr)] border-b border-line text-label font-semibold uppercase tracking-[0.06em] text-ink-3 lg:grid">
+      <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1fr)] border-b border-line text-label font-medium text-ink-3 lg:grid">
         <span className="px-3 py-1.5">Change</span>
         <span className="border-l border-line px-3 py-1.5">After</span>
       </div>

@@ -80,7 +80,7 @@ export function ArtifactLink({ path }: { path: string }) {
             role="dialog"
             aria-modal="true"
             aria-label={path}
-            className="relative flex max-h-[78vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-line-strong bg-canvas shadow-2xl"
+            className="relative flex max-h-[78vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-line-strong bg-canvas menu-pop"
           >
             <div className="flex items-center gap-3 border-b border-line px-4 py-3">
               <span className="min-w-0 flex-1 truncate font-mono text-meta text-ink">

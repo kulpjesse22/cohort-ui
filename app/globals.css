@@ -9,73 +9,53 @@
    Defined once here, consumed as bg-canvas / text-ink / border-line etc.
    Components must not use raw zinc-* classes. See Agents/design.md § Colors. */
 
+/* The refresh of 2026-12-04 follows Linear: neutral greys, one shell tone for
+   the sidebar and the frame, the work in an inset panel with a hairline edge.
+   No warm ground. Hue is kept for agents, verdict marks and the brand mark. */
 :root {
   /* neutrals — light */
-  /* Warm neutrals, not pure grey. Notion's off-white reads as paper; #fff plus
-     zinc reads as a spreadsheet. The whole ramp now sits on the same warm axis
-     as the left rail (R−G ≈ 2, G−B ≈ 5) rather than the rail being the only
-     warm surface with a near-neutral white beside it.
+  --canvas: #ffffff; /* the inset panel: where the work is */
+  --panel: #fbfbfc; /* the context rail, a quiet step off canvas */
+  --raised: #f5f5f7; /* code, quoted files, wells */
+  --card: #ffffff; /* an object on a wash: a board card, a settings card */
 
-     `--panel` is the rail cream exactly. Two chrome rails two units apart read
-     as a mistake; matched, they read as one plane holding the content. */
-  --canvas: #fdfbf7;
-  --panel: #f7f3ec; /* right rail: the same cream as the left */
-  --raised: #f4efe6;
+  /* The shell: the sidebar and the frame around the panel share one tone. */
+  --sidebar: #f5f5f6;
+  --sidebar-ink: #1b1b1f;
+  --sidebar-ink-2: #4a4a54;
+  --sidebar-ink-3: #6a6a75; /* 4.9:1 on the shell */
+  --sidebar-line: #e6e6ea;
+  --sidebar-line-strong: #d4d4da;
+  --sidebar-hover: #ececef;
+  --sidebar-active: #e4e4e8;
+  --ink: #1b1b1f;
+  --ink-2: #4a4a54;
+  --ink-3: #6a6a75; /* 5.3:1 on canvas, 4.9:1 on raised: the metadata floor */
+  --ink-4: #a3a3ad;
+  --line: #ebebee;
+  --line-strong: #dcdce1;
+  --hover: #f5f5f7;
+  --active: #ebebee;
 
-  /* The third neutral: the left sidebar carries its own identity in both
-     themes, the way Slack's does. In light mode that identity is a soft
-     cream — warmer than canvas rather than darker than it, so the rail reads
-     as its own surface without the hard dark/light seam down the middle of
-     the window. It keeps a separate text scale because its ground is warmer
-     than canvas and the neutral ink ramp goes slightly cold on it.
+  /* inverted control (Send, the primary action): ink on a light ground */
+  --control: #1b1b1f;
+  --control-ink: #ffffff;
 
-     Ground and ink are gennydee.com/work: #f7f3ec under #17140f. The ink
-     steps are that same ink flattened onto the cream at 70% and 60% — the
-     site's own 55% step lands at 3.96:1, which is fine for its display type
-     and not for 10px uppercase labels, so the rail stops at 60%. */
-  --sidebar: #f7f3ec;
-  --sidebar-ink: #17140f;
-  --sidebar-ink-2: #5a5751; /* ink at 70% */
-  --sidebar-ink-3: #716d67; /* ink at 60% — 4.65:1, the last step that passes */
-  --sidebar-line: #e6e0d4;
-  --sidebar-line-strong: #d5cdbc;
-  --sidebar-hover: #efe9dd;
-  --sidebar-active: #e6dfd0;
-  --ink: #1b1813;
-  --ink-2: #57534a;
-  /* Darkened past a straight warm translation of #78746c. That value was
-     4.12:1 on --raised — under 4.5 before this change and still under it
-     after — and ink-3 carries 10–11px labels. #706b60 clears both grounds. */
-  --ink-3: #706b60;
-  --ink-4: #a8a296;
-  --line: #e9e3d8;
-  --line-strong: #d9d1c2;
-  --hover: #f4efe6;
-  --active: #e9e3d8;
+  --scrim: rgb(15 15 20 / 0.4);
 
-  /* inverted control (the Send button): dark pill on light ground */
-  --control: #1f1b15;
-  --control-ink: #fdfbf7;
-
-  /* Behind a drawer or dialog. Warm ink, not pure black, so the cream under it
-     dims instead of going grey. */
-  --scrim: rgb(27 24 19 / 0.45);
-
-  /* Signature accent — fixed across both themes, not a semantic or per-agent
-     hue. Reserved for a small, deliberate set of brand-only moments (app
-     icon, primary landing CTA, tour spotlight) so it keeps standing out
-     rather than blending into decoration. See Agents/design.md § Colors. */
+  /* The brand hue. It lives in the mark and the tour's progress, nowhere
+     else: colour sits in marks, not in words or buttons. */
   --brand: #ff1493;
   --brand-ink: #ffffff;
 
-  /* meaning — light steps darker to hold contrast on a bright ground */
-  --approved: #047857; /* emerald-700 */
+  /* meaning — carried by the mark; the word beside it stays ink */
+  --approved: #0a7d5a;
   --approved-bg: rgb(16 185 129 / 0.1);
   --approved-line: rgb(16 185 129 / 0.35);
-  --fixes: #b45309; /* amber-700 */
+  --fixes: #b45309;
   --fixes-bg: rgb(245 158 11 / 0.12);
   --fixes-line: rgb(245 158 11 / 0.4);
-  --revise: #be123c; /* rose-700 */
+  --revise: #c2254a;
   --revise-bg: rgb(244 63 94 / 0.1);
   --revise-line: rgb(244 63 94 / 0.35);
 
@@ -85,46 +65,50 @@
   --agent-teal: #0d9488;
   --agent-amber: #b45309;
   --agent-rose: #e11d48;
-  --agent-tint: 0.12;
-  --agent-ring: 0.3;
+  --agent-tint: 0.1;
+  --agent-ring: 0.24;
+
+  /* One duration and one curve for every control. */
+  --dur: 140ms;
+  --ease-ui: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .dark {
   /* neutrals — dark */
-  --canvas: #1a1a1c;
-  --panel: #131315; /* sits with the sidebar rather than below it */
-  --raised: #212124;
+  --canvas: #161618;
+  --panel: #131315;
+  --raised: #1e1e21;
+  --card: #1d1d20;
 
-  /* Still distinct from canvas and rail, just with less distance to travel. */
-  --sidebar: #131319;
-  --sidebar-ink: #f4f4f5;
-  --sidebar-ink-2: #a1a1aa;
-  --sidebar-ink-3: #71717a;
-  --sidebar-line: #27272a;
-  --sidebar-line-strong: #3f3f46;
-  --sidebar-hover: #1d1d23;
-  --sidebar-active: #2a2a31;
-  --ink: #f4f4f5; /* zinc-100 */
-  --ink-2: #a1a1aa; /* zinc-400 */
-  --ink-3: #71717a; /* zinc-500 */
-  --ink-4: #52525b; /* zinc-600 */
-  --line: #27272a; /* zinc-800 */
-  --line-strong: #3f3f46; /* zinc-700 */
-  --hover: #18181b; /* zinc-900 */
-  --active: #27272a; /* zinc-800 */
+  --sidebar: #0e0e10;
+  --sidebar-ink: #f1f1f3;
+  --sidebar-ink-2: #a2a2ad;
+  --sidebar-ink-3: #7d7d89;
+  --sidebar-line: #212125;
+  --sidebar-line-strong: #34343a;
+  --sidebar-hover: #19191c;
+  --sidebar-active: #222226;
+  --ink: #f1f1f3;
+  --ink-2: #a2a2ad;
+  --ink-3: #82828e; /* 4.7:1 on canvas */
+  --ink-4: #55555f;
+  --line: #242428;
+  --line-strong: #34343a;
+  --hover: #1c1c1f;
+  --active: #26262a;
 
-  --control: #f4f4f5;
-  --control-ink: #18181b;
+  --control: #f1f1f3;
+  --control-ink: #161618;
 
   --scrim: rgb(0 0 0 / 0.6);
 
-  --approved: #6ee7b7; /* emerald-300 */
+  --approved: #5fd4a6;
   --approved-bg: rgb(16 185 129 / 0.1);
   --approved-line: rgb(16 185 129 / 0.4);
-  --fixes: #fcd34d; /* amber-300 */
+  --fixes: #f0c060;
   --fixes-bg: rgb(245 158 11 / 0.1);
   --fixes-line: rgb(245 158 11 / 0.4);
-  --revise: #fda4af; /* rose-300 */
+  --revise: #f58aa0;
   --revise-bg: rgb(244 63 94 / 0.1);
   --revise-line: rgb(244 63 94 / 0.4);
 
@@ -133,14 +117,15 @@
   --agent-teal: #5eead4;
   --agent-amber: #fcd34d;
   --agent-rose: #fda4af;
-  --agent-tint: 0.2;
-  --agent-ring: 0.3;
+  --agent-tint: 0.18;
+  --agent-ring: 0.28;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
   --color-panel: var(--panel);
   --color-raised: var(--raised);
+  --color-card: var(--card);
   --color-sidebar: var(--sidebar);
   --color-sidebar-ink: var(--sidebar-ink);
   --color-sidebar-ink-2: var(--sidebar-ink-2);
@@ -175,38 +160,51 @@
 
   --font-sans: var(--font-sans-ui);
   --font-mono: var(--font-mono-ui);
-  --font-display: var(--font-display-ui);
+  --font-display: var(--font-sans-ui);
 
-  /* The type scale. Eight steps, each with one job; see Agents/design.md §
-     Typography. `hero`, `lead`, `title` and `figure` are the display face, and
-     a screen uses one of them for the thing that leads it. */
-  --text-hero: 3.5rem;
-  --text-hero--line-height: 0.98;
-  --text-hero--letter-spacing: -0.035em;
-  --text-lead: 2.5rem;
-  --text-lead--line-height: 1.04;
+  /* Linear's weights, read from its own computed styles. Inter is variable,
+     so 510 and 590 render exactly. Never write a raw weight. */
+  --font-weight-medium: 510;
+  --font-weight-semibold: 590;
+  --font-weight-bold: 680;
+
+  /* The type scale; see Agents/design.md § Typography. Chrome sits at 13px
+     (`text-ui`, and `text-sm` resolves to it). `hero`, `lead`, `title` and
+     `figure` are for the one thing that leads a screen: the same face, set
+     larger and tighter. Emphasis comes from tone steps, not extra sizes. */
+  --text-hero: 3.25rem;
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.036em;
+  --text-lead: 2rem;
+  --text-lead--line-height: 1.1;
   --text-lead--letter-spacing: -0.03em;
-  --text-title: 1.75rem;
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.025em;
-  --text-figure: 2rem;
-  --text-figure--line-height: 1;
-  --text-figure--letter-spacing: -0.03em;
-  --text-heading: 0.9375rem;
-  --text-heading--line-height: 1.35;
-  --text-heading--letter-spacing: -0.01em;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.024em;
+  --text-figure: 1.5rem;
+  --text-figure--line-height: 1.1;
+  --text-figure--letter-spacing: -0.024em;
+  --text-heading: 0.875rem;
+  --text-heading--line-height: 1.4;
+  --text-heading--letter-spacing: -0.012em;
   --text-body: 0.875rem;
-  --text-body--line-height: 1.62;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.011em;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.45;
+  --text-ui--letter-spacing: -0.008em;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.45;
   --text-meta: 0.75rem;
   --text-meta--line-height: 1.45;
-  --text-label: 0.6875rem;
-  --text-label--line-height: 1.3;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.35;
 }
 
-/* The lead face sits on its optical size for display, and a touch narrower so
-   a two-word headline holds one line at 390. */
+/* The lead is Inter's display cut: the same family at its largest optical
+   size, so a headline is sharper without being a second typeface. */
 .font-display {
-  font-variation-settings: "opsz" 60, "wdth" 92;
+  font-variation-settings: "opsz" 32;
 }
 
 /* Agent identity: one class per agent so the hue, its tint, and its ring all
@@ -228,32 +226,10 @@
 }
 
 /* A relay token is an identity, not a portrait. On this strip the subject is
-   the work moving between people, so the actors are reduced to colour — a
-   glossy bead, lit from the upper left, the way a physical counter would be. */
+   the work moving between people, so the actors are reduced to colour: a
+   flat disc of the agent's hue. No gloss, no highlight. */
 .relay-token {
-  background:
-    radial-gradient(
-      circle at 34% 28%,
-      color-mix(in srgb, var(--hue) 45%, white) 0%,
-      var(--hue) 52%,
-      color-mix(in srgb, var(--hue) 86%, black) 100%
-    );
-  box-shadow:
-    inset 0 -1px 2px color-mix(in srgb, var(--hue) 70%, black),
-    inset 0 1px 1px color-mix(in srgb, var(--hue) 40%, white);
-}
-
-/* The specular catch. Small, offset, and soft — enough to read as a sphere. */
-.relay-token::after {
-  content: "";
-  position: absolute;
-  top: 16%;
-  left: 24%;
-  width: 30%;
-  height: 22%;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.75);
-  filter: blur(1px);
+  background: var(--hue);
 }
 
 .lead-handoff {
@@ -262,17 +238,17 @@
 }
 
 .handoff-bead {
-  background: color-mix(in srgb, var(--hue) 9%, var(--canvas));
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--hue) 26%, transparent),
-    0 0 0 5px color-mix(in srgb, var(--hue) 10%, transparent);
+  background: var(--canvas);
+  box-shadow: 0 0 0 1px var(--line-strong);
 }
 
+/* The pill is a hairline and ink. Its three dots keep the lead's hue. */
 .handoff-pill {
-  border-color: color-mix(in srgb, var(--lead-handoff-hue) 18%, var(--line));
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.04),
-    inset 0 0 0 1px color-mix(in srgb, var(--lead-handoff-hue) 8%, transparent);
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+.handoff-pill .handoff-dot {
+  color: var(--lead-handoff-hue);
 }
 
 .handoff-dot {
@@ -309,9 +285,10 @@
 }
 
 .agent-trust-popover {
-  box-shadow:
-    0 18px 55px rgb(0 0 0 / 0.22),
-    0 0 0 1px color-mix(in srgb, var(--hue) 8%, transparent);
+  box-shadow: 0 6px 24px rgb(20 20 30 / 0.1), 0 1px 2px rgb(20 20 30 / 0.05);
+}
+.dark .agent-trust-popover {
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.55);
 }
 
 @keyframes handoff-pulse {
@@ -402,8 +379,17 @@
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 .safe-x {
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+@media (min-width: 1024px) {
+  .safe-x {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .safe-b {
+    padding-bottom: 1.25rem;
+  }
 }
 
 /* Momentum scrolling inside the panes, and no rubber-banding of the page. */
@@ -415,6 +401,30 @@ body {
 body {
   background: var(--canvas);
   color: var(--ink);
+  font-feature-settings: "cv01", "ss03", "calt";
+  letter-spacing: -0.011em;
+}
+/* Mono is the repo record; it keeps its own spacing. */
+.font-mono,
+pre,
+code,
+kbd {
+  letter-spacing: 0;
+  font-feature-settings: normal;
+}
+/* A keyboard hint is drawn as a key. */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--ink-3);
 }
 
 /* Theme swap should feel like a setting changing, not a page repainting. */
@@ -433,7 +443,7 @@ body * {
 
 /* --- Affordances ----------------------------------------------------------
    How a control answers the hand, borrowed from Linear's behaviour and drawn
-   in Cohort's own warm ink. A control is pressed *into* its surface: a faint
+   in Cohort's neutral ink. A control is pressed *into* its surface: a faint
    ink tint plus a soft inset shadow on hover, a little deeper on press. No
    outline and no border change at any point. Fills are mixed from ink rather
    than taken from the hover token so the same rule reads on canvas, the rails
@@ -447,25 +457,25 @@ body * {
    - `chip`     a filter or tag: plain text off, filled when selected
    - `tip`      a tooltip from `data-tip`, shown on hover and keyboard focus */
 :root {
-  --aff-fill: rgb(27 24 19 / 0.05);
-  --aff-fill-press: rgb(27 24 19 / 0.085);
-  --aff-sel: rgb(27 24 19 / 0.075);
-  --aff-inset: inset 0 1px 2px rgb(27 24 19 / 0.09);
-  --aff-inset-press: inset 0 1px 3px rgb(27 24 19 / 0.15);
-  --aff-focus: rgb(27 24 19 / 0.34);
-  --seg-track: rgb(27 24 19 / 0.055);
-  --seg-pill: #fffdf9;
-  --seg-raise: 0 1px 2px rgb(27 24 19 / 0.1), 0 0 0 0.5px rgb(27 24 19 / 0.07);
+  --aff-fill: rgb(20 20 30 / 0.045);
+  --aff-fill-press: rgb(20 20 30 / 0.075);
+  --aff-sel: rgb(20 20 30 / 0.065);
+  --aff-inset: inset 0 1px 1.5px rgb(20 20 30 / 0.06);
+  --aff-inset-press: inset 0 1px 2.5px rgb(20 20 30 / 0.12);
+  --aff-focus: rgb(20 20 30 / 0.36);
+  --seg-track: rgb(20 20 30 / 0.05);
+  --seg-pill: #ffffff;
+  --seg-raise: 0 1px 2px rgb(20 20 30 / 0.08), 0 0 0 0.5px rgb(20 20 30 / 0.08);
 }
 .dark {
-  --aff-fill: rgb(244 244 245 / 0.055);
-  --aff-fill-press: rgb(244 244 245 / 0.08);
-  --aff-sel: rgb(244 244 245 / 0.09);
+  --aff-fill: rgb(244 244 250 / 0.055);
+  --aff-fill-press: rgb(244 244 250 / 0.085);
+  --aff-sel: rgb(244 244 250 / 0.08);
   --aff-inset: inset 0 1px 2px rgb(0 0 0 / 0.42);
   --aff-inset-press: inset 0 1px 3px rgb(0 0 0 / 0.6);
   --aff-focus: rgb(244 244 245 / 0.4);
   --seg-track: rgb(244 244 245 / 0.06);
-  --seg-pill: #2b2b30;
+  --seg-pill: #2a2a2f;
   --seg-raise: 0 1px 2px rgb(0 0 0 / 0.5), 0 0 0 0.5px rgb(255 255 255 / 0.06);
 }
 
@@ -474,8 +484,8 @@ body * {
 .seg > *,
 .chip {
   transition-property: background-color, box-shadow, color, opacity;
-  transition-duration: 120ms;
-  transition-timing-function: ease-out;
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease-ui);
   outline: none;
 }
 .aff-fill {
@@ -583,12 +593,12 @@ body * {
    for a person. Cards have no border; they sit raised on the wash and answer
    the hand with the same soft indent as every other control. */
 :root {
-  --col-tint: rgb(27 24 19 / 0.022);
-  --col-tint-strong: rgb(27 24 19 / 0.045);
+  --col-tint: rgb(20 20 30 / 0.028);
+  --col-tint-strong: rgb(20 20 30 / 0.05);
 }
 .dark {
-  --col-tint: rgb(244 244 245 / 0.018);
-  --col-tint-strong: rgb(244 244 245 / 0.04);
+  --col-tint: rgb(244 244 250 / 0.022);
+  --col-tint-strong: rgb(244 244 250 / 0.045);
 }
 .board-col {
   background-color: var(--col-tint);
@@ -604,7 +614,8 @@ body * {
   background: linear-gradient(var(--col-tint-strong), var(--col-tint-strong)), var(--canvas);
 }
 .board-card {
-  background-color: var(--raised);
+  background-color: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 1px rgb(20 20 30 / 0.03);
   outline: none;
   transition-property: background-image, box-shadow;
   transition-duration: 120ms;
@@ -613,16 +624,16 @@ body * {
 @media (hover: hover) {
   .board-card:hover {
     background-image: linear-gradient(var(--aff-fill), var(--aff-fill));
-    box-shadow: var(--aff-inset);
+    box-shadow: 0 0 0 1px var(--line-strong);
   }
 }
 .board-card:active {
   background-image: linear-gradient(var(--aff-fill-press), var(--aff-fill-press));
-  box-shadow: var(--aff-inset-press);
+  box-shadow: 0 0 0 1px var(--line-strong), var(--aff-inset-press);
   transition-duration: 60ms;
 }
 .board-card:focus-visible {
-  box-shadow: var(--aff-inset), inset 0 0 0 1.5px var(--aff-focus);
+  box-shadow: 0 0 0 1px var(--line-strong), inset 0 0 0 1.5px var(--aff-focus);
 }
 @media (prefers-reduced-motion: reduce) {
   .board-card {
@@ -636,9 +647,9 @@ body * {
    highlighting. Added and removed lines also carry a + or − in the gutter, so
    the tint repeats what the sign says. */
 :root {
-  --switch-off: #d9d1c2;
-  --switch-knob: #fffdf9;
-  --code-bg: #fbf8f2;
+  --switch-off: #d4d4da;
+  --switch-knob: #ffffff;
+  --code-bg: #fbfbfc;
   --diff-add-bg: rgb(22 140 80 / 0.1);
   --diff-del-bg: rgb(200 50 50 / 0.085);
   --diff-add-ink: #1d6b45;
@@ -647,12 +658,12 @@ body * {
   --syn-string: #4d6a26;
   --syn-type: #2d5d7c;
   --syn-number: #8a5300;
-  --syn-comment: #716b60;
+  --syn-comment: #6a6a75;
 }
 .dark {
-  --switch-off: #3f3f46;
-  --switch-knob: #a1a1aa;
-  --code-bg: #161618;
+  --switch-off: #3a3a41;
+  --switch-knob: #a2a2ad;
+  --code-bg: #131315;
   --diff-add-bg: rgb(52 211 153 / 0.1);
   --diff-del-bg: rgb(248 113 113 / 0.1);
   --diff-add-ink: #86d9b0;
@@ -838,9 +849,7 @@ body * {
   height: 6px;
   width: 6px;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--lead-handoff-hue) 70%, transparent);
-  box-shadow: 0 0 14px 6px color-mix(in srgb, var(--lead-handoff-hue) 28%, transparent);
-  filter: blur(1.5px);
+  background: var(--lead-handoff-hue);
   animation: handoff-baton 11s linear infinite;
 }
 
@@ -1481,4 +1490,65 @@ body * {
   .crew[data-state="asleep"] .zzz {
     opacity: 0.9;
   }
+}
+
+/* --- Refresh, 2026-12-04 ---------------------------------------------------
+   Small parts the Linear pass added. See Agents/design.md. */
+
+/* Mono marks the record and stays a step under the text beside it. */
+.font-mono.text-label {
+  font-size: 0.6875rem;
+}
+
+/* Floating layers (menus, popovers, the palette) are the only things with a
+   shadow: they really do sit over the page. */
+.menu-pop {
+  box-shadow: 0 6px 24px rgb(20 20 30 / 0.1), 0 1px 2px rgb(20 20 30 / 0.05);
+}
+.dark .menu-pop {
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.55);
+}
+
+/* Compose: the one raised control on the shell, a white key with a hairline. */
+.compose-btn {
+  background-color: var(--card);
+  box-shadow: 0 0 0 1px var(--sidebar-line-strong), 0 1px 1px rgb(20 20 30 / 0.04);
+  outline: none;
+  transition: background-color var(--dur) var(--ease-ui), box-shadow var(--dur) var(--ease-ui);
+}
+@media (hover: hover) {
+  .compose-btn:hover {
+    background-image: linear-gradient(var(--aff-fill), var(--aff-fill));
+  }
+}
+.compose-btn:active {
+  box-shadow: 0 0 0 1px var(--sidebar-line-strong), var(--aff-inset-press);
+}
+.compose-btn:focus-visible {
+  box-shadow: 0 0 0 1px var(--sidebar-line-strong), 0 0 0 3px var(--aff-fill-press);
+}
+
+/* The primary action: ink on the ground, never the brand hue. */
+.btn-primary {
+  background-color: var(--control);
+  color: var(--control-ink);
+  outline: none;
+  transition: opacity var(--dur) var(--ease-ui), box-shadow var(--dur) var(--ease-ui);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    opacity: 0.88;
+  }
+}
+.btn-primary:active {
+  opacity: 0.8;
+}
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 2px var(--canvas), 0 0 0 3.5px var(--aff-focus);
+}
+
+/* An object card: white on the page with a hairline, no fill and no shadow. */
+.card {
+  background-color: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
 }

@@ -33,7 +33,7 @@ function continues(prev: Message | undefined, m: Message): boolean {
 
 function ThreadSkeleton() {
   return (
-    <div className="flex-1 space-y-5 overflow-y-auto px-4 py-5 lg:px-6">
+    <div className="flex-1 space-y-5 overflow-y-auto px-4 py-5 lg:px-5">
       {[0, 1, 2].map((i) => (
         <div key={i} className="flex animate-pulse gap-3">
           <div className="h-9 w-9 shrink-0 rounded-[8px] bg-raised" />
@@ -59,7 +59,7 @@ function DayDivider({ label }: { label: string }) {
 
 function TypingRow({ agentId }: { agentId: AgentId }) {
   return (
-    <div className="flex gap-3 px-4 py-1.5 lg:px-6">
+    <div className="flex gap-3 px-4 py-1.5 lg:px-5">
       <div className="w-9 shrink-0">
         <Avatar agentId={agentId} />
       </div>
@@ -116,7 +116,7 @@ export function MessageThread({
 
   return (
     <div className="flex-1 overflow-y-auto pb-3 pt-2">
-      {provenance && <div className="px-4 pt-2 lg:px-6">{provenance}</div>}
+      {provenance && <div className="px-4 pt-2 lg:px-5">{provenance}</div>}
       {messages.map((message, i) => {
         const prev = messages[i - 1];
         const grouped = continues(prev, message);
@@ -127,13 +127,13 @@ export function MessageThread({
         return (
           <div key={message.id}>
             {newDay && (
-              <div className="px-4 lg:px-6">
+              <div className="px-4 lg:px-5">
                 <DayDivider label={formatDay(message.ts)} />
               </div>
             )}
 
             <div
-              className={`group flex gap-3 px-4 transition-colors hover:bg-hover lg:px-6 ${
+              className={`group flex gap-3 px-4 transition-colors hover:bg-hover lg:px-5 ${
                 grouped ? "py-0.5" : "mt-1 py-1.5"
               }`}
             >

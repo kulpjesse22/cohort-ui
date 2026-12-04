@@ -1,41 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import { Lato, JetBrains_Mono, Bricolage_Grotesque } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Lato is what Slack ships in its product UI. Humanist rather than geometric:
-// open apertures and warmer letterforms, which is the difference between
-// "workplace tool" and "generated dashboard". Slack's headline face, Larsseit,
-// is proprietary and not licensable, so Lato does the whole job here.
-const sans = Lato({
+// Inter, variable, with its optical size axis: the face Linear sets its
+// product in. One family does the whole job. Weights are 400 / 510 / 590 / 680
+// (tokens in globals.css), and the `cv01` and `ss03` alternates are switched
+// on for the body there. Lato, the previous face, read soft and dated at UI
+// sizes and had no weight between regular and bold.
+const sans = Inter({
   variable: "--font-sans-ui",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-// Lato has no monospace companion. JetBrains Mono has a tall x-height, so file
-// paths sit optically level with Lato body text instead of shrinking beside it.
+// Mono marks the repo record: file paths, SHAs, file contents. JetBrains Mono
+// has a tall x-height, so a path sits level with the text beside it.
 const mono = JetBrains_Mono({
   variable: "--font-mono-ui",
   subsets: ["latin"],
   display: "swap",
 });
 
-// The lead face: one element per screen (a title, a figure, the promotion).
-// A grotesk with ink traps and a heavy end, close to the wordmark's weight,
-// so the thing that leads a screen sounds like the product rather than the
-// interface around it. Lato reads and operates; mono marks the repo record.
-const display = Bricolage_Grotesque({
-  variable: "--font-display-ui",
-  subsets: ["latin"],
-  axes: ["opsz", "wdth"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "Cohort — HAI-Harness",
-  description: "A Slack-style workspace for the HAI-Harness agent roster.",
+  description: "A workspace for the HAI-Harness agent roster.",
   applicationName: "Cohort",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "Cohort" },
@@ -50,8 +40,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfbf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a1c" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e10" },
   ],
 };
 
@@ -87,14 +77,14 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${display.variable} h-full antialiased`}
+      className={`${sans.variable} ${mono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         {/* Browsers hide a nonce from the DOM after parsing, so hydration sees "". */}
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
-      <body className="flex h-full min-h-full flex-col bg-canvas">{children}</body>
+      <body className="flex h-full min-h-full flex-col bg-canvas text-ui">{children}</body>
     </html>
   );
 }

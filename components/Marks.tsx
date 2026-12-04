@@ -66,11 +66,14 @@ function VerdictGlyph({ verdict }: { verdict: Verdict }) {
   );
 }
 
-/** A verdict is a mark and its word, in the verdict's hue. Never a filled box. */
+/**
+ * A verdict is a mark and its word. The mark carries the verdict's hue; the
+ * word stays ink, so colour sits in the mark and never in text.
+ */
 export function VerdictMark({ verdict }: { verdict: Verdict }) {
   return (
-    <span className={`inline-flex items-center gap-1 text-meta font-semibold ${VERDICT_TONE[verdict]}`}>
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="shrink-0">
+    <span className="inline-flex items-center gap-1.5 text-meta font-medium text-ink">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className={`shrink-0 ${VERDICT_TONE[verdict]}`}>
         <VerdictGlyph verdict={verdict} />
       </svg>
       {verdict}
@@ -213,8 +216,9 @@ export function HandoffMark({ kind, className }: { kind: HandoffMarkKind; classN
   );
 }
 
+/** The tone of the words beside a handoff mark. The mark has the hue; the words do not. */
 export function handoffTone(kind: HandoffMarkKind): string {
-  return HANDOFF_TONE[kind] ?? "text-ink-3";
+  return kind === "revising" || kind === "approved" || kind === "fixes" ? "text-ink-2" : "text-ink-3";
 }
 
 /**

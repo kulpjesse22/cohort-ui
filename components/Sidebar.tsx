@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { AGENT_ORDER, AGENTS, type AgentId } from "@/lib/agents";
 import { parseFlags, useLocalState } from "@/lib/useLocalState";
 import { Avatar } from "./Avatar";
+import { Wordmark } from "./Brand";
 import { ThemeToggle } from "./ThemeToggle";
 import { RankTicks } from "./Marks";
 import {
@@ -63,7 +63,7 @@ function Row({
       href={href}
       onClick={onNavigate}
       aria-current={current ? "page" : undefined}
-      className={`aff flex min-h-8 w-full items-center gap-2 rounded-md px-2 text-left ${indent ? "pl-7" : ""} ${
+      className={`aff flex min-h-9 w-full items-center gap-2 rounded-md px-2 text-left lg:min-h-7 ${indent ? "pl-[30px]" : ""} ${
         current ? "text-sidebar-ink" : "text-sidebar-ink-2 hover:text-sidebar-ink"
       }`}
     >
@@ -90,21 +90,21 @@ function Group({
   children: ReactNode;
 }) {
   return (
-    <section className="mt-4">
+    <section className="mt-5">
       <h2>
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={`nav-${id}`}
-          className="aff flex min-h-7 items-center gap-1 rounded-md px-2 text-label font-semibold uppercase tracking-[0.06em] text-sidebar-ink-3 hover:text-sidebar-ink-2"
+          className="aff flex min-h-6 items-center gap-1 rounded-md px-2 text-label font-medium text-sidebar-ink-3 hover:text-sidebar-ink-2"
         >
           {label}
           <ChevronDownIcon className={`h-3 w-3 ${open ? "" : "-rotate-90"}`} />
         </button>
       </h2>
       {open && (
-        <div id={`nav-${id}`} className="mt-0.5 space-y-0.5">
+        <div id={`nav-${id}`} className="mt-1 space-y-px">
           {children}
         </div>
       )}
@@ -144,7 +144,7 @@ function WorkspaceMenu({ onNavigate }: { onNavigate?: () => void }) {
     }
   }
 
-  const item = "aff flex min-h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-body text-ink";
+  const item = "aff flex min-h-8 w-full items-center gap-2.5 rounded-md px-2 text-left text-ui text-ink";
 
   return (
     <div ref={wrap} className="relative min-w-0 flex-1">
@@ -161,10 +161,10 @@ function WorkspaceMenu({ onNavigate }: { onNavigate?: () => void }) {
             setOpen(true);
           }
         }}
-        className="aff flex h-9 max-w-full items-center gap-1.5 rounded-md px-1.5 text-sidebar-ink-3 hover:text-sidebar-ink"
+        className="aff flex h-8 max-w-full items-center gap-1.5 rounded-md px-2 text-sidebar-ink"
       >
-        <Image src="/cohort-wordmark-transparent.png" alt="" width={1550} height={440} priority className="h-auto w-[5.25rem]" />
-        <ChevronDownIcon className="h-3.5 w-3.5" />
+        <Wordmark />
+        <ChevronDownIcon className="h-3 w-3 text-sidebar-ink-3" />
       </button>
       {open && (
         <div
@@ -172,15 +172,15 @@ function WorkspaceMenu({ onNavigate }: { onNavigate?: () => void }) {
           role="menu"
           aria-label="Workspace"
           onKeyDown={onKey}
-          className="absolute left-0 top-[calc(100%+4px)] z-50 w-64 rounded-lg border border-line-strong bg-canvas p-1 text-ink"
+          className="menu-pop absolute left-0 top-[calc(100%+4px)] z-50 w-64 rounded-lg border border-line-strong bg-canvas p-1 text-ink"
         >
-          <div className="px-2 pb-1 pt-1.5 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">Workspace</div>
+          <div className="px-2 pb-1 pt-1.5 text-label font-medium text-ink-3">Workspace</div>
           <div className="flex items-start gap-2.5 px-2 py-1.5">
             <span className="mt-0.5 text-approved">
               <CheckIcon />
             </span>
             <span className="min-w-0">
-              <span className="block text-body text-ink">Cohort</span>
+              <span className="block text-ui font-medium text-ink">Cohort</span>
               <span className="block text-meta text-ink-3">Reads this repository&rsquo;s harness. The one workspace there is.</span>
             </span>
           </div>
@@ -224,15 +224,15 @@ export function Sidebar({
   const agentIsHere = (id: AgentId) => pathname === `/agent/${id}` || activeChannelId === id || reviewAgent === id;
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-sidebar-line bg-sidebar text-sm shadow-2xl lg:shadow-none">
-      <div className="flex items-center gap-0.5 px-2 pb-1 pt-2.5">
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-sidebar-line bg-sidebar text-ui shadow-2xl lg:w-60 lg:border-r-0 lg:shadow-none">
+      <div className="flex items-center gap-0.5 px-2 pb-1 pt-2.5 lg:pt-3">
         <WorkspaceMenu onNavigate={onNavigate} />
         <button
           type="button"
           onClick={onSearch}
           aria-label="Search"
           data-tip="Search ⌘K"
-          className="aff tip flex h-8 w-8 items-center justify-center rounded-md text-sidebar-ink-3 hover:text-sidebar-ink"
+          className="aff tip flex h-7 w-7 items-center justify-center rounded-md text-sidebar-ink-3 hover:text-sidebar-ink"
         >
           <SearchIcon />
         </button>
@@ -241,14 +241,14 @@ export function Sidebar({
           onClick={onNavigate}
           aria-label="New agent task: brief Claudia"
           data-tip="New task"
-          className="aff-fill tip flex h-8 w-8 items-center justify-center rounded-md text-sidebar-ink-2 hover:text-sidebar-ink"
+          className="compose-btn tip flex h-7 w-7 items-center justify-center rounded-md text-sidebar-ink-2 hover:text-sidebar-ink"
         >
           <ComposeIcon />
         </Link>
       </div>
 
-      <nav aria-label="Cohort" className="flex flex-1 flex-col overflow-y-auto px-2 pb-3 pt-1">
-        <div className="space-y-0.5">
+      <nav aria-label="Cohort" className="flex flex-1 flex-col overflow-y-auto px-2 pb-3 pt-2">
+        <div className="space-y-px">
           <Row href="/reviews" icon={<InboxIcon />} label="Inbox" current={on("/reviews") && !reviewAgent} onNavigate={onNavigate} />
           <Row href="/agents" icon={<AgentsIcon />} label="My agents" current={on("/agents")} onNavigate={onNavigate} />
         </div>
@@ -284,7 +284,7 @@ export function Sidebar({
                     href={`/agent/${id}`}
                     onClick={onNavigate}
                     aria-current={pathname === `/agent/${id}` ? "page" : undefined}
-                    className={`aff flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2 ${
+                    className={`aff flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-md px-2 lg:min-h-7 ${
                       pathname === `/agent/${id}` ? "text-sidebar-ink" : "text-sidebar-ink-2 hover:text-sidebar-ink"
                     }`}
                   >
@@ -304,13 +304,13 @@ export function Sidebar({
                     aria-expanded={expanded}
                     aria-controls={`nav-agent-${id}`}
                     aria-label={`${expanded ? "Hide" : "Show"} ${agent.name}'s conversations and reviews`}
-                    className="aff ml-0.5 flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-sidebar-ink-3 hover:text-sidebar-ink"
+                    className="aff ml-px flex h-9 w-6 shrink-0 items-center justify-center rounded-md text-sidebar-ink-3 hover:text-sidebar-ink lg:h-7"
                   >
-                    {expanded ? <ChevronDownIcon className="h-3.5 w-3.5" /> : <ChevronRightIcon className="h-3.5 w-3.5" />}
+                    {expanded ? <ChevronDownIcon className="h-3 w-3" /> : <ChevronRightIcon className="h-3 w-3" />}
                   </button>
                 </div>
                 {expanded && (
-                  <div id={`nav-agent-${id}`} className="mt-0.5 space-y-0.5">
+                  <div id={`nav-agent-${id}`} className="space-y-px">
                     <Row
                       indent
                       href={`/c/${id}`}
@@ -342,13 +342,13 @@ export function Sidebar({
         </div>
       </nav>
 
-      <div className="flex items-center justify-between gap-2 border-t border-sidebar-line px-2 py-3">
+      <div className="flex items-center justify-between gap-2 px-2 pb-2.5 pt-1">
         <Link
           href="/demo"
           onClick={onNavigate}
-          className="aff flex min-h-8 items-center gap-2 rounded-md px-2 text-meta text-sidebar-ink-2 hover:text-sidebar-ink"
+          className="aff flex min-h-7 items-center gap-2 rounded-md px-2 text-ui text-sidebar-ink-2 hover:text-sidebar-ink"
         >
-          <span aria-hidden="true" className="text-sidebar-ink-3">▶</span>
+          <span aria-hidden="true" className="text-sidebar-ink-3"><PlayIcon /></span>
           Guided tour
         </Link>
         <div className="flex items-center gap-1">
@@ -358,7 +358,7 @@ export function Sidebar({
             aria-label="Settings"
             data-tip="Settings"
             aria-current={on("/settings") ? "page" : undefined}
-            className={`aff tip flex h-8 w-8 items-center justify-center rounded-md ${
+            className={`aff tip flex h-7 w-7 items-center justify-center rounded-md ${
               on("/settings") ? "text-sidebar-ink" : "text-sidebar-ink-3 hover:text-sidebar-ink"
             }`}
           >

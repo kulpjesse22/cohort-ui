@@ -45,7 +45,7 @@ function Entry({ entry }: { entry: TimelineEntry }) {
             <span className="text-meta text-ink-3">human</span>
           )}
 
-          <span className="flex items-center gap-1.5 text-label font-semibold uppercase tracking-[0.06em] text-ink-3">
+          <span className="flex items-center gap-1.5 text-label font-medium text-ink-3">
             <KindMark kind={entry.kind} />
             {KIND_LABEL[entry.kind]}
           </span>
@@ -59,7 +59,7 @@ function Entry({ entry }: { entry: TimelineEntry }) {
         {entry.from && entry.to && (
           <p className="mt-1 text-meta text-ink-3">
             {entry.from} <span aria-hidden="true">→</span>{" "}
-            <span className="font-semibold text-approved">{entry.to}</span>
+            <span className="font-medium text-ink">{entry.to}</span>
           </p>
         )}
 
@@ -108,7 +108,7 @@ export function TeamTimeline() {
   );
 
   return (
-    <div className="flex-1 overflow-y-auto px-4 pb-16 pt-8 lg:px-6 lg:pt-12">
+    <div className="flex-1 overflow-y-auto px-4 pb-16 pt-8 lg:px-5 lg:pt-12">
       <div className="mx-auto max-w-2xl">
         <h2 className="max-w-xl font-display text-title font-semibold text-ink">
           Everything that happened, in one stream.{" "}
@@ -137,7 +137,7 @@ export function TeamTimeline() {
         </div>
 
         <div className="mb-3 mt-14 flex items-baseline justify-between border-b border-line pb-2">
-          <h2 className="text-label font-semibold uppercase tracking-[0.06em] text-ink-3">Project history</h2>
+          <h2 className="text-label font-medium text-ink-3">Project history</h2>
           <span className="text-meta tabular-nums text-ink-3">
             {total} {total === 1 ? "entry" : "entries"}
             {filter ? ` · ${getParticipant(filter)?.name}` : ""}
