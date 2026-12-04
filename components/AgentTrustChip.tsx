@@ -36,7 +36,7 @@ export function AgentTrustChip({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`agent-trust-pill inline-flex items-center gap-1.5 rounded-full font-semibold text-current ${
+        className={`agent-trust-pill inline-flex items-center gap-1.5 rounded-full font-medium text-current ${
           compact ? "px-2 py-0.5 text-label" : "px-2.5 py-1 text-label"
         }`}
         aria-label={`${agent.name} trust chip. Open agent details`}
@@ -65,7 +65,7 @@ export function AgentTrustChip({
               <div className="text-label font-medium text-ink-3">
                 Agent trust
               </div>
-              <div className="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-ink">
+              <div className="mt-0.5 text-[13px] font-medium tracking-[-0.01em] text-ink">
                 {agent.name} · {agent.seniority}
               </div>
             </div>

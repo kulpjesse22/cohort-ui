@@ -8,7 +8,7 @@ export function ActorAvatar({ id, name }: { id: ActorId; name?: string }) {
   const label = name ?? id;
   return (
     <span className="relative inline-flex shrink-0" title={`${label}, an agent outside the registry`}>
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-raised text-[9px] font-semibold text-ink-2 ring-1 ring-inset ring-line-strong">
+      <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-raised text-[9px] font-medium text-ink-2 ring-1 ring-inset ring-line-strong">
         {label.slice(0, 2).toUpperCase()}
       </span>
       <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 rounded-full bg-canvas p-[1.5px]">

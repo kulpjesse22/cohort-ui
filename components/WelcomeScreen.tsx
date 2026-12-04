@@ -111,7 +111,7 @@ export function WelcomeScreen() {
                     <div className="flex items-center gap-2">
                       <Avatar agentId="claudia" size="sm" />
                       <div className="min-w-0">
-                        <h2 className="truncate text-[15px] font-semibold tracking-[-0.01em]">
+                        <h2 className="truncate text-[15px] font-medium tracking-[-0.01em]">
                           #cohort
                         </h2>
                         <p className="truncate text-[11px] text-ink-3">
@@ -181,7 +181,7 @@ function PreviewMessage({
       <Avatar agentId={agentId} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="text-[14px] font-semibold tracking-[-0.01em] text-ink">
+          <span className="text-[14px] font-medium tracking-[-0.01em] text-ink">
             {name}
           </span>
           <span className="text-meta text-ink-3">{meta}</span>

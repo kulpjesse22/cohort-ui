@@ -30,7 +30,7 @@ function formatDate(iso: string): string {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="py-3">
-      <div className="font-display text-figure font-semibold tabular-nums text-ink">{value}</div>
+      <div className="font-display text-figure font-medium tabular-nums text-ink">{value}</div>
       <div className="mt-1.5 text-meta text-ink-3">{label}</div>
     </div>
   );
@@ -58,7 +58,7 @@ function PromotionEntry({ entry }: { entry: TimelineEntry }) {
         </span>
       </div>
 
-      <h3 className="mt-1 font-display text-title font-semibold text-ink">{entry.title}</h3>
+      <h3 className="mt-1 font-display text-title font-medium text-ink">{entry.title}</h3>
 
       {entry.from && entry.to && (
         <p className="mt-2 flex items-center gap-2 text-meta">
@@ -109,7 +109,7 @@ function StandardEntry({ entry }: { entry: TimelineEntry }) {
         </span>
       </div>
 
-      <p className="mt-0.5 text-heading font-semibold text-ink">{entry.title}</p>
+      <p className="mt-0.5 text-heading font-medium text-ink">{entry.title}</p>
 
       {(entry.verdict || entry.reviewer) && (
         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">

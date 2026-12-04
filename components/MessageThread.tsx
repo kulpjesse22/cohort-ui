@@ -51,7 +51,7 @@ function ThreadSkeleton() {
 function DayDivider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3 pb-1 pt-4">
-      <span className="shrink-0 text-meta font-semibold text-ink-2">{label}</span>
+      <span className="shrink-0 text-meta font-medium text-ink-2">{label}</span>
       <span className="h-px flex-1 bg-line" />
     </div>
   );
@@ -64,7 +64,7 @@ function TypingRow({ agentId }: { agentId: AgentId }) {
         <Avatar agentId={agentId} />
       </div>
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        <span className="text-body font-semibold text-ink">
+        <span className="text-body font-medium text-ink">
           {AGENTS[agentId].name}
         </span>
         <span className="flex items-end gap-[3px]" aria-label="typing">
@@ -105,7 +105,7 @@ export function MessageThread({
   if (messages.length === 0) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
-        <p className="text-heading font-semibold text-ink">No messages yet</p>
+        <p className="text-heading font-medium text-ink">No messages yet</p>
         <p className="max-w-xs text-body text-ink-3">
           Brief them like you would a colleague. Whatever gets decided here
           should end up in the repo, not just the thread.
@@ -134,7 +134,7 @@ export function MessageThread({
 
             <div
               className={`group flex gap-3 px-4 transition-colors hover:bg-hover lg:px-5 ${
-                grouped ? "py-0.5" : "mt-1 py-1.5"
+                grouped ? "py-0.5" : "mt-2 py-2"
               }`}
             >
               <div className="w-9 shrink-0">
@@ -150,7 +150,7 @@ export function MessageThread({
               <div className="min-w-0 flex-1">
                 {!grouped && (
                   <div className="flex items-baseline gap-2">
-                    <span className="text-body font-semibold text-ink">
+                    <span className="text-body font-medium text-ink">
                       {message.authorName}
                     </span>
                     <span className="text-meta tabular-nums text-ink-3">

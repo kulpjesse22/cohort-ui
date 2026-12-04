@@ -93,11 +93,13 @@ function LastLine({ c }: { c: Conversation }) {
   );
 }
 
-function Card({ c, props, showState }: { c: Conversation; props: Set<Property>; showState: boolean }) {
-  const footer = props.has("agent") || props.has("priority") || props.has("provenance") || props.has("age");
+function Card({ c, props, showState, inAgentLane = false }: { c: Conversation; props: Set<Property>; showState: boolean; inAgentLane?: boolean }) {
+  // In a lane that is an agent, the lane already says whose card it is.
+  const showAgent = props.has("agent") && !inAgentLane;
+  const footer = showAgent || props.has("priority") || props.has("provenance") || props.has("age");
   return (
     <li>
-      <Link href={hrefOf(c)} data-board-card className="board-card block rounded-lg px-3 py-2.5">
+      <Link href={hrefOf(c)} data-board-card className="board-card block rounded-lg p-3">
         <span className="flex items-start gap-2">
           {showState && (
             <span className="mt-[3px]">
@@ -115,7 +117,7 @@ function Card({ c, props, showState }: { c: Conversation; props: Set<Property>; 
         )}
         {footer && (
           <span className="mt-2 flex min-h-6 items-center gap-2.5 text-meta text-ink-3">
-            {props.has("agent") && (
+            {showAgent && (
               <span className="flex min-w-0 items-center gap-1.5">
                 <ActorAvatar id={c.agent} name={c.agentName} />
                 <span className="truncate">{nameOf(c.agent, c.agentName)}</span>
@@ -243,7 +245,7 @@ function DisplayPanel({
           id={k("title")}
           ref={heading}
           tabIndex={-1}
-          className="flex-1 text-body font-semibold text-ink outline-none"
+          className="flex-1 text-body font-medium text-ink outline-none"
         >
           Display
         </h2>
@@ -265,7 +267,7 @@ function DisplayPanel({
             aria-pressed={display.layout === l}
             onClick={() => onChange({ layout: l })}
             className={`flex h-8 flex-1 items-center justify-center gap-1.5 text-meta ${
-              display.layout === l ? "font-semibold text-ink" : "text-ink-2 hover:text-ink"
+              display.layout === l ? "font-medium text-ink" : "text-ink-2 hover:text-ink"
             }`}
           >
             {l === "list" ? <ListIcon className="h-4 w-4" /> : <BoardIcon className="h-4 w-4" />}
@@ -559,7 +561,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
             className="board-col-head flex h-9 items-center gap-2 rounded-md px-3"
           >
             {col.mark}
-            <h2 className="text-meta font-semibold text-ink">{col.label}</h2>
+            <h2 className="text-meta font-medium text-ink">{col.label}</h2>
             <span className="text-meta tabular-nums text-ink-3">
               {visible.filter((c) => colOf(c) === col.id).length}
             </span>
@@ -585,7 +587,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
                     {shut ? <ChevronRightIcon className="h-3.5 w-3.5" /> : <ChevronDownIcon className="h-3.5 w-3.5" />}
                   </span>
                   {lane.icon}
-                  <span className="truncate text-meta font-semibold text-ink">{lane.label}</span>
+                  <span className="truncate text-meta font-medium text-ink">{lane.label}</span>
                   {lane.hint && <span className="hidden truncate text-meta text-ink-3 sm:inline">{lane.hint}</span>}
                   <span className="text-meta tabular-nums text-ink-3">{items.length}</span>
                 </button>
@@ -606,12 +608,12 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
                     <div
                       key={col.id}
                       data-strong={col.strong || undefined}
-                      className="board-col min-h-12 rounded-md p-1.5"
+                      className="board-col min-h-12 rounded-lg p-1"
                     >
                       {cell.length > 0 && (
-                        <ul className="space-y-1.5" aria-label={`${col.label}, ${cell.length}`}>
+                        <ul className="space-y-2" aria-label={`${col.label}, ${cell.length}`}>
                           {cell.map((c) => (
-                            <Card key={c.id} c={c} props={props} showState={showState} />
+                            <Card key={c.id} c={c} props={props} showState={showState} inAgentLane={display.rows === "agent"} />
                           ))}
                         </ul>
                       )}
@@ -653,7 +655,7 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
                   {shut ? <ChevronRightIcon className="h-3.5 w-3.5" /> : <ChevronDownIcon className="h-3.5 w-3.5" />}
                 </span>
                 {col.mark}
-                <span className="text-meta font-semibold text-ink">{col.label}</span>
+                <span className="text-meta font-medium text-ink">{col.label}</span>
                 <span className="text-meta tabular-nums text-ink-3">{items.length}</span>
               </button>
             </h2>

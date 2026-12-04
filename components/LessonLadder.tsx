@@ -60,7 +60,7 @@ export function LessonLadder() {
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-2xl px-4 pb-16 pt-8 lg:px-5 lg:pt-12">
-        <h2 className="max-w-xl font-display text-title font-semibold text-ink">
+        <h2 className="max-w-xl font-display text-title font-medium text-ink">
           Memory that gets smaller.{" "}
           <span className="text-ink-3">
             Failures become rules, and rules become checks.
@@ -163,12 +163,12 @@ export function LessonLadder() {
                     {entry.fired === 1 ? " time" : " times"}
                   </Meta>
                   {entry.fired >= PROMOTION_PRESSURE && (
-                    <span className="text-meta font-semibold text-fixes">
+                    <span className="text-meta font-medium text-fixes">
                       ↑ promotion candidate
                     </span>
                   )}
                   {entry.broken && (
-                    <span className="text-meta font-semibold text-revise">
+                    <span className="text-meta font-medium text-revise">
                       ✕ lesson file missing
                     </span>
                   )}
@@ -214,13 +214,13 @@ function Stat({ label, value, max }: { label: string; value: number; max?: numbe
     <div className="py-4">
       <dt className="text-meta text-ink-3">{label}</dt>
       <dd className="mt-1.5 flex items-baseline gap-1">
-        <span className={`font-display text-figure font-semibold tabular-nums ${tone}`}>{value}</span>
+        <span className={`font-display text-figure font-medium tabular-nums ${tone}`}>{value}</span>
         {max !== undefined && (
           <span className="text-meta tabular-nums text-ink-3">of {max}</span>
         )}
       </dd>
       {(near || at) && (
-        <dd className={`mt-1 text-meta font-semibold ${tone}`}>{at ? "At the cap" : "Near the cap"}</dd>
+        <dd className={`mt-1 text-meta font-medium ${tone}`}>{at ? "At the cap" : "Near the cap"}</dd>
       )}
     </div>
   );
@@ -243,7 +243,7 @@ function Section({
     // enough.
     <section className="mt-14">
       <div className="flex items-baseline gap-2.5 border-b border-line pb-2">
-        <h2 className="text-heading font-semibold text-ink">{name}</h2>
+        <h2 className="text-heading font-medium text-ink">{name}</h2>
         <span className="text-label font-medium text-ink-3">{tier}</span>
       </div>
       <p className="mt-2 max-w-xl text-meta text-ink-3">{blurb}</p>
@@ -269,7 +269,7 @@ function Meta({ children }: { children: ReactNode }) {
 function EmptyNote({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="py-4">
-      <p className="text-body font-semibold text-ink-2">{title}</p>
+      <p className="text-body font-medium text-ink-2">{title}</p>
       <p className="mt-0.5 max-w-md text-meta text-ink-3">{children}</p>
     </div>
   );

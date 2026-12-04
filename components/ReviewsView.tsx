@@ -72,7 +72,7 @@ function Inline({ text }: { text: string }) {
             {p.slice(1, -1)}
           </code>
         ) : p.startsWith("**") ? (
-          <strong key={i} className="font-semibold text-ink">
+          <strong key={i} className="font-medium text-ink">
             {p.slice(2, -2)}
           </strong>
         ) : (
@@ -199,7 +199,7 @@ function Group({
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={id}
-          className="aff flex min-h-8 w-full items-center gap-1.5 rounded-md px-2 text-left text-meta font-semibold text-ink-2 hover:text-ink"
+          className="aff flex min-h-8 w-full items-center gap-1.5 rounded-md px-2 text-left text-meta font-medium text-ink-2 hover:text-ink"
         >
           <span className="text-ink-3">{open ? <ChevronDownIcon className="h-3.5 w-3.5" /> : <ChevronRightIcon className="h-3.5 w-3.5" />}</span>
           {label}
@@ -299,7 +299,7 @@ function ActivityTab({ h }: { h: ResolvedHandoff }) {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-body text-ink-2">
-              <span className="font-semibold text-ink">{nameOf(step.actor, step.actorName)}</span> {step.text}
+              <span className="font-medium text-ink">{nameOf(step.actor, step.actorName)}</span> {step.text}
             </p>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="text-meta tabular-nums text-ink-3">{formatAgo(step.minutesAgo)}</span>
@@ -629,11 +629,11 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
             <span className="flex items-center gap-1.5">
               <ActorAvatar id={selected.author} name={selected.authorName} />
               {isAgent(selected.author) ? (
-                <Link href={`/agent/${selected.author}`} className="font-semibold text-ink hover:underline">
+                <Link href={`/agent/${selected.author}`} className="font-medium text-ink hover:underline">
                   {nameOf(selected.author)}
                 </Link>
               ) : (
-                <span className="font-semibold text-ink">{nameOf(selected.author, selected.authorName)}</span>
+                <span className="font-medium text-ink">{nameOf(selected.author, selected.authorName)}</span>
               )}
               <span aria-hidden="true">→</span>
               <span className="sr-only">handed to</span>
@@ -660,7 +660,7 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
           <h2
             id="review-title"
             tabIndex={-1}
-            className="mt-3 font-display text-[1.5rem] font-semibold leading-[1.12] tracking-[-0.025em] text-ink outline-none sm:text-title"
+            className="mt-3 font-display text-[1.5rem] font-medium leading-[1.12] tracking-[-0.025em] text-ink outline-none sm:text-title"
           >
             {selected.title}
           </h2>
@@ -689,7 +689,7 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
                 tabIndex={tab === t.id ? 0 : -1}
                 onClick={() => chooseTab(t.id)}
                 className={`chip flex min-h-8 items-center gap-1.5 rounded-md px-2.5 text-meta ${
-                  tab === t.id ? "font-semibold text-ink" : "text-ink-2 hover:text-ink"
+                  tab === t.id ? "font-medium text-ink" : "text-ink-2 hover:text-ink"
                 }`}
               >
                 {t.label}

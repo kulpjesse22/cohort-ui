@@ -117,7 +117,7 @@ export function AgentEditor({
           color={draft.color}
         />
         <div className="min-w-0 flex-1">
-          <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+          <h2 className="text-[15px] font-medium tracking-[-0.01em] text-ink">
             Customize {AGENTS[agentId].name}
           </h2>
           <p className="mt-0.5 text-label text-ink-3">

@@ -181,7 +181,7 @@ export function DemoTour() {
             {agent ? (
               <>
                 <Avatar agentId={agent.id} size="sm" />
-                <h1 className="min-w-0 flex-1 truncate text-ui font-semibold text-ink">
+                <h1 className="min-w-0 flex-1 truncate text-ui font-medium text-ink">
                   {agent.name}
                 </h1>
               </>
@@ -318,7 +318,7 @@ function CaptionBar({
         </div>
 
         <div key={index} className={`tour-caption-copy tour-phase-${phase}`}>
-          <h2 className="text-heading font-semibold text-ink">{title}</h2>
+          <h2 className="text-heading font-medium text-ink">{title}</h2>
           <p className="mt-1 text-body text-ink-2">{body}</p>
         </div>
 

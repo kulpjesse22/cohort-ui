@@ -18,7 +18,7 @@ export function Wordmark({ size = "sm" }: { size?: "sm" | "md" }) {
     <span className="flex items-center gap-2">
       <CohortMark className={size === "md" ? "h-[22px] w-[22px]" : ""} />
       <span
-        className={`font-semibold text-current ${size === "md" ? "text-[17px] tracking-[-0.02em]" : "text-ui tracking-[-0.012em]"}`}
+        className={`font-medium text-current ${size === "md" ? "text-[17px] tracking-[-0.02em]" : "text-ui tracking-[-0.012em]"}`}
       >
         Cohort
       </span>

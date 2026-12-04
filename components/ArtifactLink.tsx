@@ -117,7 +117,7 @@ export function ArtifactLink({ path }: { path: string }) {
 
               {!loading && doc && !doc.exists && (
                 <div className="rounded-lg border border-dashed border-line px-4 py-6 text-center">
-                  <p className="text-[13px] font-semibold text-ink">
+                  <p className="text-[13px] font-medium text-ink">
                     This file isn&apos;t in the repository
                   </p>
                   <p className="mx-auto mt-1.5 max-w-sm text-[13px] leading-relaxed text-ink-3">

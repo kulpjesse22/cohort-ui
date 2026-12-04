@@ -37,6 +37,25 @@ redesign: every screen, part and word is where it was. What changed, as rules:
 7. **One header row, 44px.** A screen's name, then what it is in grey beside
    it. Sidebar rows are 28px at `lg`, 36px on phones for the thumb.
 
+A second pass the same day, after Jesse said it "still feels a bit dense and
+heavy" with "a lot going on". Same parts, less weight:
+
+8. **Medium, not semibold.** Only the welcome headline and a profile's name
+   are 590. Every other title, name and label is 510 and leads by tone.
+9. **The header says one thing.** The screen's name, then the status line in
+   grey and search as an icon. The description stays for screen readers.
+10. **A lane does not repeat itself.** On the Board, cards in an agent's lane
+    drop the agent's avatar and name. Lanes have no grey blocks; only Needs
+    you keeps a faint wash.
+11. **Secondary detail waits.** In the sidebar an agent's rank is its ticks
+    (the word is in the tooltip) and the fold arrow shows on hover. The
+    composer's key hint shows once you are in the box.
+12. **The context rail is for glancing.** Pinned files are `ink-3`, about
+    seven lines tall, and fade out at the bottom instead of ending in a cut.
+
+Jesse confirmed the brand rule on 2026-12-04: the pink stays in the mark, and
+the name and the primary action are ink ("i like this direction go with it").
+
 Where a section below still describes the earlier look, this list wins.
 
 ## Overview

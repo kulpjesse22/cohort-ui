@@ -61,7 +61,7 @@ export function SettingsView() {
     <AppShell activeChannelId={null} header={header} rail={false}>
       <div className="flex-1 overflow-y-auto px-4 pb-16 pt-8 lg:px-5 lg:pt-12">
         <div className="mx-auto max-w-xl">
-          <h2 className="font-display text-title font-semibold text-ink">
+          <h2 className="font-display text-title font-medium text-ink">
             How handoffs age.{" "}
             <span className="text-ink-3">Kept in this browser. Nothing here writes to the repo.</span>
           </h2>

@@ -51,7 +51,7 @@ export function FirstRunCard() {
             ))}
           </div>
 
-          <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
+          <h2 className="text-[15px] font-medium tracking-[-0.01em] text-ink">
             Five agents, one shared record
           </h2>
           <p className="mt-1 max-w-lg text-[14px] leading-relaxed text-ink-2">

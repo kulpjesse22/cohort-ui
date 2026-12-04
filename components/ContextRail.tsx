@@ -61,7 +61,7 @@ export function ContextRail({
   }
 
   return (
-    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-line bg-panel shadow-2xl lg:w-[300px] lg:shadow-none">
+    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-line bg-panel shadow-2xl lg:w-72 lg:shadow-none">
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -82,7 +82,7 @@ export function ContextRail({
         (loading ? (
           <RailSkeleton />
         ) : (
-          <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5">
+          <div className="flex-1 space-y-7 overflow-y-auto px-4 py-5">
             {/* What the agent just put up, ahead of the channel's standing
                 pins — this is the live subject of the conversation, and it is
                 where the human names one authoritative. */}
@@ -122,7 +122,7 @@ export function ContextRail({
             {docs.map((doc) => (
               <div key={doc.path}>
                 <div className="mb-2 flex items-baseline justify-between gap-2">
-                  <span className="shrink-0 text-meta font-semibold text-ink">{doc.label}</span>
+                  <span className="shrink-0 text-meta font-medium text-ink-2">{doc.label}</span>
                   <span className="truncate font-mono text-label text-ink-3" title={doc.path}>
                     {doc.path}
                   </span>
@@ -140,7 +140,7 @@ export function ContextRail({
                     Empty. This file is still an unfilled template.
                   </p>
                 ) : (
-                  <pre className="max-h-56 overflow-y-auto whitespace-pre-wrap border-l border-line-strong pl-3 font-mono text-label leading-relaxed text-ink-2">
+                  <pre className="doc-fade max-h-40 overflow-y-auto whitespace-pre-wrap border-l border-line pl-3 font-mono text-label leading-relaxed text-ink-3">
                     {doc.content}
                   </pre>
                 )}

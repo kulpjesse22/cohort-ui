@@ -51,11 +51,11 @@ export function LeadHandoffIndicator({
           onClick={() => interactive && setOpen((v) => !v)}
           aria-expanded={interactive ? visible : undefined}
           aria-label={interactive ? `Illustrative: ${details?.from} to ${details?.to}, ${label} Open handoff details` : label}
-          className="aff flex min-h-8 max-w-[18rem] items-center gap-2 rounded-md px-2 text-meta text-ink-2 hover:text-ink"
+          className="aff flex min-h-7 max-w-[18rem] items-center gap-2 rounded-md px-2 text-meta text-ink-3 hover:text-ink-2"
         >
           <ProvenanceMark kind="illustrative" />
           {details && (
-            <span className="shrink-0 font-semibold text-ink">
+            <span className="shrink-0 text-ink-2">
               {details.from} <span className="font-normal text-ink-3" aria-hidden="true">→</span> {details.to}
             </span>
           )}
@@ -149,7 +149,7 @@ function HandoffDetailsPanel({
       <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-label font-medium text-ink-3">Handoff</div>
-          <div className="mt-0.5 text-heading font-semibold text-ink">{label}</div>
+          <div className="mt-0.5 text-heading font-medium text-ink">{label}</div>
         </div>
         <button
           type="button"

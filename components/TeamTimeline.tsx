@@ -33,12 +33,12 @@ function Entry({ entry }: { entry: TimelineEntry }) {
           {linkable ? (
             <Link
               href={`/agent/${entry.agentId}`}
-              className="text-meta font-semibold text-ink hover:underline"
+              className="text-meta font-medium text-ink hover:underline"
             >
               {name}
             </Link>
           ) : (
-            <span className="text-meta font-semibold text-ink">{name}</span>
+            <span className="text-meta font-medium text-ink">{name}</span>
           )}
 
           {participant?.kind === "human" && (
@@ -53,7 +53,7 @@ function Entry({ entry }: { entry: TimelineEntry }) {
           {entry.verdict && <VerdictMark verdict={entry.verdict} />}
         </div>
 
-        <p className="mt-1 text-heading font-semibold text-ink">{entry.title}</p>
+        <p className="mt-1 text-heading font-medium text-ink">{entry.title}</p>
         <p className="mt-0.5 text-body text-ink-2">{entry.detail}</p>
 
         {entry.from && entry.to && (
@@ -89,7 +89,7 @@ function FilterButton({
       onClick={onClick}
       aria-pressed={active}
       className={`chip flex min-h-8 items-center gap-1 rounded-md px-2 text-meta ${
-        active ? "font-semibold text-ink" : "text-ink-2 hover:text-ink"
+        active ? "font-medium text-ink" : "text-ink-2 hover:text-ink"
       }`}
     >
       {children}
@@ -110,7 +110,7 @@ export function TeamTimeline() {
   return (
     <div className="flex-1 overflow-y-auto px-4 pb-16 pt-8 lg:px-5 lg:pt-12">
       <div className="mx-auto max-w-2xl">
-        <h2 className="max-w-xl font-display text-title font-semibold text-ink">
+        <h2 className="max-w-xl font-display text-title font-medium text-ink">
           Everything that happened, in one stream.{" "}
           <span className="text-ink-3">
             Human decisions and agent work, newest first.
@@ -169,7 +169,7 @@ export function TeamTimeline() {
           <div className="space-y-10">
             {groups.map((group) => (
               <section key={group.date}>
-                <h3 className="mb-4 flex items-baseline justify-between gap-3 text-meta font-semibold text-ink-2">
+                <h3 className="mb-4 flex items-baseline justify-between gap-3 text-meta font-medium text-ink-2">
                   {formatDate(group.date)}
                   <span className="font-normal tabular-nums text-ink-3">
                     {group.entries.length}

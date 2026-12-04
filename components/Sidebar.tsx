@@ -279,7 +279,7 @@ export function Sidebar({
             const expanded = isOpen(`agent-${id}`, agentIsHere(id));
             return (
               <div key={id}>
-                <div className="flex items-center">
+                <div className="group flex items-center">
                   <Link
                     href={`/agent/${id}`}
                     onClick={onNavigate}
@@ -294,7 +294,7 @@ export function Sidebar({
                       className="flex shrink-0 items-center gap-1 text-label text-sidebar-ink-3"
                       title={`${agent.seniority}: a label, not a permission`}
                     >
-                      {agent.seniority}
+                      <span className="sr-only">{agent.seniority}</span>
                       <RankTicks rank={agent.rank} />
                     </span>
                   </Link>
@@ -304,7 +304,7 @@ export function Sidebar({
                     aria-expanded={expanded}
                     aria-controls={`nav-agent-${id}`}
                     aria-label={`${expanded ? "Hide" : "Show"} ${agent.name}'s conversations and reviews`}
-                    className="aff ml-px flex h-9 w-6 shrink-0 items-center justify-center rounded-md text-sidebar-ink-3 hover:text-sidebar-ink lg:h-7"
+                    className="aff ml-px flex h-9 w-6 shrink-0 items-center justify-center rounded-md text-sidebar-ink-3 hover:text-sidebar-ink focus-visible:opacity-100 aria-expanded:opacity-100 lg:h-7 lg:opacity-0 lg:group-hover:opacity-100"
                   >
                     {expanded ? <ChevronDownIcon className="h-3 w-3" /> : <ChevronRightIcon className="h-3 w-3" />}
                   </button>

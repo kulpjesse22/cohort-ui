@@ -54,15 +54,15 @@ const ACTIVITY_STATES: Array<{ label: string; details: HandoffDetails }> = [
 ];
 
 /**
- * A screen's name in the header: one line, the name in ink and what it is
- * beside it in grey. The header is a single 44px row, so nothing stacks.
+ * A screen's name in the header. The header is a single 44px row and says
+ * one thing; what the screen is stays in the markup for a screen reader.
  */
 export function PageTitle({ title, desc, lead }: { title: ReactNode; desc?: ReactNode; lead?: ReactNode }) {
   return (
     <div className="flex min-w-0 items-center gap-2.5">
       {lead}
-      <h1 className="shrink-0 truncate text-ui font-semibold text-ink">{title}</h1>
-      {desc && <p className="hidden min-w-0 truncate text-ui text-ink-3 md:block">{desc}</p>}
+      <h1 className="shrink-0 truncate text-ui font-medium text-ink">{title}</h1>
+      {desc && <p className="sr-only">{desc}</p>}
     </div>
   );
 }
@@ -198,14 +198,10 @@ export function AppShell({
           <button
             onClick={() => setSearchOpen(true)}
             aria-label="Search"
-            className="aff flex h-10 w-10 items-center justify-center gap-1.5 rounded-md text-ui text-ink-3 hover:text-ink sm:h-7 sm:w-auto sm:px-2"
+            data-tip="Search ⌘K"
+            className="aff tip flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink sm:h-7 sm:w-7"
           >
             <SearchIcon />
-            <span className="hidden sm:inline">Search</span>
-            <span className="hidden items-center gap-0.5 sm:flex">
-              <kbd>⌘</kbd>
-              <kbd>K</kbd>
-            </span>
           </button>
 
           {rail && (

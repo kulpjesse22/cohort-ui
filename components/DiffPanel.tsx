@@ -71,7 +71,7 @@ function tokenizeTs(line: string): Tok[] {
 }
 
 function tokenizeMd(line: string): Tok[] {
-  if (/^#{1,6}\s/.test(line)) return [{ t: line, c: "syn-type font-semibold" }];
+  if (/^#{1,6}\s/.test(line)) return [{ t: line, c: "syn-type font-medium" }];
   const out: Tok[] = [];
   const lead = line.match(/^(\s*)([-*]|\d+\.|\|)(\s)/);
   let rest = line;
@@ -84,7 +84,7 @@ function tokenizeMd(line: string): Tok[] {
     const at = m.index ?? 0;
     if (at > last) out.push({ t: rest.slice(last, at) });
     if (m[1]) out.push({ t: m[0], c: "syn-string" });
-    else if (m[2]) out.push({ t: m[0], c: "font-semibold" });
+    else if (m[2]) out.push({ t: m[0], c: "font-medium" });
     else out.push({ t: m[0], c: "syn-comment" });
     last = at + m[0].length;
   }

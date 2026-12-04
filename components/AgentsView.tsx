@@ -53,7 +53,7 @@ export function AgentsView({ live }: { live: ReviewHandoff[] }) {
                     <Avatar agentId={id} size="md" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <Link href={`/agent/${id}`} className="text-heading font-semibold text-ink hover:underline">
+                        <Link href={`/agent/${id}`} className="text-heading font-medium text-ink hover:underline">
                           {agent.name}
                         </Link>
                         <span className="flex items-center gap-1 text-label text-ink-3" title={`${agent.seniority}: a label, not a permission`}>

@@ -24,7 +24,7 @@ function ContributorBadge({ id }: { id: ContributorId }) {
   const identity = getContributorIdentity(id);
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-meta font-semibold text-ink-2">
+    <span className="inline-flex items-center gap-1.5 text-meta font-medium text-ink-2">
       <span className={`h-2 w-2 rounded-full ${DOT[id]}`} aria-hidden="true" />
       {identity.name}
     </span>
@@ -66,7 +66,7 @@ export function ContributionRecord() {
                     <span className="text-meta text-ink-3">{identity.kind}</span>
                   </span>
                 </td>
-                <td className="py-2.5 text-right font-semibold text-ink">{contributor.commits.toLocaleString()}</td>
+                <td className="py-2.5 text-right font-medium text-ink">{contributor.commits.toLocaleString()}</td>
                 <td className="hidden py-2.5 text-right text-ink-2 sm:table-cell">{contributor.files.toLocaleString()}</td>
                 <td className="py-2.5 text-right text-ink-2">{contributor.shared.toLocaleString()}</td>
                 <td className="hidden py-2.5 pl-4 text-right font-mono text-meta text-ink-3 sm:table-cell">

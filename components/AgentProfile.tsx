@@ -66,7 +66,7 @@ export function AgentProfile({ agentId }: { agentId: AgentId }) {
   const header = (
     <div className="flex items-center gap-2.5">
       <Avatar agentId={agentId} size="sm" />
-      <h2 className="min-w-0 flex-1 truncate text-ui font-semibold text-ink">
+      <h2 className="min-w-0 flex-1 truncate text-ui font-medium text-ink">
         {name}
       </h2>
       <div className="flex shrink-0 items-center gap-1.5">

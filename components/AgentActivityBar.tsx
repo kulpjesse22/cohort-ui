@@ -103,7 +103,7 @@ export function AgentActivityBar({ statuses }: { statuses: AgentStatus[] }) {
                 <Avatar agentId={s.agentId} size="sm" badge={false} state="working" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className={`${hueClass(s.agentId)} agent-fg text-meta font-semibold`}>
+                    <span className={`${hueClass(s.agentId)} agent-fg text-meta font-medium`}>
                       {AGENTS[s.agentId]?.name ?? s.agentId}
                     </span>
                     <span className="shrink-0 text-label text-ink-3">{age(s.ts, now)}</span>

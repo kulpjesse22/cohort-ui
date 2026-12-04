@@ -160,7 +160,7 @@ export function Composer({
           </div>
         )}
 
-        <div className="overflow-hidden rounded-xl border border-line-strong bg-canvas transition-colors focus-within:border-ink-4">
+        <div className="composer-box overflow-hidden rounded-xl border border-line-strong bg-canvas transition-colors focus-within:border-ink-4">
           <textarea
             ref={ref}
             value={text}
@@ -209,7 +209,7 @@ export function Composer({
             </FormatButton>
 
             <span className="ml-auto flex items-center gap-2">
-              <span className="hidden text-label text-ink-3 sm:inline">
+              <span className="composer-hint hidden text-label text-ink-3 sm:inline">
                 <kbd>↵</kbd> to send
               </span>
               <button

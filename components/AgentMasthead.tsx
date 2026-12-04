@@ -73,7 +73,7 @@ export function AgentMasthead({
             {/* The roster's own word, not a name for the rung. Two vocabularies
                 for one fact is how "Lead" in the chip above ends up reading as
                 a different rank from "Principal" down here. */}
-            <span className="text-meta font-semibold text-ink-2">{agent.seniority}</span>
+            <span className="text-meta font-medium text-ink-2">{agent.seniority}</span>
           </div>
 
           <ol
