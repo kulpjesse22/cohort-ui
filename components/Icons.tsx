@@ -43,6 +43,16 @@ export function InfoIcon(p: Props) {
   );
 }
 
+/** A window with its right column: the pinned-context panel. */
+export function PanelRightIcon(p: Props) {
+  return (
+    <Icon {...p}>
+      <rect x="2" y="3" width="12" height="10" rx="2" />
+      <path d="M10 3v10" />
+    </Icon>
+  );
+}
+
 export function SearchIcon(p: Props) {
   return (
     <Icon {...p}>

@@ -20,7 +20,7 @@ export function WelcomeScreen() {
               Project record
             </Link>
             <Link
-              href="/cohort"
+              href="/board"
               className="aff flex min-h-9 items-center rounded-md px-3 text-meta text-ink-2 hover:text-ink"
             >
               Open Cohort
@@ -50,7 +50,7 @@ export function WelcomeScreen() {
                 Take the guided tour
               </Link>
               <Link
-                href="/cohort"
+                href="/board"
                 className="aff flex h-9 items-center rounded-lg px-3 text-ui text-ink-2 hover:text-ink"
               >
                 Open the workspace

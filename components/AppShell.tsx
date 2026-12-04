@@ -8,7 +8,8 @@ import { CommandPalette } from "./CommandPalette";
 import { LeadHandoffIndicator, type HandoffDetails } from "./LeadHandoffIndicator";
 import { AgentActivityBar } from "./AgentActivityBar";
 import type { AgentStatus } from "@/lib/realtime/status";
-import { InfoIcon, MenuIcon, SearchIcon } from "./Icons";
+import { MenuIcon, PanelRightIcon, SearchIcon } from "./Icons";
+import { useLocalState } from "@/lib/useLocalState";
 
 const ACTIVITY_STATES: Array<{ label: string; details: HandoffDetails }> = [
   {
@@ -67,6 +68,9 @@ export function PageTitle({ title, desc, lead }: { title: ReactNode; desc?: Reac
   );
 }
 
+const RAIL_KEY = "cohort-rail";
+const parseShown = (raw: unknown) => raw === true;
+
 export function AppShell({
   activeChannelId,
   header,
@@ -101,6 +105,10 @@ export function AppShell({
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [railOpen, setRailOpen] = useState(false);
+  // The pinned context is reference material, so it stays shut until asked
+  // for. At `lg` it is a column in the panel and the choice is remembered in
+  // the browser; below `lg` it is a drawer that closes with the route.
+  const [railShown, setRailShown] = useLocalState(RAIL_KEY, false, parseShown);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activityIndex, setActivityIndex] = useState(0);
 
@@ -206,11 +214,21 @@ export function AppShell({
 
           {rail && (
             <button
-              aria-label="Open pinned context"
-              onClick={() => setRailOpen(true)}
-              className="aff flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink lg:hidden"
+              type="button"
+              aria-label="Pinned repo context"
+              aria-pressed={railShown}
+              data-tip="Pinned context"
+              onClick={() => {
+                if (window.matchMedia("(min-width: 1024px)").matches) setRailShown(!railShown);
+                else setRailOpen(true);
+              }}
+              className="aff tip relative flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink sm:h-7 sm:w-7"
             >
-              <InfoIcon />
+              <PanelRightIcon />
+              {/* The agent put a file on the table: say so while the panel is shut. */}
+              {(citedDocs?.length ?? 0) > 0 && !railShown && (
+                <span aria-hidden="true" className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-ink" />
+              )}
             </button>
           )}
         </header>
@@ -222,13 +240,17 @@ export function AppShell({
         <div
           className={`fixed inset-y-0 right-0 z-40 transition-transform duration-200 motion-reduce:transition-none lg:static lg:z-auto lg:translate-x-0 ${
             railOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+          } ${railShown ? "" : "lg:hidden"}`}
         >
           <ContextRail
             docs={contextDocs ?? []}
             citedDocs={citedDocs}
             channelId={activeChannelId ?? undefined}
             loading={loadingContext ?? false}
+            onClose={() => {
+              setRailOpen(false);
+              setRailShown(false);
+            }}
           />
         </div>
       )}

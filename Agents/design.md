@@ -53,6 +53,20 @@ heavy" with "a lot going on". Same parts, less weight:
 12. **The context rail is for glancing.** Pinned files are `ink-3`, about
     seven lines tall, and fade out at the bottom instead of ending in a cut.
 
+A third change the same day, to the shape rather than the look (Jesse: "lets
+start with this for now and see where it gets us"):
+
+13. **The Board is the face.** Every door into the app opens on it: the
+    welcome's links and `/cohort`, which now redirects to `/board` and keeps
+    its query string. The #cohort channel is at `/c/cohort`, one row away. The
+    tour still ends on `/start`, its own first-run handoff.
+14. **The context rail is shut until asked for.** A panel icon in the header
+    opens it (`aria-pressed`), its own header has a close, and at `lg` the
+    choice is remembered in the browser (`cohort-rail`). Below `lg` it is the
+    same drawer as before. While it is shut, a dot on the icon says the agent
+    has put a file on the table. The tour keeps the rail open: there it is
+    part of the picture.
+
 Jesse confirmed the brand rule on 2026-12-04: the pink stays in the mark, and
 the name and the primary action are ink ("i like this direction go with it").
 

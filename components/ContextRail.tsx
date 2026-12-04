@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { ContextDoc } from "@/lib/harness";
 import { DocPreview } from "./DocPreview";
 import { ProvenanceMark, ProvenanceTag } from "./Marks";
+import { CloseIcon } from "./Icons";
 
 function RailSkeleton() {
   return (
@@ -23,14 +24,16 @@ export function ContextRail({
   loading,
   citedDocs = [],
   channelId,
+  onClose,
 }: {
   docs: ContextDoc[];
   loading: boolean;
   /** Documents the agent put on the table in this conversation. */
   citedDocs?: ContextDoc[];
   channelId?: string;
+  /** Shuts the panel. Left out where it is part of the picture (the tour). */
+  onClose?: () => void;
 }) {
-  const [open, setOpen] = useState(true);
   const [canon, setCanon] = useState<string | null>(null);
   const [pinning, setPinning] = useState<string | null>(null);
 
@@ -62,24 +65,28 @@ export function ContextRail({
 
   return (
     <aside className="flex h-full w-80 shrink-0 flex-col border-l border-line bg-panel shadow-2xl lg:w-72 lg:shadow-none">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line px-4 text-left"
-      >
-        <span className="text-ui font-medium text-ink">
-          {citedDocs.length ? "On the table" : "Pinned repo context"}
-        </span>
-        <span className="flex items-center gap-3">
+      <div className="flex h-11 shrink-0 items-center justify-between gap-3 border-b border-line pl-4 pr-2">
+        <h2 className="whitespace-nowrap text-ui font-medium text-ink">
+          {citedDocs.length ? "On the table" : "Pinned context"}
+        </h2>
+        <span className="flex items-center gap-2 whitespace-nowrap">
           <ProvenanceTag kind="live" title="Read off disk on this request">
             Live from disk
           </ProvenanceTag>
-          <span className="text-meta text-ink-3" aria-hidden="true">{open ? "−" : "+"}</span>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close pinned context"
+              className="aff flex h-7 w-7 items-center justify-center rounded-md text-ink-3 hover:text-ink"
+            >
+              <CloseIcon />
+            </button>
+          )}
         </span>
-      </button>
+      </div>
 
-      {open &&
-        (loading ? (
+      {loading ? (
           <RailSkeleton />
         ) : (
           <div className="flex-1 space-y-7 overflow-y-auto px-4 py-5">
@@ -147,7 +154,7 @@ export function ContextRail({
               </div>
             ))}
           </div>
-        ))}
+        )}
     </aside>
   );
 }
