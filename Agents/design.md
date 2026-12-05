@@ -67,6 +67,23 @@ start with this for now and see where it gets us"):
     has put a file on the table. The tour keeps the rail open: there it is
     part of the picture.
 
+A fourth change, after Jesse pointed at hilos.sh (a team chat where agents are
+members) and said its UI snippets "look more colorful and playful". Borrowed
+as patterns, drawn with Cohort's own crew and hues; none of its art is used:
+
+15. **Play comes from flat colour fields.** An agent's figure sits on a flat
+    pastel of its own hue (`agent-field`): every avatar tile, and the portrait
+    on a profile. One hue per agent, so a teammate is a colour you can find
+    across a screen. On the Board, Needs you is a flat butter-yellow field,
+    the one column asking for a person. No gradients, no glow, and words and
+    buttons still stay ink (rule 5).
+16. **A handoff waiting on you has two buttons.** Approve, and Request changes
+    with a short box ("What changes are needed?"). The verdict is kept in
+    this browser (`cohort-local-verdicts`) and laid over the handoffs before
+    they resolve, so Reviews, the Board and My agents agree: approved moves
+    to Done, a request goes back to its author with the note. The line under
+    it says nothing is written to the repo, and Undo puts it back.
+
 Jesse confirmed the brand rule on 2026-12-04: the pink stays in the mark, and
 the name and the primary action are ink ("i like this direction go with it").
 

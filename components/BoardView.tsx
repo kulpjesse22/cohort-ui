@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocalVerdicts, withLocalVerdicts } from "@/lib/useLocalVerdicts";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AGENT_ORDER, AGENTS, getParticipant, isAgent, type ActorId } from "@/lib/agents";
@@ -397,10 +398,11 @@ export function BoardView({ live }: { live: ReviewHandoff[] }) {
   const props = useMemo(() => new Set(display.properties), [display.properties]);
   const update = (patch: Partial<BoardDisplay>) => setChosen({ ...display, ...patch });
 
+  const [verdicts] = useLocalVerdicts();
   const all = useMemo(() => {
-    const resolved = resolveHandoffs([...SEEDED_HANDOFFS, ...live], settings);
+    const resolved = resolveHandoffs(withLocalVerdicts([...SEEDED_HANDOFFS, ...live], verdicts), settings);
     return [...fromHandoffs(resolved, (id) => nameOf(id)), ...SEEDED_CONVERSATIONS];
-  }, [live, settings]);
+  }, [live, settings, verdicts]);
 
   const visible = useMemo(
     () => sortConversations(display.showCompleted ? all : all.filter((c) => !isCompleted(c)), display.order),

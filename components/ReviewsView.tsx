@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useLocalVerdicts, withLocalVerdicts, type LocalVerdict } from "@/lib/useLocalVerdicts";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { getParticipant, isAgent, type ActorId } from "@/lib/agents";
@@ -22,7 +23,7 @@ import { ActorAvatar } from "./ActorAvatar";
 import { AppShell, PageTitle } from "./AppShell";
 import { ArtifactLink } from "./ArtifactLink";
 import { DiffPanel } from "./DiffPanel";
-import { ArrowLeftIcon, BranchIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon } from "./Icons";
+import { ArrowLeftIcon, BranchIcon, CheckIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon } from "./Icons";
 import { HandoffMark, KindMark, ProvenanceTag, handoffTone, type HandoffMarkKind } from "./Marks";
 import { ShareMenu } from "./ShareMenu";
 
@@ -39,6 +40,111 @@ type Tab = (typeof TABS)[number]["id"];
 function nameOf(id: ActorId, fallback?: string): string {
   if (id === YOU) return "You";
   return getParticipant(id)?.name ?? fallback ?? id;
+}
+
+/**
+ * The reviewer's two moves, on a handoff that is waiting on you: approve it,
+ * or send it back with what needs to change. The verdict is kept in this
+ * browser and shown on every surface; nothing is written to the repo, and the
+ * line under it says so. Undo puts the handoff back in your queue.
+ */
+function VerdictBar({
+  h,
+  given,
+  onGive,
+}: {
+  h: ResolvedHandoff;
+  given: LocalVerdict | undefined;
+  onGive: (v: LocalVerdict | null) => void;
+}) {
+  const [asking, setAsking] = useState(false);
+  const [note, setNote] = useState("");
+  const box = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    if (asking) box.current?.focus();
+  }, [asking]);
+
+  if (given) {
+    return (
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta text-ink-3">
+        <span className="flex items-center gap-1.5 font-medium text-ink">
+          <HandoffMark kind={given.verdict === "Approved" ? "approved" : "revising"} />
+          {given.verdict === "Approved" ? "You approved this" : `You asked ${nameOf(h.author, h.authorName)} for changes`}
+        </span>
+        <span>Kept in this browser. Nothing is written to the repo.</span>
+        <button
+          type="button"
+          onClick={() => onGive(null)}
+          className="aff -mx-1.5 flex h-7 items-center rounded-md px-1.5 text-ink-2 hover:text-ink"
+        >
+          Undo
+        </button>
+      </div>
+    );
+  }
+
+  const open = h.reviewerId === YOU && (h.status.kind === "waiting" || h.status.kind === "reviewing");
+  if (!open) return null;
+
+  if (asking) {
+    const send = () => {
+      onGive({ verdict: "Revise", note: note.trim() || undefined });
+      setAsking(false);
+      setNote("");
+    };
+    return (
+      <div className="card mt-4 max-w-lg rounded-xl p-3">
+        <label htmlFor="verdict-note" className="text-label font-medium text-ink-3">
+          What changes are needed?
+        </label>
+        <textarea
+          id="verdict-note"
+          ref={box}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setAsking(false);
+            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send();
+          }}
+          rows={2}
+          className="mt-1.5 block w-full resize-none rounded-md border border-line-strong bg-canvas px-2.5 py-2 text-body text-ink outline-none placeholder:text-ink-4 focus:border-ink-4"
+          placeholder={`Tell ${nameOf(h.author, h.authorName)} what to fix`}
+        />
+        <div className="mt-2.5 flex items-center gap-2">
+          <button type="button" onClick={send} className="btn-primary flex h-7 items-center rounded-md px-3 text-meta font-medium">
+            Request changes
+          </button>
+          <button
+            type="button"
+            onClick={() => setAsking(false)}
+            className="aff flex h-7 items-center rounded-md px-2.5 text-meta text-ink-2 hover:text-ink"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={() => onGive({ verdict: "Approved" })}
+        className="btn-primary flex h-8 items-center gap-1.5 rounded-md px-3 text-ui font-medium"
+      >
+        <CheckIcon />
+        Approve
+      </button>
+      <button
+        type="button"
+        onClick={() => setAsking(true)}
+        className="aff-fill flex h-8 items-center rounded-md px-3 text-ui text-ink-2 hover:text-ink"
+      >
+        Request changes
+      </button>
+    </div>
+  );
 }
 
 function statusOf(h: ResolvedHandoff): { mark: HandoffMarkKind; text: string } {
@@ -403,7 +509,11 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
 
   const agent = params.get("agent");
   const agentName = agent ? nameOf(agent) : null;
-  const all = useMemo(() => resolveHandoffs([...SEEDED_HANDOFFS, ...live], settings), [live, settings]);
+  const [verdicts, giveVerdict] = useLocalVerdicts();
+  const all = useMemo(
+    () => resolveHandoffs(withLocalVerdicts([...SEEDED_HANDOFFS, ...live], verdicts), settings),
+    [live, settings, verdicts],
+  );
   const by = useMemo(() => {
     const pick = (g: ReviewGroup) => all.filter((h) => h.group === g && (!agent || h.author === agent));
     return {
@@ -664,6 +774,8 @@ export function ReviewsView({ live }: { live: ReviewHandoff[] }) {
           >
             {selected.title}
           </h2>
+
+          <VerdictBar key={selected.id} h={selected} given={verdicts[selected.id]} onGive={(v) => giveVerdict(selected.id, v)} />
 
           <div className="mt-2 lg:hidden">
             {selected.provenance === "live" ? (

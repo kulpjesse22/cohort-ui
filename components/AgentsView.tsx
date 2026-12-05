@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocalVerdicts, withLocalVerdicts } from "@/lib/useLocalVerdicts";
 import { useMemo } from "react";
 import Link from "next/link";
 import { AGENT_ORDER, AGENTS } from "@/lib/agents";
@@ -18,10 +19,11 @@ function nameOf(id: string) {
 
 export function AgentsView({ live }: { live: ReviewHandoff[] }) {
   const { settings } = useReviewSettings();
+  const [verdicts] = useLocalVerdicts();
   const all: Conversation[] = useMemo(() => {
-    const resolved = resolveHandoffs([...SEEDED_HANDOFFS, ...live], settings);
+    const resolved = resolveHandoffs(withLocalVerdicts([...SEEDED_HANDOFFS, ...live], verdicts), settings);
     return [...fromHandoffs(resolved, nameOf), ...SEEDED_CONVERSATIONS];
-  }, [live, settings]);
+  }, [live, settings, verdicts]);
 
   const header = (
     <PageTitle title="My agents" desc="The registry, and where each one’s work stands." />
@@ -50,7 +52,7 @@ export function AgentsView({ live }: { live: ReviewHandoff[] }) {
               return (
                 <li key={id} className="card rounded-lg px-4 py-3.5">
                   <div className="flex items-start gap-3">
-                    <Avatar agentId={id} size="md" />
+                    <Avatar agentId={id} size="lg" />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <Link href={`/agent/${id}`} className="text-heading font-medium text-ink hover:underline">

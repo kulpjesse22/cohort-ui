@@ -35,8 +35,9 @@ export function AgentMasthead({
   const agent = AGENTS[agentId];
 
   return (
-    <div className="mb-10 grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-4 sm:gap-x-6">
-      <div className="sm:row-span-2 sm:self-end">
+    <div className="mb-10 grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-4 sm:gap-x-7">
+      {/* The agent on a flat field of their own hue: a portrait on a backdrop. */}
+      <div className={`agent-${agent.color} agent-field flex h-36 w-32 items-end justify-center overflow-hidden rounded-2xl sm:row-span-2 sm:h-44 sm:w-40 sm:self-end`}>
         <CrewFigure
           agentId={agentId}
           size={128}

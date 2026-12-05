@@ -589,15 +589,15 @@ body * {
 
 /* --- Board -----------------------------------------------------------------
    Lanes have no wash: cards sit on the page with a hairline edge. Only Needs
-   you keeps a faint ink tint, because that column is the one asking for a
-   person. Never a hue: hue is for verdicts. */
+   you has a field, a flat butter yellow, because that column is the one
+   asking for a person. */
 :root {
   --col-tint: transparent;
-  --col-tint-strong: rgb(20 20 30 / 0.028);
+  --col-tint-strong: #fbf4d2; /* butter: the one column asking for you */
 }
 .dark {
   --col-tint: transparent;
-  --col-tint-strong: rgb(244 244 250 / 0.03);
+  --col-tint-strong: rgb(250 210 80 / 0.075);
 }
 .board-col {
   background-color: var(--col-tint);
@@ -1565,4 +1565,16 @@ body * {
 }
 .composer-box:focus-within .composer-hint {
   opacity: 1;
+}
+
+/* --- Colour fields, 2026-12-04 ---------------------------------------------
+   Play comes from flat colour, not effects. An agent's field is a flat pastel
+   of its own hue behind its figure: an avatar tile, the portrait on a
+   profile. One hue per agent, so a teammate is a colour you can find across
+   a screen. No gradients, no glow. */
+.agent-field {
+  background-color: color-mix(in srgb, var(--hue) 22%, #ffffff);
+}
+.dark .agent-field {
+  background-color: color-mix(in srgb, var(--hue) 30%, var(--canvas));
 }

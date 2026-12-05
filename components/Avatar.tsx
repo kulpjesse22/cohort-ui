@@ -2,9 +2,10 @@ import { AGENTS, getParticipant, type ActorId, type AgentId } from "@/lib/agents
 import { CrewFigure, type CrewState } from "./CrewFigure";
 
 /**
- * Slack-style rounded-square avatars. Agents get a bust crop of their crew
- * figure so the roster reads as a team rather than a set of icons; humans get
- * initials on a warm tint.
+ * Rounded-square avatars. Agents get a bust crop of their crew figure on a
+ * flat field of their own hue, so the roster reads as a team and each
+ * teammate is a colour you can find across the screen; humans get initials
+ * on a neutral tint.
  *
  * The crop is the same SVG the full-body figure uses, through a 46x46 window
  * — one asset, not two, which is why the hair silhouette still identifies a
@@ -46,7 +47,7 @@ export function Avatar({
     return (
       <span className="relative inline-flex shrink-0">
         <span
-          className={`overflow-hidden ${RADIUS[size]} ${BOX[size]} ring-1 ring-inset ring-black/[0.06]`}
+          className={`agent-${agent.color} agent-field overflow-hidden ${RADIUS[size]} ${BOX[size]}`}
           title={agent.name}
         >
           <CrewFigure agentId={agent.id} size={PX[size]} state={state} />
