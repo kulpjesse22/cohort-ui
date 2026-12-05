@@ -124,14 +124,14 @@ function Face() {
 }
 
 /** Hair mass behind the head, and the head itself with its ears. */
-const BACK = (
+export const BACK = (
   <path
     className="hd"
     d="M24 1.8C12.6 1.8 4.4 10.4 4.4 22.6c0 6 1.3 10.7 2.8 14 .6-4.8.4-10 1.5-13.5C10.8 15.9 16.3 12.4 24 12.4s13.2 3.5 15.3 10.7c1.1 3.5.9 8.7 1.5 13.5 1.5-3.3 2.8-8 2.8-14C43.6 10.4 35.4 1.8 24 1.8z"
   />
 );
 
-const HEADSHAPE = (
+export const HEADSHAPE = (
   <>
     <circle className="skin" cx="24" cy="22" r="17.4" />
     <ellipse className="skin" cx="6.9" cy="24.4" rx="2" ry="2.7" />
@@ -179,7 +179,7 @@ function Head({ children }: { children: React.ReactNode }) {
 
 /* ---- five silhouettes, one chassis ------------------------------------- */
 
-const HAIR: Record<AgentId, React.ReactNode> = {
+export const HAIR: Record<AgentId, React.ReactNode> = {
   /* Claudia — planner. Side-swept bob, a long ahoge, a pennant clip. */
   claudia: (
     <>
