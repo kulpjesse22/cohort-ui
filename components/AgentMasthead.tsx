@@ -36,14 +36,10 @@ export function AgentMasthead({
 
   return (
     <div className="mb-10 grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-4 sm:gap-x-7">
-      {/* The agent on a flat field of their own hue: a portrait on a backdrop. */}
-      <div className={`agent-${agent.color} agent-field flex h-36 w-32 items-end justify-center overflow-hidden rounded-2xl sm:row-span-2 sm:h-44 sm:w-40 sm:self-end`}>
-        <CrewFigure
-          agentId={agentId}
-          size={128}
-          crop={false}
-          state="idle"
-        />
+      {/* The agent's face, large, with nothing behind it: the same cut-out head
+          as every avatar, so the profile and the roster show one picture. */}
+      <div className="h-28 w-28 sm:row-span-2 sm:h-36 sm:w-36 sm:self-end [&>svg]:h-full [&>svg]:w-full">
+        <CrewFigure agentId={agentId} size={144} state="idle" />
       </div>
 
       <div className="min-w-0 pb-1">

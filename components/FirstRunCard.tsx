@@ -43,11 +43,9 @@ export function FirstRunCard() {
     <div className="card mb-6 rounded-lg px-4 py-4">
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 flex-1">
-          <div className="mb-2 flex -space-x-1.5">
+          <div className="mb-2 flex -space-x-1">
             {AGENT_ORDER.map((id) => (
-              <span key={id} className="rounded-[6px] ring-2 ring-raised">
-                <Avatar agentId={id} size="sm" badge={false} />
-              </span>
+              <Avatar key={id} agentId={id} size="sm" badge={false} />
             ))}
           </div>
 

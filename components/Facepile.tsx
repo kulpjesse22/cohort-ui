@@ -72,14 +72,12 @@ export function Facepile({
         aria-label={`${memberIds.length} members`}
         className="aff flex items-center gap-1.5 rounded-md py-1 pl-1 pr-2"
       >
-        <span className="flex -space-x-1.5">
+        <span className="flex -space-x-1">
           {shown.map((id) => (
-            <span key={id} className="rounded-[6px] ring-2 ring-canvas">
-              <Avatar agentId={id} size="sm" badge={false} />
-            </span>
+            <Avatar key={id} agentId={id} size="sm" badge={false} />
           ))}
           {overflow > 0 && (
-            <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-raised text-[9px] font-medium text-ink-2 ring-2 ring-canvas">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-raised text-[9px] font-medium text-ink-2 ring-1 ring-inset ring-line-strong">
               +{overflow}
             </span>
           )}

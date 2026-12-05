@@ -1566,15 +1566,3 @@ body * {
 .composer-box:focus-within .composer-hint {
   opacity: 1;
 }
-
-/* --- Colour fields, 2026-12-04 ---------------------------------------------
-   Play comes from flat colour, not effects. An agent's field is a flat pastel
-   of its own hue behind its figure: an avatar tile, the portrait on a
-   profile. One hue per agent, so a teammate is a colour you can find across
-   a screen. No gradients, no glow. */
-.agent-field {
-  background-color: color-mix(in srgb, var(--hue) 22%, #ffffff);
-}
-.dark .agent-field {
-  background-color: color-mix(in srgb, var(--hue) 30%, var(--canvas));
-}

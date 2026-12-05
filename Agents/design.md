@@ -71,12 +71,17 @@ A fourth change, after Jesse pointed at hilos.sh (a team chat where agents are
 members) and said its UI snippets "look more colorful and playful". Borrowed
 as patterns, drawn with Cohort's own crew and hues; none of its art is used:
 
-15. **Play comes from flat colour fields.** An agent's figure sits on a flat
-    pastel of its own hue (`agent-field`): every avatar tile, and the portrait
-    on a profile. One hue per agent, so a teammate is a colour you can find
-    across a screen. On the Board, Needs you is a flat butter-yellow field,
-    the one column asking for a person. No gradients, no glow, and words and
-    buttons still stay ink (rule 5).
+15. **Play comes from flat colour.** One hue per agent, carried by the
+    figure's hair, so a teammate is a colour you can find across a screen.
+    On the Board, Needs you is a flat butter-yellow field, the one column
+    asking for a person. No gradients, no glow, and words and buttons still
+    stay ink (rule 5).
+
+    *Changed the same day, on Jesse's word:* the pastel tile behind each
+    figure is gone. An avatar is the agent's face alone, the head cut out
+    with no tile, ring or corners behind it, "like iOS" shows a drawn
+    contact. The profile shows the same head, large. Human initials sit in a
+    circle. Do not put a tile or a ring back behind a face.
 16. **A handoff waiting on you has two buttons.** Approve, and Request changes
     with a short box ("What changes are needed?"). The verdict is kept in
     this browser (`cohort-local-verdicts`) and laid over the handoffs before
@@ -366,7 +371,7 @@ Cohort's neutral ink. Classes live in `globals.css` § Affordances.
 
 | Component | Variants | Notes |
 | --- | --- | --- |
-| Avatar | agent (crew bust), human (initials); `sm` / `md` / `lg` | Agents carry a corner dot. |
+| Avatar | agent (crew face, cut out, no tile), human (initials in a circle); `sm` / `md` / `lg` | Agents carry a corner dot. |
 | Marks (`Marks.tsx`) | kind, verdict, provenance, rank | The only way state is drawn. See States. |
 | Channel row | default / active | Active is a filled ink tint (`aria-current`). |
 | Registry row | — | Avatar, name, title, then the seniority word and its rungs. No badge box. |

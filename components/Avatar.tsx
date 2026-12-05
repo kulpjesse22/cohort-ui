@@ -2,12 +2,13 @@ import { AGENTS, getParticipant, type ActorId, type AgentId } from "@/lib/agents
 import { CrewFigure, type CrewState } from "./CrewFigure";
 
 /**
- * Rounded-square avatars. Agents get a bust crop of their crew figure on a
- * flat field of their own hue, so the roster reads as a team and each
- * teammate is a colour you can find across the screen; humans get initials
- * on a neutral tint.
+ * An agent's avatar is their face and nothing else: the head of their crew
+ * figure, cut out, the way a phone shows a contact's drawn face. No tile, no
+ * ring, no corners behind it; the head is already round, and the hair is the
+ * colour you find a teammate by across the screen. Humans get initials in a
+ * circle of neutral tint.
  *
- * The crop is the same SVG the full-body figure uses, through a 46x46 window
+ * The head is the same SVG the full-body figure uses, through a 42x42 window
  * — one asset, not two, which is why the hair silhouette still identifies a
  * teammate at 24px where a face never could.
  *
@@ -18,7 +19,6 @@ import { CrewFigure, type CrewState } from "./CrewFigure";
 
 const HUMAN_TINT = "bg-raised text-ink-2 ring-1 ring-inset ring-line-strong";
 
-const RADIUS = { sm: "rounded-[6px]", md: "rounded-[8px]", lg: "rounded-[10px]" };
 const BOX = { sm: "h-6 w-6", md: "h-9 w-9", lg: "h-11 w-11" };
 const PX = { sm: 24, md: 36, lg: 44 };
 const TEXT = { sm: "text-[9px]", md: "text-[10px]", lg: "text-xs" };
@@ -46,10 +46,7 @@ export function Avatar({
   if (agent) {
     return (
       <span className="relative inline-flex shrink-0">
-        <span
-          className={`agent-${agent.color} agent-field overflow-hidden ${RADIUS[size]} ${BOX[size]}`}
-          title={agent.name}
-        >
+        <span className={`block ${BOX[size]}`} title={agent.name}>
           <CrewFigure agentId={agent.id} size={PX[size]} state={state} />
         </span>
         {badge && (
@@ -77,7 +74,7 @@ export function Avatar({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center font-medium ${RADIUS[size]} ${BOX[size]} ${TEXT[size]} ${HUMAN_TINT}`}
+      className={`inline-flex shrink-0 items-center justify-center font-medium rounded-full ${BOX[size]} ${TEXT[size]} ${HUMAN_TINT}`}
       title={label ?? undefined}
     >
       {initials}

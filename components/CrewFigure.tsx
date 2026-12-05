@@ -31,9 +31,13 @@ export type CrewState =
   | "reviewing"
   | "happy";
 
-/** Full body is 48x68; the bust crop is the same SVG through a 46x46 window. */
+/**
+ * Full body is 48x68. The crop is the head alone through a 42x42 window:
+ * no shoulders, no stand, nothing behind it. The head is the round shape, so
+ * an avatar needs no tile or ring to hold it.
+ */
 const FULL_VIEWBOX = "0 0 48 68";
-const CROP_VIEWBOX = "1 -2.5 46 46";
+const CROP_VIEWBOX = "3 -1.5 42 42";
 const FULL_ASPECT = 0.706;
 
 function Eye({ cx }: { cx: number }) {
@@ -294,7 +298,7 @@ export function CrewFigure({
   /** Rendered height in px. Full-body width follows at 0.706 of it. */
   size?: number;
   state?: CrewState;
-  /** Bust crop for list rows; false stands the whole figure on its base. */
+  /** The head alone, for avatars; false stands the whole figure on its base. */
   crop?: boolean;
   /** Overrides the roster colour — for live preview while one is being picked. */
   color?: string;
@@ -314,7 +318,7 @@ export function CrewFigure({
       role="img"
       aria-label={`${agent.name}, ${state}`}
     >
-      <Body />
+      {!crop && <Body />}
       <Head>{HAIR[agentId]}</Head>
     </svg>
   );
