@@ -50,13 +50,19 @@ export function WelcomeScreen() {
                 Take the guided tour
               </Link>
               <Link
+                href="/film"
+                className="aff flex h-9 items-center rounded-lg px-3 text-ui text-ink-2 hover:text-ink"
+              >
+                Watch the film
+              </Link>
+              <Link
                 href="/board"
                 className="aff flex h-9 items-center rounded-lg px-3 text-ui text-ink-2 hover:text-ink"
               >
                 Open the workspace
               </Link>
             </div>
-            <p className="mt-3 text-meta text-ink-3">The tour runs about ninety seconds.</p>
+            <p className="mt-3 text-meta text-ink-3">The tour runs about ninety seconds, the film under a minute.</p>
           </div>
 
           <figure className="min-w-0">

@@ -84,6 +84,13 @@ as patterns, drawn with Cohort's own crew and hues; none of its art is used:
     to Done, a request goes back to its author with the note. The line under
     it says nothing is written to the repo, and Undo puts it back.
 
+17. **The film.** `/film` plays a 55-second film with sound, linked from the
+    welcome screen ("Watch the film"). It is a recording of `/film/live`,
+    where the crew act as puppets (`FilmActor`) on one clock (`PromoFilm`):
+    each beat is a scene between them, and each cut is its own wipe. The
+    file is `public/film/cohort-promo.mp4`; re-record it when the film
+    changes.
+
 Jesse confirmed the brand rule on 2026-12-04: the pink stays in the mark, and
 the name and the primary action are ink ("i like this direction go with it").
 
