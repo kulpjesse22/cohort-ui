@@ -94,6 +94,19 @@ as patterns, drawn with Cohort's own crew and hues; none of its art is used:
     and beard). The five hues are dye colours tuned to sit together, not
     Tailwind's stock 600s. Do not bring back sparkles, gloss streaks or
     zig-zag fringes. The rules are at the top of `components/CrewFigure.tsx`.
+
+    *Fine marks, the same day, on Jesse's ask* ("push hard on the details of
+    the cohort characters, add crease lines on face, other small details
+    that make it feel more authentic"): a third weight, class `fine`, shown
+    only on a figure big enough to hold it (`crew-fine`: a head from 40px, a
+    full figure from 96px, and the film). An eyelid fold, a nose, the crease
+    under the lip, an ear's fold, strands in the hair; freckles on Julius, a
+    mole on Athena, lines at Hephaestus's eyes and a moustache. The kimono
+    is worn as one is worn: closed left over right (a "y" from the front;
+    never mirror it), an under-robe at the collar, a clasp on the sash cord,
+    one crest on the sleeve, a wave pattern at the hem, white tabi in
+    sandals. A fine mark is a darker tone of what it sits on, never ink. A
+    20px avatar shows none of them.
 16. **A handoff waiting on you has two buttons.** Approve, and Request changes
     with a short box ("What changes are needed?"). The verdict is kept in
     this browser (`cohort-local-verdicts`) and laid over the handoffs before

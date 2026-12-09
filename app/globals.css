@@ -1223,6 +1223,150 @@ body * {
   stroke-linecap: round;
 }
 
+/* ---- Fine marks: the third weight (see CrewFigure.tsx). Each is a darker
+   tone of what it sits on, never ink, and shows only on a figure big enough
+   to hold it. ---- */
+.crew {
+  --sk-d: color-mix(in srgb, var(--skin) 62%, #5b2a1a);
+  --tint: color-mix(in srgb, var(--hue) 26%, #fff);
+}
+.crew:not(.crew-fine) .fine {
+  display: none;
+}
+.crew .crease {
+  stroke: var(--sk-d);
+  fill: none;
+  stroke-width: 0.62;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.crew .crease.soft {
+  stroke-width: 0.5;
+  opacity: 0.6;
+}
+.crew .crease.faint {
+  stroke-width: 0.5;
+  opacity: 0.4;
+}
+.crew .shade {
+  fill: var(--sk-d);
+  opacity: 0.2;
+}
+.crew .freckle {
+  fill: var(--sk-d);
+  opacity: 0.75;
+}
+.crew .mole {
+  fill: #4a2a20;
+  opacity: 0.8;
+}
+.crew .strand {
+  stroke: color-mix(in srgb, var(--hue) 58%, #1c1420);
+  fill: none;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition: stroke 0.75s;
+}
+.crew .strand.pale {
+  stroke: #c9bfb0;
+  opacity: 0.9;
+}
+.crew .fold {
+  stroke: color-mix(in srgb, var(--hue) 62%, #1c1420);
+  fill: none;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  opacity: 0.7;
+  transition: stroke 0.75s;
+}
+.crew .cast {
+  fill: #1c1420;
+  opacity: 0.16;
+}
+.crew .juban {
+  fill: var(--tint);
+}
+.crew .cuff {
+  stroke: var(--tint);
+  fill: none;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.crew .pat {
+  stroke: var(--fig-cream);
+  fill: none;
+  stroke-width: 0.42;
+  opacity: 0.34;
+}
+.crew .clasp {
+  fill: var(--fig-cream);
+}
+.crew .mon {
+  fill: none;
+  stroke: var(--fig-cream);
+  stroke-width: 0.5;
+  opacity: 0.85;
+}
+.crew .mon .dot {
+  fill: var(--fig-cream);
+  stroke: none;
+}
+.crew .tabi {
+  fill: var(--fig-cream);
+}
+.crew .sole {
+  fill: #4b3a30;
+}
+.crew .hanao {
+  stroke: var(--hue);
+  fill: none;
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.75s;
+}
+.crew .pin {
+  stroke: var(--fig-cream);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.crew .bead {
+  fill: #e8785f;
+}
+.crew .rivet {
+  fill: var(--fig-cream);
+  opacity: 0.8;
+}
+.crew .bandfold {
+  stroke: #b9ad9c;
+  fill: none;
+  stroke-width: 0.5;
+  stroke-linecap: round;
+}
+.crew .glint {
+  stroke: #fff;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+/* The smith's brows have gone the way of his beard. */
+.crew.who-hephaestus .brow,
+.crew.who-hephaestus .browc {
+  stroke: #8f867c;
+}
+.crew[data-state="asleep"] :is(.strand, .fold, .hanao) {
+  stroke: #8d867c;
+}
+.crew[data-state="asleep"] .juban,
+.crew[data-state="asleep"] .bead {
+  fill: #ddd7ce;
+}
+.crew[data-state="asleep"] .cuff {
+  stroke: #ddd7ce;
+}
+
 /* Rank. One pip mid, two senior, three principal. Nothing here is
    decorative — each mark is a permission. (The first drawing also gave seniors
    a pale streak at the temple; it read as a gloss on the hair and is gone.) */
