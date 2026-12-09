@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { AGENTS, type AgentId } from "@/lib/agents";
-import { BACK, HAIR, HEADSHAPE } from "./CrewFigure";
+import { BACKS, HAIR, HEADSHAPE, SLEEVE_L, SLEEVE_R, TORSO } from "./CrewFigure";
 
 /**
  * The crew as puppets, for the film. The same drawing as CrewFigure (same
@@ -54,7 +54,7 @@ export type Pose = {
 
 export const REST: Pose = {
   x: 0, y: 0, lean: 0, squash: 0, tilt: 0, nod: 0, lookX: 0, lookY: 0, lid: 0, brow: 0, browUp: 0, cock: 0,
-  mouth: 0.35, open: 0, happy: 0, shock: 0, armL: 0, armR: 0, sweat: 0, steam: 0, blush: 0.4, o: 1,
+  mouth: 0.35, open: 0, happy: 0, shock: 0, armL: 0, armR: 0, sweat: 0, steam: 0, blush: 0, o: 1,
 };
 
 const ease = (u: number) => {
@@ -120,25 +120,22 @@ export function typing(pose: Pose, t: number, a: number, b: number, speed = 15):
   };
 }
 
-const LASH = "#2b2230";
-const MOUTH = "#a85a48";
+const LASH = "#2a2230";
+const MOUTH = "#6e3328";
 
 function Eye({ cx, pose, shut }: { cx: number; pose: Pose; shut: number }) {
-  if (pose.happy > 0.5) return <path d={`M${cx - 3.6} 27.4q3.6-4.2 7.2 0`} stroke={LASH} strokeWidth="2.1" fill="none" strokeLinecap="round" />;
-  if (shut > 0.96) return <path d={`M${cx - 3.6} 25.4q3.6 3.2 7.2 0`} stroke={LASH} strokeWidth="2.1" fill="none" strokeLinecap="round" />;
+  if (pose.happy > 0.5) return <path d={`M${cx - 3.4} 27.4q3.4-3.8 6.8 0`} stroke={LASH} strokeWidth="1.7" fill="none" strokeLinecap="round" />;
+  if (shut > 0.96) return <path d={`M${cx - 3.4} 25.4q3.4 3 6.8 0`} stroke={LASH} strokeWidth="1.7" fill="none" strokeLinecap="round" />;
   const s = 1 - 0.3 * pose.shock;
   return (
     <g>
-      <ellipse className="ewhite" cx={cx} cy="25.6" rx="3.9" ry="4.8" />
-      <g transform={`translate(${cx + pose.lookX} ${26.2 + pose.lookY}) scale(${s}) translate(${-cx} -26.2)`}>
-        <ellipse className="iris1" cx={cx} cy="26.2" rx="3.2" ry="3.9" />
-        <ellipse className="pupil" cx={cx} cy="26.6" rx="1.4" ry="1.9" />
-        <circle className="shine" cx={cx - 1.4} cy="23.6" r="1.3" />
-        <circle className="shine2" cx={cx + 1.5} cy="28.4" r="0.7" />
+      {/* the whole eye moves a little with a look: there is no white for a pupil to cross */}
+      <g transform={`translate(${cx + pose.lookX * 0.9} ${26 + pose.lookY * 0.9}) scale(${s}) translate(${-cx} -26)`}>
+        <ellipse className="iris1" cx={cx} cy="26" rx="2.7" ry="3.5" />
+        <circle className="shine" cx={cx - 0.9 + pose.lookX * 0.25} cy={24.5 + pose.lookY * 0.25} r="0.9" />
       </g>
-      <g transform={`translate(0 ${shut * 9.2 - pose.shock * 1.2})`}>
-        <ellipse className="skin" cx={cx} cy="17.4" rx="4.5" ry="5" />
-        <path d={`M${cx - 4.2} 21.7q4.2-3.3 8.4 0`} stroke={LASH} strokeWidth="2.1" fill="none" strokeLinecap="round" />
+      <g transform={`translate(${pose.lookX * 0.9} ${shut * 8.8 - pose.shock * 1.2 + pose.lookY * 0.9})`}>
+        <ellipse className="skin" cx={cx} cy="17.2" rx="4.4" ry="4.9" />
       </g>
     </g>
   );
@@ -146,13 +143,13 @@ function Eye({ cx, pose, shut }: { cx: number; pose: Pose; shut: number }) {
 
 function Mouth({ pose }: { pose: Pose }) {
   const m = pose.mouth;
-  const w = 1.5 + 0.9 * Math.abs(m) + 0.7 * pose.open;
+  const w = 1.7 + 0.9 * Math.abs(m) + 0.7 * pose.open;
   if (pose.open > 0.08) {
     const up = m < -0.15;
     const depth = (1.1 + 3.6 * pose.open) * (up ? -1 : 1);
     return <path d={`M${24 - w} ${up ? 34.4 : 31.8}q${w} ${depth} ${2 * w} 0z`} fill={MOUTH} stroke={MOUTH} strokeWidth="0.8" strokeLinejoin="round" />;
   }
-  return <path d={`M${24 - w} ${32.6 - 0.5 * m + (m < 0 ? 0.9 : 0)}q${w} ${1.9 * m} ${2 * w} 0`} stroke={MOUTH} strokeWidth="1.3" fill="none" strokeLinecap="round" />;
+  return <path d={`M${24 - w} ${32.6 - 0.5 * m + (m < 0 ? 0.9 : 0)}q${w} ${1.9 * m} ${2 * w} 0`} stroke={MOUTH} strokeWidth="1.5" fill="none" strokeLinecap="round" />;
 }
 
 export function FilmActor({
@@ -203,7 +200,7 @@ export function FilmActor({
         }}
       />
       <svg
-        className={`crew fig-${agent.color}`}
+        className={`crew fig-${agent.color} who-${id}`}
         data-state="idle"
         data-rank={agent.rank}
         width={w}
@@ -214,36 +211,22 @@ export function FilmActor({
       >
         <g transform={`translate(24 65) rotate(${pose.lean}) scale(${1 + pose.squash * 0.6} ${1 - pose.squash}) translate(-24 -65)`}>
           <g transform={`translate(24 56) scale(1 ${breath}) translate(-24 -56)`}>
-            <rect className="skin" x="17.6" y="54.4" width="5.6" height="9.6" rx="2.6" />
-            <rect className="skin" x="24.8" y="54.4" width="5.6" height="9.6" rx="2.6" />
-            <rect className="hd" x="17.2" y="60.6" width="6.4" height="4.2" rx="1.9" />
-            <rect className="hd" x="24.4" y="60.6" width="6.4" height="4.2" rx="1.9" />
-            <path className="hue" d="M24 37.6c-6.6 0-9.9 2.3-10.5 6.6-.5 3.7-.7 8.6-.7 12.6h22.4c0-4-.2-8.9-.7-12.6-.6-4.3-3.9-6.6-10.5-6.6z" />
-            <path className="trim" d="M19 38.4 24 45.4l5-7" />
-            <rect className="hd" x="13.2" y="48.8" width="21.6" height="3.8" rx="1.2" />
-            <g transform={`rotate(${pose.armL} 13.5 42.4)`}>
-              <rect className="hue" x="10.4" y="40.6" width="6.2" height="13.4" rx="3.1" transform="rotate(-7 13.5 47)" />
-              <circle className="skin" cx="12.4" cy="54.6" r="2.8" />
-              <rect className="pip p1" x="10.8" y="43.4" width="4.4" height="1.5" rx=".75" transform="rotate(-7 13 44)" />
-              <rect className="pip p2" x="10.9" y="45.9" width="4.4" height="1.5" rx=".75" transform="rotate(-7 13 46.5)" />
-              <rect className="pip p3" x="11" y="48.4" width="4.4" height="1.5" rx=".75" transform="rotate(-7 13 49)" />
-            </g>
-            <g transform={`rotate(${-pose.armR} 34.5 42.4)`}>
-              <rect className="hue" x="31.4" y="40.6" width="6.2" height="13.4" rx="3.1" transform="rotate(7 34.5 47)" />
-              <circle className="skin" cx="35.6" cy="54.6" r="2.8" />
-            </g>
+{TORSO}
+            <g transform={`rotate(${pose.armL} 13.5 42.4)`}>{SLEEVE_L}</g>
+            <g transform={`rotate(${-pose.armR} 34.5 42.4)`}>{SLEEVE_R}</g>
           </g>
           <g transform={`translate(0 ${pose.nod}) rotate(${pose.tilt} 24 38.5)`}>
-            {BACK}
+            {BACKS[id]}
             {HEADSHAPE}
-            <ellipse cx="13.6" cy="29" rx="3.5" ry="2.1" fill="#ef9d8d" opacity={Math.min(0.85, pose.blush)} />
-            <ellipse cx="34.4" cy="29" rx="3.5" ry="2.1" fill="#ef9d8d" opacity={Math.min(0.85, pose.blush)} />
+            <ellipse cx="12.8" cy="30.4" rx="2.6" ry="1.7" fill="#e8785f" opacity={Math.min(0.6, pose.blush)} />
+            <ellipse cx="35.2" cy="30.4" rx="2.6" ry="1.7" fill="#e8785f" opacity={Math.min(0.6, pose.blush)} />
             <Eye cx={17.4} pose={pose} shut={shut} />
             <Eye cx={30.6} pose={pose} shut={shut} />
-            <path d="M13.6 17.2q3.7-2.1 6.8-.5" stroke="var(--hd)" strokeWidth="1.6" fill="none" strokeLinecap="round" transform={`translate(0 ${browY}) rotate(${pose.brow * 17} 17 16.6)`} />
-            <path d="M34.4 17.2q-3.7-2.1-6.8-.5" stroke="var(--hd)" strokeWidth="1.6" fill="none" strokeLinecap="round" transform={`translate(0 ${browY - 2.3 * pose.cock}) rotate(${-pose.brow * 17 - 9 * pose.cock} 31 16.6)`} />
             <Mouth pose={pose} />
             {HAIR[id]}
+            {/* brows over the hair, so a fringe never hides the mood */}
+            <path d="M14.6 18.4q2.8-1.5 5.4-.3" stroke={LASH} strokeWidth="1.9" fill="none" strokeLinecap="round" transform={`translate(0 ${browY}) rotate(${pose.brow * 17} 17.3 17.8)`} />
+            <path d="M33.4 18.4q-2.8-1.5-5.4-.3" stroke={LASH} strokeWidth="1.9" fill="none" strokeLinecap="round" transform={`translate(0 ${browY - 2.3 * pose.cock}) rotate(${-pose.brow * 17 - 9 * pose.cock} 30.7 17.8)`} />
             {pose.sweat > 0.02 && (
               <path fill="#8ecff5" opacity={0.9 * pose.sweat} transform={`translate(0 ${drip})`} d="M39.8 10.4c1.7 2.2 2.8 3.6 2.8 4.9a2.8 2.8 0 1 1-5.6 0c0-1.3 1.1-2.7 2.8-4.9z" />
             )}

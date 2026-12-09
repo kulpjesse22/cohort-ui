@@ -1,12 +1,26 @@
 import { AGENTS, type AgentId } from "@/lib/agents";
 
 /**
- * Nendoroid-derived crew figures: oversized head, tiny body, a stand you can
- * see. One chassis for the whole cohort — hair silhouette, hue and rank pips
- * are what differ, so five teammates cost one SVG rather than five assets.
+ * The crew, second drawing (2026-12-08). One chassis for the whole cohort, as
+ * before: hair silhouette, hue and rank pips are what differ, so five
+ * teammates cost one SVG rather than five assets.
  *
- * Ported from the Cohort Crew prototype. Three things carry meaning and
- * nothing else does:
+ * The first drawing was a Nendoroid in anime shorthand: sparkling irises, a
+ * blush, a zig-zag fringe, sausage arms, and Tailwind's stock 600s for hue. A
+ * reviewer put it plainly: not good enough. This one is closer to a kokeshi,
+ * the turned-wood doll: a round head, a bell of a kimono, a face of very few
+ * marks. The rules it is drawn by:
+ *
+ *   - Every edge is one clean curve. No zig-zags, no wisps.
+ *   - The eye is one ink shape with a single light. No white, no coloured
+ *     iris, no lashes, no blush at rest.
+ *   - Ink (one colour) draws lashes, brows and glasses; cream draws trim,
+ *     bands and pips. Nothing else has a line.
+ *   - Brows sit over the hair, so every teammate can frown, fringe or not.
+ *   - Each teammate has their own skin tone and one thing only they wear:
+ *     a bun, a headband, a cowlick, glasses, a visor and beard.
+ *
+ * Three things still carry meaning and nothing else does:
  *
  *   shape  = identity   — the hair is the only per-agent geometry
  *   eyes   = state      — a skin-coloured lid rides down over one eye object
@@ -32,102 +46,114 @@ export type CrewState =
   | "happy";
 
 /**
- * Full body is 48x68. The crop is the head alone through a 42x42 window:
+ * Full body is 48x68. The crop is the head alone through a 43x43 window:
  * no shoulders, no stand, nothing behind it. The head is the round shape, so
  * an avatar needs no tile or ring to hold it.
  */
 const FULL_VIEWBOX = "0 0 48 68";
-const CROP_VIEWBOX = "3 -1.5 42 42";
+const CROP_VIEWBOX = "2.5 -3.2 43 43";
 const FULL_ASPECT = 0.706;
 
 function Eye({ cx }: { cx: number }) {
   return (
     <g className="eye">
       <g className="eopen">
-        <ellipse className="ewhite" cx={cx} cy="25.6" rx="3.9" ry="4.8" />
         <g className="iris">
-          <ellipse className="iris1" cx={cx} cy="26.2" rx="3.2" ry="3.9" />
-          <ellipse className="pupil" cx={cx} cy="26.6" rx="1.4" ry="1.9" />
-          <circle className="shine" cx={cx - 1.4} cy="23.6" r="1.3" />
-          <circle className="shine2" cx={cx + 1.5} cy="28.4" r="0.7" />
+          <ellipse className="iris1" cx={cx} cy="26" rx="2.7" ry="3.5" />
+          <circle className="shine" cx={cx - 0.9} cy="24.5" r="0.9" />
         </g>
         {/* the lid is one object riding down over the whole eye, not a redraw */}
         <g className="lid">
-          <ellipse className="skin" cx={cx} cy="17.4" rx="4.5" ry="5" />
-          <path className="lash" d={`M${cx - 4.2} 21.7q4.2-3.3 8.4 0`} />
+          <ellipse className="skin" cx={cx} cy="17.2" rx="4.4" ry="4.9" />
         </g>
       </g>
-      <path className="eshut e-sleep lash" d={`M${cx - 3.6} 25q3.6 3.4 7.2 0`} />
-      <path className="eshut e-happy lash" d={`M${cx - 3.6} 27.4q3.6-4 7.2 0`} />
+      <path className="eshut e-sleep lash" d={`M${cx - 3.4} 25.4q3.4 3 6.8 0`} />
+      <path className="eshut e-happy lash" d={`M${cx - 3.4} 27.4q3.4-3.8 6.8 0`} />
     </g>
   );
 }
 
-/** Stand, legs, torso, sleeves and rank pips. Identical for every teammate. */
+/** The kimono's bell, its collar and sash. Shared with the film's puppet. */
+export const TORSO = (
+  <>
+    <rect className="hd" x="17.4" y="60" width="6" height="5" rx="2.3" />
+    <rect className="hd" x="24.6" y="60" width="6" height="5" rx="2.3" />
+    <path
+      className="hue"
+      d="M24 37.2c-5.6 0-9.5 2.5-10.4 6.9l-2.1 13.2c-.3 2.1 1 3.5 3 3.5h19c2 0 3.3-1.4 3-3.5l-2.1-13.2c-.9-4.4-4.8-6.9-10.4-6.9z"
+    />
+    <path className="trim" d="M18.8 38.6 24 45.6l5.2-7" />
+    <path className="hd" d="M12.5 49h23l.7 4.4H11.8z" />
+    <path className="cord" d="M12.3 51.2h23.4" />
+  </>
+);
+
+/** A sleeve that widens to its cuff, the hand below it, and the rank pips. */
+export const SLEEVE_L = (
+  <>
+    <circle className="skin" cx="11.5" cy="57.1" r="2.4" />
+    <path
+      className="slv"
+      d="M15.6 41.2c-2.8-.6-5.2.8-5.9 3.6l-2 8.9c-.3 1.4.6 2.5 2 2.5h4.3c1.3 0 2.2-.9 2.2-2.2z"
+    />
+    <rect className="pip p1" x="8.5" y="52.6" width="7.2" height="1.3" rx=".65" transform="rotate(-3 12 53)" />
+    <rect className="pip p2" x="8.9" y="50.3" width="6.8" height="1.3" rx=".65" transform="rotate(-3 12 51)" />
+    <rect className="pip p3" x="9.3" y="48" width="6.4" height="1.3" rx=".65" transform="rotate(-3 12 49)" />
+  </>
+);
+
+export const SLEEVE_R = (
+  <>
+    <circle className="skin" cx="36.5" cy="57.1" r="2.4" />
+    <path
+      className="slv"
+      d="M32.4 41.2c2.8-.6 5.2.8 5.9 3.6l2 8.9c.3 1.4-.6 2.5-2 2.5h-4.3c-1.3 0-2.2-.9-2.2-2.2z"
+    />
+  </>
+);
+
+/** Stand, feet, kimono, sleeves and rank pips. Identical for every teammate. */
 function Body() {
   return (
     <>
-      <ellipse className="stand" cx="24" cy="65.4" rx="13" ry="2.7" />
-      <rect className="stand" x="21.8" y="56" width="4.4" height="9" rx="2" />
-      <circle className="led" cx="24" cy="65.4" r="1.7" />
+      <ellipse className="stand" cx="24" cy="65.6" rx="13" ry="2.6" />
+      <circle className="led" cx="24" cy="65.6" r="1.6" />
       <g className="body">
-        <rect className="skin" x="17.6" y="54.4" width="5.6" height="9.6" rx="2.6" />
-        <rect className="skin" x="24.8" y="54.4" width="5.6" height="9.6" rx="2.6" />
-        <rect className="hd" x="17.2" y="60.6" width="6.4" height="4.2" rx="1.9" />
-        <rect className="hd" x="24.4" y="60.6" width="6.4" height="4.2" rx="1.9" />
-        <rect
-          className="hue"
-          x="10.4"
-          y="40.6"
-          width="6.2"
-          height="13.4"
-          rx="3.1"
-          transform="rotate(-7 13.5 47)"
-        />
-        <rect
-          className="hue"
-          x="31.4"
-          y="40.6"
-          width="6.2"
-          height="13.4"
-          rx="3.1"
-          transform="rotate(7 34.5 47)"
-        />
-        <circle className="skin" cx="12.4" cy="54.6" r="2.8" />
-        <circle className="skin" cx="35.6" cy="54.6" r="2.8" />
-        <path
-          className="hue"
-          d="M24 37.6c-6.6 0-9.9 2.3-10.5 6.6-.5 3.7-.7 8.6-.7 12.6h22.4c0-4-.2-8.9-.7-12.6-.6-4.3-3.9-6.6-10.5-6.6z"
-        />
-        <path className="trim" d="M19 38.4 24 45.4l5-7" />
-        <rect className="hd" x="13.2" y="48.8" width="21.6" height="3.8" rx="1.2" />
-        <rect className="pip p1" x="10.8" y="43.4" width="4.4" height="1.5" rx=".75" transform="rotate(-7 13 44)" />
-        <rect className="pip p2" x="10.9" y="45.9" width="4.4" height="1.5" rx=".75" transform="rotate(-7 13 46.5)" />
-        <rect className="pip p3" x="11" y="48.4" width="4.4" height="1.5" rx=".75" transform="rotate(-7 13 49)" />
+        {TORSO}
+        {SLEEVE_L}
+        {SLEEVE_R}
       </g>
     </>
   );
 }
 
-/** Blush, eyes, brows and mouth. The brows and lids carry the whole mood. */
+/** Eyes and mouth, and a blush that only shows when a teammate is pleased. */
 function Face() {
   return (
     <>
-      <ellipse className="blush" cx="13.6" cy="29" rx="3.5" ry="2.1" />
-      <ellipse className="blush" cx="34.4" cy="29" rx="3.5" ry="2.1" />
+      <ellipse className="blush" cx="12.8" cy="30.4" rx="2.6" ry="1.7" />
+      <ellipse className="blush" cx="35.2" cy="30.4" rx="2.6" ry="1.7" />
       <g className="eyes">
         <Eye cx={17.4} />
         <Eye cx={30.6} />
       </g>
-      <path className="brow bl" d="M13.6 17.2q3.7-2.1 6.8-.5" />
-      <path className="brow br" d="M34.4 17.2q-3.7-2.1-6.8-.5" />
-      <path className="mouth" d="M22.5 32.6q1.5 1.7 3 0" />
-      <path className="mouth-o" d="M21.6 32q2.4 3.6 4.8 0z" />
+      <path className="mouth" d="M22.3 32.4q1.7 1.6 3.4 0" />
+      <path className="mouth-o" d="M21.4 31.8q2.6 3.8 5.2 0z" />
     </>
   );
 }
 
-/** Hair mass behind the head, and the head itself with its ears. */
+/** Drawn after the hair, so a fringe never hides the mood. */
+function Brows() {
+  return (
+    <>
+      <path className="brow bl" d="M14.6 18.4q2.8-1.5 5.4-.3" />
+      <path className="brow br" d="M33.4 18.4q-2.8-1.5-5.4-.3" />
+    </>
+  );
+}
+
+/** Hair mass behind the head: long, for hair worn to the jaw or past it. */
 export const BACK = (
   <path
     className="hd"
@@ -135,20 +161,28 @@ export const BACK = (
   />
 );
 
+/** The same, cropped: it stops at the ear, so a short cut reads as short. */
+const BACK_SHORT = (
+  <path
+    className="hd"
+    d="M24 1.8C12.6 1.8 4.4 10.4 4.4 22.6c0 1.5.1 3 .3 4.3L7 25.4C8.4 17 15 12.4 24 12.4S39.6 17 41 25.4l2.3 1.5c.2-1.3.3-2.8.3-4.3C43.6 10.4 35.4 1.8 24 1.8z"
+  />
+);
+
+export const BACKS: Record<AgentId, React.ReactNode> = {
+  claudia: BACK,
+  athena: BACK,
+  augustus: BACK_SHORT,
+  julius: BACK_SHORT,
+  hephaestus: BACK_SHORT,
+};
+
 export const HEADSHAPE = (
   <>
     <circle className="skin" cx="24" cy="22" r="17.4" />
     <ellipse className="skin" cx="6.9" cy="24.4" rx="2" ry="2.7" />
     <ellipse className="skin" cx="41.1" cy="24.4" rx="2" ry="2.7" />
   </>
-);
-
-/** A streak at the temple, shown from senior up. Earned, not decorative. */
-const GREY = (
-  <path
-    className="grey"
-    d="M12.2 15.6c1.6-4.6 4.6-7.8 8.4-9.2-1 3.6-1.4 7-1.2 10.4-2.6-1.4-5-1.8-7.2-1.2z"
-  />
 );
 
 /* Anime shorthand, and the only two glyphs in the figure: a z when the machine
@@ -168,13 +202,14 @@ const SWEAT = (
   />
 );
 
-function Head({ children }: { children: React.ReactNode }) {
+function Head({ agentId, children }: { agentId: AgentId; children: React.ReactNode }) {
   return (
     <g className="head">
-      {BACK}
+      {BACKS[agentId]}
       {HEADSHAPE}
       <Face />
       {children}
+      <Brows />
       {ZZZ}
       {SWEAT}
     </g>
@@ -184,90 +219,77 @@ function Head({ children }: { children: React.ReactNode }) {
 /* ---- five silhouettes, one chassis ------------------------------------- */
 
 export const HAIR: Record<AgentId, React.ReactNode> = {
-  /* Claudia — planner. Side-swept bob, a long ahoge, a pennant clip. */
+  /* Claudia — planner. A bob cut to the jaw, one long sweep from a side part, and a bun. */
   claudia: (
     <>
+      <circle className="hue" cx="24" cy="2" r="4.1" />
       <path
         className="hue"
-        d="M6.4 24.4C5.6 12.4 13 2.6 24 2.6s18.4 9.8 17.6 21.8c-1.6-1.4-2.2-4.2-2.3-6.8-1.7 2.4-4 3.9-6.3 3.1.4-2 0-3.8-1-5.1-1.9 3-5.1 4.8-8.1 4.3.7-1.8.7-3.5.2-4.9-2.4 3.2-6.3 5.2-10 4.9.9-1.6 1.4-3.2 1.4-4.5-2.3 3-5.8 5-9.1 5z"
+        d="M5.8 24.6C5.2 11.4 13.4 2.2 24 2.2S42.8 11.4 42.2 24.6C42.3 27.4 41.8 30 40.6 32.2C39.6 29.4 39.2 25.6 39 21.8C38.4 16.4 35.4 12.4 30.6 10.2C26.4 13.8 16.6 16.2 8.6 16C9 21.6 8.5 27.6 7.4 32.2C6.2 30 5.7 27.4 5.8 24.6Z"
       />
-      {GREY}
-      <path
-        className="ahoge hueline"
-        strokeWidth="2.3"
-        d="M24.6 3.4c1-4.6 6.4-5 6.6-1 .2 3.2-3.4 4.2-5 2"
-      />
-      <path className="hue" d="M37.4 15.2 43.6 13l-5.4 3.6z" />
+      <path className="band tie" d="M20.7 4.7q3.3 1.3 6.6 0" />
     </>
   ),
 
-  /* Hephaestus — the smith. Heavy shaggy fringe, forge visor, grey beard. */
+  /* Hephaestus — the smith. A forge visor pushed up on the brow, and a full white beard. */
   hephaestus: (
     <>
       <path
         className="beard"
-        d="M14.6 30.6c0 6.6 4.2 9.8 9.4 9.8s9.4-3.2 9.4-9.8c-2.7 2.4-5.9 3.4-9.4 3.4s-6.7-1-9.4-3.4z"
+        d="M9.6 27.2C9.6 37 16 42.6 24 42.6S38.4 37 38.4 27.2C35.4 31.8 30 34.8 24 34.8S12.6 31.8 9.6 27.2Z"
       />
       <path
         className="hue"
-        d="M6.2 25C5.4 12.2 13 2.4 24 2.4S42.6 12.2 41.8 25c-1.8-1.8-2.4-5-2.5-7.6-2 3-4.6 4.4-7.1 3.4.3-2.2-.2-4-1.3-5.3-2.1 3.4-5.4 5.2-8.6 4.6.6-2 .5-3.8-.1-5.2-2.6 3.4-6.4 5.4-10.2 5 .8-1.8 1.2-3.5 1.2-4.9-2.4 3.2-5.6 5.2-7 5z"
+        d="M5.8 24.6C5.2 11.4 13.4 2.2 24 2.2S42.8 11.4 42.2 24.6C41.9 22.6 41.5 20.8 41 19.2C35.6 16.6 29.8 15.6 24 15.6S12.4 16.6 7 19.2C6.5 20.8 6.1 22.6 5.8 24.6Z"
       />
-      {GREY}
       <g className="visor">
-        <path className="hd" d="M8.2 13.4q15.8-5.2 31.6 0v4.4q-15.8-4.4-31.6 0z" />
-        <path className="trim" opacity=".5" d="M12.6 14.8q11.4-2.4 22.8 0" />
+        <path className="hd" d="M6.2 14.2Q24 7.4 41.8 14.2L42.2 18.6Q24 12 5.8 18.6Z" />
+        <path className="trim" opacity=".55" d="M12.4 13.5Q24 9.9 35.6 13.5" />
       </g>
     </>
   ),
 
-  /* Augustus — builder. Short spikes under a knotted hachimaki. */
+  /* Augustus — builder. A short crop standing up at the crown, under a knotted hachimaki. */
   augustus: (
     <>
+      <path className="hue tuft" d="M16.6 5 19.2.2l2.6 3.4L24.2-.8l2.4 4.4L29 .2l2.4 4.8z" />
       <path
         className="hue"
-        d="M6.4 24C5.6 12 13 2.5 24 2.5S42.4 12 41.6 24c-1.5-2.2-2-4.6-2-7-1.7 2.6-3.6 4-5.3 3.2.1-2.2-.5-4-1.6-5.2-1.6 2.8-3.8 4.2-5.7 3.6.2-2.2-.4-4-1.5-5.2-1.7 2.8-4 4.2-6 3.6.2-2.2-.4-3.9-1.4-5.1-1.8 2.8-4.2 4.3-6.3 3.7-.1 2.6-.7 5.2-2 7.4z"
+        d="M5.8 24.6C5.2 11.4 13.4 2.2 24 2.2S42.8 11.4 42.2 24.6C41.6 20.4 40.2 16.4 38 13.6C33.6 11.9 28.8 11.2 24 11.2S14.4 11.9 10 13.6C7.8 16.4 6.4 20.4 5.8 24.6Z"
       />
-      {GREY}
-      <path className="band" d="M7.4 17.6q16.6-5 33.2 0" />
-      <circle className="pip knot" cx="40.6" cy="17.6" r="2.2" />
-      <path className="band tail" d="M42.4 17 46.4 14.6M42.4 18.4 45.8 20.6" />
+      <path className="band" d="M6.6 16.6Q24 10.4 41.4 16.6" />
+      <path className="band tail" d="M42.8 15.6 47 12.6M43 17.6l3.8 2.6" />
+      <circle className="pip knot" cx="41.7" cy="16.5" r="2.3" />
     </>
   ),
 
-  /* Julius — the junior. Soft rounded bowl fringe and one stubborn cowlick. */
+  /* Julius — the junior. A soft bowl fringe and one stubborn cowlick. */
   julius: (
     <>
       <path
         className="hue"
-        d="M6.6 25.4C5.8 12.6 13.2 2.8 24 2.8s18.2 9.8 17.4 22.6c-1.4-2.4-1.8-5.4-1.8-8.4-3.6 3.4-9 5.2-15.6 5.2s-12-1.8-15.6-5.2c0 3-.4 6-1.8 8.4z"
+        d="M5.8 24.6C5.2 11.4 13.4 2.2 24 2.2S42.8 11.4 42.2 24.6C41.4 22 40.6 19.4 40.2 16.6C35.6 19.6 30 21 24 21S12.4 19.6 7.8 16.6C7.4 19.4 6.6 22 5.8 24.6Z"
       />
-      {GREY}
-      <path
-        className="ahoge hueline"
-        strokeWidth="2.2"
-        d="M23.8 3.2c1.4-3.4 5.6-3.2 5.4.4-.2 2.6-3 3-4.2 1.4"
-      />
+      <path className="ahoge hueline" strokeWidth="2.4" d="M23.4 2.8c.8-4 6.2-4.2 6.2-.2 0 2.8-3 3.4-4.4 1.6" />
     </>
   ),
 
-  /* Athena — reviewer. Long centre-parted hair, reading glasses, laurel pin. */
+  /* Athena — reviewer. Long hair parted in the centre, round glasses, a laurel at the temple. */
   athena: (
     <>
       <path
-        className="hue"
-        d="M6.2 26C5.4 12.4 13 2.4 24 2.4S42.6 12.4 41.8 26c-1.2-2-1.6-4.8-1.7-7.6-1.4-6-6-10-11.5-10.6.6 2.2.2 4.2-1 5.6-2.4-3.6-6.6-5.6-11-5-4.4 2-7.2 5.6-8.2 10-.1 2.8-.5 5.6-1.7 7.6z"
+        className="hd"
+        d="M5.2 24c-.7 6.6-.3 12 1.2 16 .9-4.4 1.1-9 1.3-13.4zM42.8 24c.7 6.6.3 12-1.2 16-.9-4.4-1.1-9-1.3-13.4z"
       />
       <path
-        className="hd"
-        d="M5 24c-.6 6.4-.2 11.8 1.2 15.6.8-4.2 1-8.8 1.2-13zM43 24c.6 6.4.2 11.8-1.2 15.6-.8-4.2-1-8.8-1.2-13z"
+        className="hue"
+        d="M5.8 24.6C5.2 11.4 13.4 2.2 24 2.2S42.8 11.4 42.2 24.6C42.6 28.4 42 32.4 40.4 35.6C39.6 31 39.4 26.2 39.2 21.6C38.6 15 33 9.4 24.6 7.4L24 5.4L23.4 7.4C15 9.4 9.4 15 8.8 21.6C8.6 26.2 8.4 31 7.6 35.6C6 32.4 5.4 28.4 5.8 24.6Z"
       />
-      {GREY}
-      <path className="hueline laurel" strokeWidth="1.8" d="M8.6 12c-2.8-1.8-3.4-4.8-2-7.4 2.8.8 4.4 3 4.6 5.6" />
+      <path className="leaf" d="M10.8 12.4c-2.7.2-4.7-1.2-5.5-3.7 2.7-.4 4.7 1 5.5 3.7zM13 9.4c-2-1.5-2.6-3.7-1.7-5.9 2.2 1.2 2.9 3.4 1.7 5.9z" />
       <g className="glasses">
-        <circle className="glass" cx="17.4" cy="25.8" r="5.4" />
-        <circle className="glass" cx="30.6" cy="25.8" r="5.4" />
-        <path className="glass" d="M22.8 25.4h2.4M12 24.6 8.6 23.4M36 24.6l3.4-1.2" />
-        <path className="glint" fill="#fff" opacity=".8" d="M13.4 29.6 19 21.6l2.2 1.2-5.6 8z" />
+        <circle className="glass" cx="17.4" cy="25.9" r="5.3" />
+        <circle className="glass" cx="30.6" cy="25.9" r="5.3" />
+        <path className="glass" d="M22.7 25.3h2.6M12.2 24.7 8.6 23.5M35.8 24.7l3.6-1.2" />
       </g>
     </>
   ),
@@ -308,7 +330,7 @@ export function CrewFigure({
 
   return (
     <svg
-      className={`crew fig-${hue}${crop ? " crew-crop" : ""}`}
+      className={`crew fig-${hue} who-${agentId}${crop ? " crew-crop" : ""}`}
       data-state={state}
       data-rank={agent.rank}
       style={rhythm(agentId)}
@@ -319,7 +341,7 @@ export function CrewFigure({
       aria-label={`${agent.name}, ${state}`}
     >
       {!crop && <Body />}
-      <Head>{HAIR[agentId]}</Head>
+      <Head agentId={agentId}>{HAIR[agentId]}</Head>
     </svg>
   );
 }

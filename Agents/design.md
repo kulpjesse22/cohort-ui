@@ -82,6 +82,18 @@ as patterns, drawn with Cohort's own crew and hues; none of its art is used:
     with no tile, ring or corners behind it, "like iOS" shows a drawn
     contact. The profile shows the same head, large. Human initials sit in a
     circle. Do not put a tile or a ring back behind a face.
+
+    *Redrawn 2026-12-08, after a reviewer's note* ("the visual design of
+    these characters is not good enough"): the crew is drawn a second time,
+    on the same rig, closer to a kokeshi doll than an anime figure. Every
+    edge is one clean curve. The eye is one ink shape with a single light:
+    no white, no coloured iris, no lashes, no blush at rest. Ink draws brows
+    and glasses, cream draws trim, bands and pips, and nothing else has a
+    line. Brows sit over the hair. Each teammate has their own skin tone and
+    one thing only they wear (a bun, a headband, a cowlick, glasses, a visor
+    and beard). The five hues are dye colours tuned to sit together, not
+    Tailwind's stock 600s. Do not bring back sparkles, gloss streaks or
+    zig-zag fringes. The rules are at the top of `components/CrewFigure.tsx`.
 16. **A handoff waiting on you has two buttons.** Approve, and Request changes
     with a short box ("What changes are needed?"). The verdict is kept in
     this browser (`cohort-local-verdicts`) and laid over the handoffs before

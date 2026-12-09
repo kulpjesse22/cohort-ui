@@ -1039,8 +1039,9 @@ body * {
 
 /* ===========================================================================
    CREW FIGURES
-   Nendoroid-derived teammates. See components/CrewFigure.tsx for the grammar:
-   shape is identity, eyes are state, sleeve pips are rank.
+   The crew, second drawing (2026-12-08). See components/CrewFigure.tsx for the
+   rules: shape is identity, eyes are state, sleeve pips are rank. Ink draws
+   lashes, brows and glasses; cream draws trim, bands and pips.
    ======================================================================== */
 
 /* A figure is a picture, and pictures do not change colour when the UI does.
@@ -1048,11 +1049,16 @@ body * {
    `--agent-*` tokens lighten for contrast against a dark surface because they
    are used as UI accents, and a figure is not one. */
 :root {
-  --fig-violet: #7c3aed;
-  --fig-sky: #0284c7;
-  --fig-teal: #0d9488;
-  --fig-amber: #b45309;
-  --fig-rose: #e11d48;
+  /* Five dye colours, in place of Tailwind's stock 600s: wisteria, lapis,
+     young bamboo, kerria gold, vermilion. Each is its teammate's hair and
+     kimono, so they are tuned to sit together at one weight. */
+  --fig-violet: #7458c6;
+  --fig-sky: #2d6dc4;
+  --fig-teal: #1f9a7c;
+  --fig-amber: #e08a2b;
+  --fig-rose: #d8483c;
+  --fig-ink: #2a2230;
+  --fig-cream: #fdf8f0;
 }
 .fig-violet {
   --hue: var(--fig-violet);
@@ -1075,8 +1081,24 @@ body * {
   flex: 0 0 auto;
   overflow: visible;
   transform-origin: 50% 96%;
-  --hd: color-mix(in srgb, var(--hue) 70%, #241a2c);
-  --skin: #f9e1cd;
+  --hd: color-mix(in srgb, var(--hue) 66%, #241a2c);
+  --skin: #f7dfcb;
+}
+/* A skin tone belongs to the teammate, not to the colour picked for them. */
+.crew.who-claudia {
+  --skin: #f7dfcb;
+}
+.crew.who-augustus {
+  --skin: #a9744f;
+}
+.crew.who-julius {
+  --skin: #f3d3b8;
+}
+.crew.who-athena {
+  --skin: #d9a67d;
+}
+.crew.who-hephaestus {
+  --skin: #efc6a7;
 }
 /* A crop viewBox does nothing on its own: overflow:visible lets the figure
    render straight past its box and across the separator below it. */
@@ -1099,10 +1121,29 @@ body * {
 .crew .skin {
   fill: var(--skin);
 }
+/* The sleeve is the kimono a step darker, so an arm reads against the body. */
+.crew .slv {
+  fill: color-mix(in srgb, var(--hue) 86%, #1c1420);
+  transition: fill 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.crew .cord {
+  stroke: var(--fig-cream);
+  fill: none;
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+.crew .tuft {
+  stroke: var(--hue);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.crew .leaf {
+  fill: var(--fig-cream);
+}
 .crew .trim {
   stroke: #fdf8f0;
   fill: none;
-  stroke-width: 1.3;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -1118,7 +1159,10 @@ body * {
   stroke-linejoin: round;
 }
 .crew .band.tail {
-  stroke-width: 1.6;
+  stroke-width: 1.7;
+}
+.crew .band.tie {
+  stroke-width: 1.3;
 }
 .crew .knot {
   opacity: 1;
@@ -1127,7 +1171,7 @@ body * {
   fill: #fff;
 }
 .crew .iris1 {
-  fill: color-mix(in srgb, var(--hue) 86%, #1a1220);
+  fill: var(--fig-ink);
 }
 .crew .pupil {
   fill: #221a28;
@@ -1140,62 +1184,56 @@ body * {
   opacity: 0.75;
 }
 .crew .lash {
-  stroke: #2b2230;
+  stroke: var(--fig-ink);
   fill: none;
-  stroke-width: 2.1;
+  stroke-width: 1.7;
   stroke-linecap: round;
 }
 .crew .brow {
-  stroke: var(--hd);
+  stroke: var(--fig-ink);
   fill: none;
-  stroke-width: 1.6;
+  stroke-width: 1.7;
   stroke-linecap: round;
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 0.3s;
 }
+/* No blush at rest: it shows when a teammate is pleased, and only then. */
 .crew .blush {
-  fill: #ef9d8d;
-  opacity: 0.4;
+  fill: #e8785f;
+  opacity: 0;
 }
 .crew .mouth {
-  stroke: #a85a48;
+  stroke: #6e3328;
   fill: none;
-  stroke-width: 1.3;
+  stroke-width: 1.5;
   stroke-linecap: round;
 }
 .crew .mouth-o {
   display: none;
-  fill: #a85a48;
+  fill: #6e3328;
 }
 .crew .beard {
-  fill: #a89e91;
+  fill: #ece6dc;
 }
 .crew .glass {
-  stroke: #4a4250;
+  stroke: var(--fig-ink);
   fill: none;
-  stroke-width: 1.2;
+  stroke-width: 1.15;
+  stroke-linecap: round;
 }
 
-/* Rank. One pip mid, two senior, three principal; the grey streak arrives
-   with senior. Nothing here is decorative — each mark is a permission. */
+/* Rank. One pip mid, two senior, three principal. Nothing here is
+   decorative — each mark is a permission. (The first drawing also gave seniors
+   a pale streak at the temple; it read as a gloss on the hair and is gone.) */
 .crew .p2,
-.crew .p3,
-.crew .grey {
+.crew .p3 {
   display: none;
 }
 .crew[data-rank="3"] .p2,
 .crew[data-rank="4"] .p2,
 .crew[data-rank="4"] .p3 {
   display: block;
-}
-.crew[data-rank="3"] .grey,
-.crew[data-rank="4"] .grey {
-  display: block;
-}
-.crew .grey {
-  fill: #fff;
-  opacity: 0.5;
 }
 
 /* Colour is the machine's power. It bleeds in over three quarters of a second
@@ -1234,7 +1272,13 @@ body * {
   fill: #b8b1a7;
 }
 .crew[data-state="asleep"] .blush {
-  opacity: 0.18;
+  opacity: 0;
+}
+.crew[data-state="booting"] .slv {
+  fill: color-mix(in srgb, var(--hue) 54%, #b5aea3);
+}
+.crew[data-state="asleep"] .slv {
+  fill: color-mix(in srgb, var(--hue) 24%, #b9b2a8);
 }
 
 /* The stand is the machine. Asleep means it is off, not merely quiet. */
@@ -1320,7 +1364,7 @@ body * {
   transform: translateY(-1.4px) rotate(5deg);
 }
 .crew[data-state="happy"] .blush {
-  opacity: 0.62;
+  opacity: 0.5;
 }
 
 /* Anime shorthand: a sweat bead when held, a z when the machine is off. */
