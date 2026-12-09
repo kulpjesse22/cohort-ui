@@ -764,7 +764,7 @@ body * {
   position: absolute;
   bottom: calc(100% + 6px);
   left: 50%;
-  translate: -50% 2px;
+  translate: var(--tip-x, -50%) var(--tip-rest, 2px);
   z-index: 60;
   padding: 3px 7px;
   border-radius: 5px;
@@ -782,13 +782,34 @@ body * {
 @media (hover: hover) {
   .tip:hover::after {
     opacity: 1;
-    translate: -50% 0;
+    translate: var(--tip-x, -50%) 0;
     transition-delay: 400ms;
   }
 }
 .tip:focus-visible::after {
   opacity: 1;
-  translate: -50% 0;
+  translate: var(--tip-x, -50%) 0;
+}
+/* Two places a centred label above its control does not fit. Both set the
+   label's place and leave the show and hide to the rules above.
+   tip-end: a control at the window's right edge. Its label hangs from the
+   control's right side; centred, "Pinned context" stood 13px outside a phone's
+   screen and widened the shell by that much.
+   tip-down: a control in the top bar. Its label opens under it; above, it was
+   cut off by the top of the window. */
+.tip.tip-end {
+  --tip-x: 0;
+}
+.tip.tip-end::after {
+  left: auto;
+  right: 0;
+}
+.tip.tip-down {
+  --tip-rest: -2px;
+}
+.tip.tip-down::after {
+  bottom: auto;
+  top: calc(100% + 6px);
 }
 @media (prefers-reduced-motion: reduce) {
   .aff,

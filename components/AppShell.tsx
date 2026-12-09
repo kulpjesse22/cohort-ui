@@ -207,7 +207,7 @@ export function AppShell({
             onClick={() => setSearchOpen(true)}
             aria-label="Search"
             data-tip="Search ⌘K"
-            className="aff tip flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink sm:h-7 sm:w-7"
+            className="aff tip tip-down flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink sm:h-7 sm:w-7"
           >
             <SearchIcon />
           </button>
@@ -222,7 +222,7 @@ export function AppShell({
                 if (window.matchMedia("(min-width: 1024px)").matches) setRailShown(!railShown);
                 else setRailOpen(true);
               }}
-              className="aff tip relative flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink sm:h-7 sm:w-7"
+              className="aff tip tip-down tip-end relative flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-ink-3 hover:text-ink sm:h-7 sm:w-7"
             >
               <PanelRightIcon />
               {/* The agent put a file on the table: say so while the panel is shut. */}
