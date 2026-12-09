@@ -213,7 +213,8 @@ export function FilmActor({
       >
         <g transform={`translate(24 65) rotate(${pose.lean}) scale(${1 + pose.squash * 0.6} ${1 - pose.squash}) translate(-24 -65)`}>
           <g transform={`translate(24 56) scale(1 ${breath}) translate(-24 -56)`}>
-{TORSO}
+            {/* a figure turned to face the other way is mirrored; its kimono is not, or it would close right over left */}
+            <g transform={flip ? "translate(48 0) scale(-1 1)" : undefined}>{TORSO}</g>
             <g transform={`rotate(${pose.armL} 13.5 42.4)`}>{SLEEVE_L}</g>
             <g transform={`rotate(${-pose.armR} 34.5 42.4)`}>{SLEEVE_R}</g>
           </g>
