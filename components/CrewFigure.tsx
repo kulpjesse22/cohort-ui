@@ -72,6 +72,9 @@ export const EYE_FINE = (cx: number) => (
   </>
 );
 
+/** Light coming back up into the eye from below: what makes an ink eye look wet, not flat. */
+export const EYE_LOW = (cx: number) => <path className="eye-low fine" d={`M${cx - 1.6} 28q1.6 1.2 3.2 0`} />;
+
 function Eye({ cx }: { cx: number }) {
   return (
     <g className="eye">
@@ -79,6 +82,7 @@ function Eye({ cx }: { cx: number }) {
         <g className="iris">
           <ellipse className="iris1" cx={cx} cy="26" rx="2.7" ry="3.5" />
           <circle className="shine" cx={cx - 0.9} cy="24.5" r="0.9" />
+          {EYE_LOW(cx)}
         </g>
         {/* the lid is one object riding down over the whole eye, not a redraw */}
         <g className="lid">
@@ -92,9 +96,22 @@ function Eye({ cx }: { cx: number }) {
   );
 }
 
-/* Seigaiha, the wave pattern, in two rows along the hem. */
+/* A pattern along the hem, one per teammate, each a real one with a meaning that suits the job. */
+const row = (n: number, f: (i: number) => string) => Array.from({ length: n }, (_, i) => f(i)).join("");
 const wave = (x0: number, y: number, n: number) => `M${x0} ${y}` + "a1.5 1.5 0 0 1 3 0".repeat(n);
-const HEM = wave(15, 59.7, 6) + wave(16.5, 58.3, 5);
+const ring = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+const HEMS: Record<AgentId, string> = {
+  /* seigaiha, waves without end: the planner */
+  claudia: wave(15, 59.7, 6) + wave(16.5, 58.3, 5),
+  /* yagasuri, arrow feathers, which fly straight and do not come back: a builder */
+  augustus: row(7, (i) => `M${14.9 + i * 2.8} 57.3l1.2 1 1.2-1M${14.9 + i * 2.8} 58.7l1.2 1 1.2-1M${16.1 + i * 2.8} 57.1v3`),
+  /* mameshibori, bean dots, the everyday cloth: the junior */
+  julius: row(7, (i) => ring(15.4 + i * 2.9, 59.5, 0.42)) + row(6, (i) => ring(16.85 + i * 2.9, 57.9, 0.42)),
+  /* shippo, linked circles, the seven treasures: the reviewer */
+  athena: row(7, (i) => ring(15.6 + i * 2.8, 58.7, 1.4)) + row(6, (i) => ring(17 + i * 2.8, 58.7, 1.4)),
+  /* kikko, tortoiseshell, for long life: the old smith */
+  hephaestus: row(7, (i) => `M${14.3 + i * 2.8} 58.7l.7-1.2h1.4l.7 1.2-.7 1.2h-1.4z`),
+};
 
 /** The kimono's bell, its collar and sash. Shared with the film's puppet. */
 export const TORSO = (
@@ -122,21 +139,26 @@ export const TORSO = (
     <rect className="clasp fine" x="22.9" y="50.3" width="2.2" height="1.8" rx=".6" />
     {/* the wrap's edge below the sash, two folds, and a wave pattern at the hem */}
     <path className="fold fine" d="M21.8 53.6 20.8 60.5M15.5 54.3q-.7 2.9-.5 5.4M31.6 54.1q1 2.7 1 5.6" />
-    <path className="pat fine" d={HEM} />
+    {(Object.keys(HEMS) as AgentId[]).map((id) => (
+      <path key={id} className={`pat pat-${id} fine`} d={HEMS[id]} />
+    ))}
+    <path className="obi-edge fine" d="M12.7 49.35h22.6M12.1 53.05h23.8" />
   </>
 );
 
 /** A sleeve that widens to its cuff, the hand below it, and the rank pips. */
 export const SLEEVE_L = (
   <>
-    <circle className="skin" cx="11.5" cy="57.1" r="2.4" />
     <path
       className="slv"
       d="M15.6 41.2c-2.8-.6-5.2.8-5.9 3.6l-2 8.9c-.3 1.4.6 2.5 2 2.5h4.3c1.3 0 2.2-.9 2.2-2.2z"
     />
+    {/* the cuff is open: the hand comes out of the dark inside it */}
+    <ellipse className="slv-in" cx="11.8" cy="56.15" rx="2.7" ry=".8" />
+    <circle className="skin" cx="11.6" cy="57.8" r="2.3" />
     <path className="fold fine" d="M14.9 43q-2.2 1-3.4 3.4" />
     <path className="cuff fine" d="M8.5 55.2h7.4" />
-    <path className="crease fine" d="M10.5 57.6q1 .7 2 0" />
+    <path className="crease fine" d="M10.6 58.4q1 .7 2 0" />
     <rect className="pip p1" x="8.5" y="52.6" width="7.2" height="1.3" rx=".65" transform="rotate(-3 12 53)" />
     <rect className="pip p2" x="8.9" y="50.3" width="6.8" height="1.3" rx=".65" transform="rotate(-3 12 51)" />
     <rect className="pip p3" x="9.3" y="48" width="6.4" height="1.3" rx=".65" transform="rotate(-3 12 49)" />
@@ -145,14 +167,15 @@ export const SLEEVE_L = (
 
 export const SLEEVE_R = (
   <>
-    <circle className="skin" cx="36.5" cy="57.1" r="2.4" />
     <path
       className="slv"
       d="M32.4 41.2c2.8-.6 5.2.8 5.9 3.6l2 8.9c.3 1.4-.6 2.5-2 2.5h-4.3c-1.3 0-2.2-.9-2.2-2.2z"
     />
+    <ellipse className="slv-in" cx="36.2" cy="56.15" rx="2.7" ry=".8" />
+    <circle className="skin" cx="36.4" cy="57.8" r="2.3" />
     <path className="fold fine" d="M33.1 43q2.2 1 3.4 3.4" />
     <path className="cuff fine" d="M32.1 55.2h7.4" />
-    <path className="crease fine" d="M35.5 57.6q1 .7 2 0" />
+    <path className="crease fine" d="M35.4 58.4q1 .7 2 0" />
     {/* the team's crest, one for all five */}
     <g className="mon fine">
       <circle cx="36.2" cy="50.4" r="1.55" />
@@ -227,12 +250,22 @@ export const MARKS: Record<AgentId, React.ReactNode> = {
   ),
 };
 
+/** A pair of brows per face: left, right, and how heavy. Shared with the film's puppet. */
+export const BROWS: Record<AgentId, { l: string; r: string; w: number }> = {
+  claudia: { l: "M14.3 18.7q3-2.1 6-.7", r: "M33.7 18.7q-3-2.1-6-.7", w: 1.35 },
+  augustus: { l: "M14.1 18.3q3-1 6.1-.1", r: "M33.9 18.3q-3-1-6.1-.1", w: 2.3 },
+  julius: { l: "M15.3 18q2.1-1.3 4.1-.4", r: "M32.7 18q-2.1-1.3-4.1-.4", w: 1.6 },
+  athena: { l: "M14.6 18.1q2.8-1 5.6-.4", r: "M33.4 18.1q-2.8-1-5.6-.4", w: 1.4 },
+  hephaestus: { l: "M13.9 18.7q3.1-2 6.3-.5", r: "M34.1 18.7q-3.1-2-6.3-.5", w: 2.6 },
+};
+
 /** Drawn after the hair, so a fringe never hides the mood. */
-function Brows() {
+function Brows({ agentId }: { agentId: AgentId }) {
+  const b = BROWS[agentId];
   return (
     <>
-      <path className="brow bl" d="M14.6 18.4q2.8-1.5 5.4-.3" />
-      <path className="brow br" d="M33.4 18.4q-2.8-1.5-5.4-.3" />
+      <path className="brow bl" style={{ strokeWidth: b.w }} d={b.l} />
+      <path className="brow br" style={{ strokeWidth: b.w }} d={b.r} />
     </>
   );
 }
@@ -297,7 +330,7 @@ function Head({ agentId, children }: { agentId: AgentId; children: React.ReactNo
       <Face />
       {MARKS[agentId]}
       {children}
-      <Brows />
+      <Brows agentId={agentId} />
       {ZZZ}
       {SWEAT}
     </g>
@@ -390,6 +423,7 @@ export const HAIR: Record<AgentId, React.ReactNode> = {
       />
       <path className="strand fine" d="M22.6 6C14.6 6.9 9.2 11.8 7.5 19.2M25.4 6C33.4 6.9 38.8 11.8 40.5 19.2M7.3 24.6q.2 4.6-.4 8.2M40.7 24.6q-.2 4.6.4 8.2" />
       <path className="leaf" d="M10.8 12.4c-2.7.2-4.7-1.2-5.5-3.7 2.7-.4 4.7 1 5.5 3.7zM13 9.4c-2-1.5-2.6-3.7-1.7-5.9 2.2 1.2 2.9 3.4 1.7 5.9z" />
+      <path className="bandfold fine" d="M6.3 9.4l3.7 2.4M11.9 4.5l.8 4" />
       <g className="glasses">
         <circle className="glass" cx="17.4" cy="25.9" r="5.3" />
         <circle className="glass" cx="30.6" cy="25.9" r="5.3" />

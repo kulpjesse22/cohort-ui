@@ -334,7 +334,7 @@ function Film({ t }: { t: number }) {
     <>
       {/* 1 and 2 share a layer: the same Julius, and then a spotlight on him. */}
       {seen(0, B3 + 0.9) && (
-        <div style={{ position: "absolute", inset: 0, background: C.teal, overflow: "hidden", transform: `translateX(${-26 * inOut((t - B3) / 0.75)}%)` }}>
+        <div style={{ position: "absolute", inset: 0, background: floor(C.teal), overflow: "hidden", transform: `translateX(${-26 * inOut((t - B3) / 0.75)}%)` }}>
           <FilmActor id="julius" pose={julius1} t={t} seed={2} />
           {[1.15, 2.15, 3.15].map((at, i) => (
             <div key={i} style={{ position: "absolute", left: 780, top: 140 + i * 72, ...pop(t, at), opacity: t > B2 ? 1 - up(t, B2, 0.3) : pop(t, at).opacity }}>
@@ -350,7 +350,7 @@ function Film({ t }: { t: number }) {
 
       {/* 3 · pushed in from the right, Claudia with it */}
       {seen(B3, B4 + 0.8) && (
-        <div style={{ position: "absolute", inset: 0, background: C.violet, overflow: "hidden", transform: `translateX(${(1 - inOut((t - B3) / 0.75)) * 100}%)` }}>
+        <div style={{ position: "absolute", inset: 0, background: floor(C.violet), overflow: "hidden", transform: `translateX(${(1 - inOut((t - B3) / 0.75)) * 100}%)` }}>
           <FilmActor id="julius" pose={julius3} t={t} h={370} seed={2} />
           <Bubble t={t} from={12.5} to={13.05} x={96} y={214}>I can start now!</Bubble>
           <FilmActor id="claudia" pose={claudia3} t={t} seed={0} />
@@ -378,11 +378,11 @@ function Film({ t }: { t: number }) {
       {/* 4 · two halves, one from above and one from below; they drop in */}
       {seen(B4, B5 + 1.0) && (
         <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-          <div style={{ position: "absolute", left: 0, top: 0, width: W / 2, height: H, background: C.sky, overflow: "hidden", transform: `translateY(${(inOut((t - B4) / 0.6) - 1) * 100}%)` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: W / 2, height: H, background: floor(C.sky), overflow: "hidden", transform: `translateY(${(inOut((t - B4) / 0.6) - 1) * 100}%)` }}>
             <FilmActor id="augustus" pose={augustus4} t={t} h={420} seed={1} />
             <Laptop t={t} at={B4 + 1.1} x={320} />
           </div>
-          <div style={{ position: "absolute", left: W / 2, top: 0, width: W / 2, height: H, background: C.teal, overflow: "hidden", transform: `translateY(${(1 - inOut((t - B4) / 0.6)) * 100}%)` }}>
+          <div style={{ position: "absolute", left: W / 2, top: 0, width: W / 2, height: H, background: floor(C.teal), overflow: "hidden", transform: `translateY(${(1 - inOut((t - B4) / 0.6)) * 100}%)` }}>
             <FilmActor id="julius" pose={julius4} t={t} h={420} seed={2} />
             <Laptop t={t} at={B4 + 1.25} x={320} />
           </div>
@@ -404,7 +404,7 @@ function Film({ t }: { t: number }) {
 
       {/* 5 · opens like an iris, on Athena */}
       {seen(B5, B6 + 1.0) && (
-        <div style={{ position: "absolute", inset: 0, background: C.amber, overflow: "hidden", clipPath: `circle(${1500 * inOut((t - B5) / 0.85)}px at 880px 330px)` }}>
+        <div style={{ position: "absolute", inset: 0, background: floor(C.amber), overflow: "hidden", clipPath: `circle(${1500 * inOut((t - B5) / 0.85)}px at 880px 330px)` }}>
           <FilmActor id="augustus" pose={augustus5} t={t} flip={t > 30.72} seed={1} />
           <FilmActor id="athena" pose={athena5} t={t} flip seed={3} />
           <Card x={385} y={56} w={500} style={{ ...pop(t, 25.5), padding: "18px 24px" }}>
@@ -429,7 +429,7 @@ function Film({ t }: { t: number }) {
 
       {/* 6 · a slanted wipe; both of them watch the pointer */}
       {seen(B6, B7 + 1.0) && (
-        <div style={{ position: "absolute", inset: 0, background: C.butter, overflow: "hidden", clipPath: `polygon(0 0, ${128 * inOut((t - B6) / 0.8)}% 0, ${128 * inOut((t - B6) / 0.8) - 24}% 100%, 0 100%)` }}>
+        <div style={{ position: "absolute", inset: 0, background: floor(C.butter), overflow: "hidden", clipPath: `polygon(0 0, ${128 * inOut((t - B6) / 0.8)}% 0, ${128 * inOut((t - B6) / 0.8) - 24}% 100%, 0 100%)` }}>
           <FilmActor id="augustus" pose={augustus6} t={t} h={400} seed={1} />
           <FilmActor id="athena" pose={athena6} t={t} h={400} flip seed={3} />
           <Card x={260} y={196} w={760} style={{ padding: "30px 36px", ...pop(t, B6 + 0.7) }}>
@@ -451,7 +451,7 @@ function Film({ t }: { t: number }) {
         const p = 100 * inOut((t - B7) / 0.75);
         const blinds: CSSProperties = p < 100 ? { WebkitMaskImage: `linear-gradient(to right, #000 ${p}%, transparent ${p}%)`, WebkitMaskSize: "12.5% 100%", maskImage: `linear-gradient(to right, #000 ${p}%, transparent ${p}%)`, maskSize: "12.5% 100%" } : {};
         return (
-          <div style={{ position: "absolute", inset: 0, background: C.teal, overflow: "hidden", ...blinds }}>
+          <div style={{ position: "absolute", inset: 0, background: floor(C.teal), overflow: "hidden", ...blinds }}>
             <div style={{ position: "absolute", left: 640, top: 60, width: 560, ...slide(t, B7 + 0.6, 0, 12) }}>
               <div style={{ display: "flex", justifyContent: "space-between", fontSize: 23, color: C.ink, fontWeight: 510 }}>
                 <span>Rank</span>
@@ -482,7 +482,7 @@ function Film({ t }: { t: number }) {
       {seen(B8, B9 + 0.9) && (
         <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
           {team.map(([id, bg, pose], i) => (
-            <div key={id} style={{ position: "absolute", left: i * 256, top: 0, width: 256, height: H, background: bg, transform: `translateY(${(1 - inOut((t - B8 - 0.1 - i * 0.22) / 0.55)) * 100}%)` }}>
+            <div key={id} style={{ position: "absolute", left: i * 256, top: 0, width: 256, height: H, background: floor(bg), transform: `translateY(${(1 - inOut((t - B8 - 0.1 - i * 0.22) / 0.55)) * 100}%)` }}>
               <FilmActor id={id} pose={{ ...pose, x: 128 }} t={t} h={330} ground={30} seed={i} />
             </div>
           ))}
@@ -502,6 +502,13 @@ function Film({ t }: { t: number }) {
     </>
   );
 }
+
+/** A scene's colour with a floor at its foot, behind the figures: a faint line where it meets the wall, a little darker toward the front. */
+const floor = (c: string) => `linear-gradient(to top, rgba(30,22,40,.1) 0, rgba(30,22,40,.045) 77px, rgba(30,22,40,.09) 77px, rgba(30,22,40,.09) 78px, transparent 78px), ${c}`;
+
+const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .24 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>",
+)}")`;
 
 export function PromoFilm() {
   const [t, setT] = useState(0);
@@ -548,11 +555,13 @@ export function PromoFilm() {
           marginTop: -H / 2,
           transform: `scale(${scale})`,
           overflow: "hidden",
-          background: C.teal,
+          background: floor(C.teal),
           fontFeatureSettings: '"cv01", "ss03"',
         }}
       >
         <Film t={t} />
+        {/* the grain of printed paper over the flat colour */}
+        <div aria-hidden style={{ position: "absolute", inset: 0, backgroundImage: GRAIN, backgroundSize: "320px 320px", mixBlendMode: "multiply", opacity: 0.5, pointerEvents: "none" }} />
       </div>
     </main>
   );

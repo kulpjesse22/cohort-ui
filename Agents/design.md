@@ -107,6 +107,17 @@ as patterns, drawn with Cohort's own crew and hues; none of its art is used:
     one crest on the sleeve, a wave pattern at the hem, white tabi in
     sandals. A fine mark is a darker tone of what it sits on, never ink. A
     20px avatar shows none of them.
+
+    *A second pass of detail* (Jesse: "push harder on visual design
+    details"): each teammate has a hem pattern of their own, a real one
+    chosen for the job (Claudia seigaiha waves, Augustus yagasuri arrow
+    feathers, Julius mameshibori dots, Athena shippo linked circles,
+    Hephaestus kikko tortoiseshell), and brows of their own (`BROWS`). The
+    eye takes a little light back up from below, and a cuff is open, with
+    the hand coming out of the dark inside it. In the film every scene has
+    a floor behind the figures (`floor()`) and the grain of printed paper
+    over the flat colour (`GRAIN`); the film is encoded at crf 24 because
+    grain is costly.
 16. **A handoff waiting on you has two buttons.** Approve, and Request changes
     with a short box ("What changes are needed?"). The verdict is kept in
     this browser (`cohort-local-verdicts`) and laid over the handoffs before

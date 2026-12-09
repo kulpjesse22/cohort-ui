@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { AGENTS, type AgentId } from "@/lib/agents";
-import { EYE_FINE, MARKS, NOSE, BACKS, HAIR, HEADSHAPE, SLEEVE_L, SLEEVE_R, TORSO } from "./CrewFigure";
+import { BROWS, EYE_FINE, EYE_LOW, MARKS, NOSE, BACKS, HAIR, HEADSHAPE, SLEEVE_L, SLEEVE_R, TORSO } from "./CrewFigure";
 
 /**
  * The crew as puppets, for the film. The same drawing as CrewFigure (same
@@ -133,6 +133,7 @@ function Eye({ cx, pose, shut }: { cx: number; pose: Pose; shut: number }) {
       <g transform={`translate(${cx + pose.lookX * 0.9} ${26 + pose.lookY * 0.9}) scale(${s}) translate(${-cx} -26)`}>
         <ellipse className="iris1" cx={cx} cy="26" rx="2.7" ry="3.5" />
         <circle className="shine" cx={cx - 0.9 + pose.lookX * 0.25} cy={24.5 + pose.lookY * 0.25} r="0.9" />
+        {EYE_LOW(cx)}
       </g>
       <g transform={`translate(${pose.lookX * 0.9} ${shut * 8.8 - pose.shock * 1.2 + pose.lookY * 0.9})`}>
         <ellipse className="skin" cx={cx} cy="17.2" rx="4.4" ry="4.9" />
@@ -230,8 +231,8 @@ export function FilmActor({
             {MARKS[id]}
             {HAIR[id]}
             {/* brows over the hair, so a fringe never hides the mood */}
-            <path d="M14.6 18.4q2.8-1.5 5.4-.3" className="browc" stroke={LASH} strokeWidth="1.9" fill="none" strokeLinecap="round" transform={`translate(0 ${browY}) rotate(${pose.brow * 17} 17.3 17.8)`} />
-            <path d="M33.4 18.4q-2.8-1.5-5.4-.3" className="browc" stroke={LASH} strokeWidth="1.9" fill="none" strokeLinecap="round" transform={`translate(0 ${browY - 2.3 * pose.cock}) rotate(${-pose.brow * 17 - 9 * pose.cock} 30.7 17.8)`} />
+            <path d={BROWS[id].l} className="browc" stroke={LASH} strokeWidth={BROWS[id].w + 0.2} fill="none" strokeLinecap="round" transform={`translate(0 ${browY}) rotate(${pose.brow * 17} 17.3 17.8)`} />
+            <path d={BROWS[id].r} className="browc" stroke={LASH} strokeWidth={BROWS[id].w + 0.2} fill="none" strokeLinecap="round" transform={`translate(0 ${browY - 2.3 * pose.cock}) rotate(${-pose.brow * 17 - 9 * pose.cock} 30.7 17.8)`} />
             {pose.sweat > 0.02 && (
               <path fill="#8ecff5" opacity={0.9 * pose.sweat} transform={`translate(0 ${drip})`} d="M39.8 10.4c1.7 2.2 2.8 3.6 2.8 4.9a2.8 2.8 0 1 1-5.6 0c0-1.3 1.1-2.7 2.8-4.9z" />
             )}

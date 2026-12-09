@@ -1300,6 +1300,37 @@ body * {
   stroke-width: 0.42;
   opacity: 0.34;
 }
+/* One hem pattern per teammate: only their own shows. */
+.crew .pat {
+  display: none;
+}
+.crew.crew-fine.who-claudia .pat-claudia,
+.crew.crew-fine.who-augustus .pat-augustus,
+.crew.crew-fine.who-julius .pat-julius,
+.crew.crew-fine.who-athena .pat-athena,
+.crew.crew-fine.who-hephaestus .pat-hephaestus {
+  display: inline;
+}
+.crew .obi-edge {
+  stroke: var(--tint);
+  fill: none;
+  stroke-width: 0.35;
+  opacity: 0.4;
+}
+.crew .slv-in {
+  fill: color-mix(in srgb, var(--hue) 46%, #140e18);
+  transition: fill 0.75s;
+}
+.crew[data-state="asleep"] .slv-in {
+  fill: #8d867c;
+}
+.crew .eye-low {
+  stroke: #fff;
+  fill: none;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  opacity: 0.2;
+}
 .crew .clasp {
   fill: var(--fig-cream);
 }
